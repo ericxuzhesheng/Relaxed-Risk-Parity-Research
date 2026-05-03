@@ -55,11 +55,11 @@
 \begin{abstract}
 长期资产配置的核心问题不是在短期内预测单一资产收益，而是在不确定市场环境下形成可解释、可复现且能够执行的风险分散机制。风险平价方法以风险预算为基础，降低了组合构建对预期收益估计的依赖，因而适合用于养老金、保险资金、银行理财和长期财富管理等机构配置场景。然而，当资产池从本地股债扩展到全球多资产 ETF 后，经典风险平价仍面临三类现实约束：相关结构和波动率随市场状态变化，严格等风险贡献条件具有非凸性和求解刚性，换手率、交易成本与尾部损失会影响回测结果的可实施性。
 
-本文围绕宽松风险平价思想展开本科已隐去实证研究。研究对象包括 Standard Risk Parity、Local Relaxed Risk Parity、Global RRP、Defensive Dynamic RRP、Convex Adaptive Global RRP、Improved Convex Adaptive Global RRP，以及作为对照的 HRP Benchmark 和 HERC Benchmark。本文不重写已有模型线，而是在可交易 ETF 资产池、滚动估计、月度调仓、交易成本扣减和无前视设计下，对模型定义、实证结果和稳健性验证进行系统整理。ETF 资产池覆盖短久期信用、可转债、中国权益、港股、全球权益和商品等主要风险来源；部分原始指数或连续期货序列被替换为可交易 ETF，以保持回测与可实施组合构建的一致性。
+本文围绕宽松风险平价思想展开本科已隐去实证研究。研究对象包括 Standard Risk Parity、Local Relaxed Risk Parity、Global RRP、Defensive Dynamic RRP、Convex Adaptive Global RRP、Improved Convex Adaptive Global RRP，以及作为对照的 HRP Benchmark 和 HERC Benchmark。研究在可交易 ETF 资产池、滚动估计、月度调仓、交易成本扣减和无前视设计下，对模型定义、实证结果和稳健性验证进行系统比较。ETF 资产池覆盖短久期信用、可转债、中国权益、港股、全球权益和商品等主要风险来源；部分原始指数或连续期货序列被替换为可交易 ETF，以保持回测与可实施组合构建的一致性。
 
-本文主绩效评价区间自 2021-01-01 开始。Global RRP 的净年化收益为 4.97\%，夏普比率为 0.71，最大回撤为 -4.71\%，是本文主要收益效率展示模型。Improved Convex Adaptive Global RRP 的净年化收益为 6.47\%，夏普比率为 0.96，最大回撤为 -3.51\%，平均月度换手率为 0.21\%，体现了低换手、CVaR-aware 和可实施约束下的改进效果。HRP Benchmark 与 HERC Benchmark 的净年化收益分别为 6.19\% 和 6.95\%，夏普比率分别为 0.95 和 1.05，是具有竞争力的层次化 benchmark，而不是被否定的失败模型。
+本文主绩效评价区间自 2021-01-01 开始。Global RRP 的净年化收益为 4.97\%，夏普比率为 0.71，最大回撤为 -4.71\%，用于展示宽松风险预算在全球 ETF 资产池中的基础表现。Improved Convex Adaptive Global RRP 的净年化收益为 6.47\%，夏普比率为 0.96，最大回撤为 -3.51\%，平均月度换手率为 0.21\%，体现了低换手、CVaR-aware 和可实施约束下的改进效果。HRP Benchmark 与 HERC Benchmark 的净年化收益分别为 6.19\% 和 6.95\%，夏普比率分别为 0.95 和 1.05，在当前样本中提供了具有竞争力的层次化基准。
 
-在主结果之外，本文加入了延长样本稳健性、CVaR 参数敏感性、增强版 CSCV/PBO、回顾性 holdout 切片、Walk-Forward、Nested Validation、Frozen OOS、Block Bootstrap 和无前视审计等验证层，对候选选择、样本依赖和参数依赖风险进行分层诊断。现有验证能够提升透明度，但仍不能把样本内与条件性样本外证据解释为未来收益保证。
+在主结果之外，本文加入了延长样本稳健性、CVaR 参数敏感性、增强版 CSCV/PBO、回顾性 holdout 切片、Walk-Forward、Nested Validation、Frozen OOS、Block Bootstrap 和无前视审计等验证层，对候选选择、样本依赖和参数依赖风险进行分层诊断。现有验证提升了结论的透明度，但仍不能把样本内与条件性样本外证据解释为未来收益保证。
 
 \noindent\textbf{关键词：} 宽松风险平价；全球多资产配置；CVaR；换手约束；凸优化；ETF
 \end{abstract}
@@ -67,11 +67,11 @@
 \clearpage
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-Long-term asset allocation is not mainly a short-term return forecasting problem. It is a problem of building interpretable, reproducible and implementable risk diversification under uncertainty. Risk parity reallocates attention from expected-return inputs to risk budgeting, but global multi-asset ETF allocation introduces changing covariance structures, non-convex equal-risk-contribution conditions, turnover, transaction costs and tail losses.
+Long-term asset allocation is not primarily a short-term return forecasting problem. It is a problem of building interpretable, reproducible and implementable risk diversification under uncertainty. Risk parity reallocates attention from expected-return inputs to risk budgeting, making it suitable for pension funds, insurance capital, bank wealth management and long-horizon institutional portfolios. However, when the asset pool expands from domestic stocks and bonds to global multi-asset ETFs, classic risk parity faces three practical constraints: time-varying correlations and volatilities, the non-convexity and rigidity of exact equal-risk-contribution conditions, and the impact of turnover, transaction costs and tail losses on real-world implementability.
 
-This undergraduate empirical thesis studies a Relaxed Risk Parity framework. The models include Standard Risk Parity, Local Relaxed Risk Parity, Global RRP, Defensive Dynamic RRP, Convex Adaptive Global RRP, Improved Convex Adaptive Global RRP, and the HRP/HERC benchmarks. The thesis preserves the existing model line and uses reproducible scripts rather than manually edited result tables. The ETF universe covers short-duration credit, convertible bonds, China equities, Hong Kong equities, global equities and commodities.
+This undergraduate empirical thesis studies a Relaxed Risk Parity framework. The models examined include Standard Risk Parity, Local Relaxed Risk Parity, Global RRP, Defensive Dynamic RRP, Convex Adaptive Global RRP, Improved Convex Adaptive Global RRP, and the HRP and HERC benchmarks. The study compares model definitions, empirical results and robustness diagnostics under a unified design of tradable ETFs, rolling estimation, monthly rebalancing, transaction cost deductions and no-lookahead controls. The ETF universe covers short-duration credit, convertible bonds, China equities, Hong Kong equities, global equities and commodities; where possible, original indices or continuous futures series are replaced with tradable ETF counterparts to improve the correspondence between backtests and implementable portfolio construction.
 
-The main evaluation period starts from 2021-01-01. Global RRP reports a 4.97\% net annual return, a Sharpe ratio of 0.71 and a -4.71\% maximum drawdown. Improved Convex Adaptive Global RRP reports a 6.47\% net annual return, a Sharpe ratio of 0.96, a -3.51\% maximum drawdown and a 0.21\% average monthly turnover. HRP Benchmark and HERC Benchmark are competitive benchmarks, with net annual returns of 6.19\% and 6.95\%, respectively.
+The main evaluation period starts from 2021-01-01. Global RRP reports a 4.97\% net annual return, a Sharpe ratio of 0.71 and a -4.71\% maximum drawdown, serving as the baseline for relaxed risk budgeting in a global ETF universe. Improved Convex Adaptive Global RRP reports a 6.47\% net annual return, a Sharpe ratio of 0.96, a -3.51\% maximum drawdown and a 0.21\% average monthly turnover, illustrating the combined effect of low-turnover, CVaR-aware and implementability-oriented constraints. HRP Benchmark and HERC Benchmark report net annual returns of 6.19\% and 6.95\% with Sharpe ratios of 0.95 and 1.05, respectively, providing competitive hierarchical benchmarks in the current sample.
 
 Beyond the main results, the thesis adds extended-sample robustness, CVaR parameter sensitivity, enhanced CSCV/PBO, retrospective holdout slices, walk-forward validation, nested validation, frozen OOS, block bootstrap and no-lookahead audits, organizing diagnostics into a layered validation framework. The existing validation improves transparency but cannot turn in-sample or conditional out-of-sample evidence into a guarantee of future performance.
 
@@ -98,7 +98,7 @@ Beyond the main results, the thesis adds extended-sample robustness, CVaR parame
 \subsection{研究意义}
 从理论意义看，本文将风险平价从严格等风险贡献扩展到更具弹性的宽松风险预算表达。严格风险贡献匹配在数学上具有非凸性，在加入长仓、权重上限、组别约束和交易成本后更难直接处理。宽松风险预算并不是放弃风险平价思想，而是把严格等式转化为偏离惩罚，使风险预算可以和现实约束共同进入可计算框架。进一步地，Convex Adaptive Global RRP 将风险预算、方差控制、CVaR、换手惩罚和资产组约束放入统一的凸化近似中，为本科已隐去论文提供了一个兼具理论表达和实证可复现性的研究对象。
 
-从实践意义看，本文使用可交易 ETF 替代部分原始指数或连续期货序列，使回测结果更接近投资组合可执行过程。长期资金在真实管理中需要关注显性交易费用、隐性冲击成本、产品流动性和调仓治理。Improved Convex Adaptive Global RRP 的低换手特征适合讨论长期资金配置中的执行纪律和交易成本敏感性。需要强调的是，本文不是完整 ALM 研究，也没有建模真实负债现金流、久期缺口、偿付能力资本或会计税费约束，因此只能作为保险资金和长期机构配置的投资端研究参考。
+从实践意义看，本文使用可交易 ETF 替代部分原始指数或连续期货序列，使回测结果更接近投资组合可执行过程。长期资金在真实管理中需要关注显性交易费用、隐性冲击成本、产品流动性和调仓治理。Improved Convex Adaptive Global RRP 的低换手特征适合讨论长期资金配置中的执行纪律和交易成本敏感性。需要指出，本文定位为投资端多资产配置研究，尚未纳入真实负债现金流、久期缺口、偿付能力资本或会计税费约束，因此不能直接作为保险资金或养老金的完整 ALM 方案。
 
 \subsection{研究问题与研究思路}
 本文围绕四个研究问题展开。第一，在可交易全球多资产 ETF 资产池中，宽松风险平价是否能够形成可解释的资产配置框架。第二，加入凸化约束、CVaR-aware 项和换手惩罚后，是否改善收益、回撤和换手之间的平衡。第三，HRP Benchmark 与 HERC Benchmark 作为层次化风险配置 benchmark，在当前样本中表现如何。第四，多层稳健性检验是否提示模型存在样本依赖和候选选择风险。
@@ -106,7 +106,7 @@ Beyond the main results, the thesis adds extended-sample robustness, CVaR parame
 研究思路上，本文先从现代投资组合理论和风险预算文献出发，说明均值--方差框架、风险平价、CVaR、协方差估计和层次化配置之间的关系；然后构建可交易 ETF 资产池和统一回测口径；再比较 Global RRP、Convex Adaptive Global RRP、Improved Convex Adaptive Global RRP 和 HRP/HERC benchmark；最后通过稳健性检验和过拟合诊断约束回测解释。
 
 \subsection{研究方法与技术路线}
-本文采用五类研究方法。第一，文献研究法，梳理现代组合理论、风险平价、CVaR、协方差估计和 HRP/HERC。第二，模型构建法，整理风险贡献、宽松风险预算和凸化优化目标。第三，实证回测法，使用 ETF 数据、月度调仓、长仓约束和交易成本扣减评价模型。第四，稳健性检验法，通过子区间、交易成本、压力期、参数扰动、协方差估计、Block Bootstrap、CSCV/PBO、Walk-Forward、Nested 和 Frozen OOS 诊断模型边界。第五，规范性审计，通过无前视检查、结果文件和论文数字一致性扫描，降低结果污染风险。
+本文采用五类研究方法。第一，文献研究法，梳理现代组合理论、风险平价、CVaR、协方差估计和 HRP/HERC。第二，模型构建法，整理风险贡献、宽松风险预算和凸化优化目标。第三，实证回测法，使用 ETF 数据、月度调仓、长仓约束和交易成本扣减评价模型。第四，稳健性检验法，通过子区间、交易成本、压力期、参数扰动、协方差估计、Block Bootstrap、CSCV/PBO、Walk-Forward、Nested 和 Frozen OOS 诊断模型边界。第五，规范性审计，通过无前视检查与论文数据与文本的数字一致性审计，降低结果污染风险。
 
 \begin{figure}[H]
 \centering
@@ -134,7 +134,7 @@ Beyond the main results, the thesis adds extended-sample robustness, CVaR parame
 \end{figure}
 
 \subsection{研究内容与章节安排}
-第一章为绪论，说明研究背景、研究意义、研究问题、技术路线和边际贡献。第二章为文献综述与理论基础，围绕均值--方差、风险预算、CVaR、协方差估计和层次化风险配置展开评述。第三章为理论框架与模型方法，给出统一符号、模型定义和模型定位。第四章为数据、变量与研究设计，说明 ETF 资产池、数据处理、收益率和交易成本定义、评价指标、回测流程和描述性统计。第五章为实证结果分析，比较主模型和 benchmark，并解释净值、回撤、换手率和 CVaR 图。第六章为稳健性检验与过拟合诊断。第七章讨论长期机构配置应用边界，并给出结论、不足和后续研究方向。
+本文共分为七章。第一章为绪论，说明研究背景、研究意义、研究问题、技术路线和边际贡献。第二章为文献综述与理论基础，围绕均值--方差、风险预算、CVaR、协方差估计和层次化风险配置展开评述，并明确本文在已有文献中的切入点。第三章为理论框架与模型方法，给出统一符号、模型定义和模型定位。第四章为数据、变量与研究设计，说明 ETF 资产池构建、数据处理、收益率与交易成本定义、评价指标、回测流程和描述性统计。第五章为实证结果分析，比较各模型和 benchmark 的绩效、净值路径、回撤、换手率和 CVaR 特征。第六章为稳健性检验与过拟合诊断，从多个维度检验结论对样本、参数和估计方法的依赖程度。第七章讨论机构配置应用边界，总结主要结论，并指出研究不足和后续方向。
 
 \subsection{可能的边际贡献}
 本文不声称“填补空白”或“国内首创”，而将贡献限定为三个边际层面。第一，数据层面，将部分指数或连续期货表达替换为可交易 ETF 资产池，提高回测与可实施组合的对应程度。第二，方法层面，把宽松风险预算与凸化约束、CVaR 和低换手目标结合，展示风险预算思想在多约束环境下的实证表达。第三，验证层面，使用多层稳健性和过拟合诊断约束回测解释，避免把单一净值曲线解读为未来收益保证。
@@ -246,7 +246,7 @@ RC_i=b_i\sigma_p,\quad i=1,\ldots,n,\quad \sum_i b_i=1
 \]
 其中，第一项刻画风险贡献相对预算的偏离，第二项刻画与参考权重或上一期权重的距离。该表达允许模型在风险预算、权重稳定和现实约束之间折中。
 
-Local Relaxed Risk Parity 表示本地资产池中的宽松风险预算模型。Global RRP 表示扩展到全球多资产 ETF 后的主要收益效率展示模型。Global RRP 的意义在于把债券、可转债、中国权益、港股、海外权益和商品放入统一风险预算框架。其优点是风险预算逻辑清楚、资产分散更广；局限是换手较高，对交易成本和执行容量更敏感，且基础版本没有直接将 CVaR 尾部约束放入目标函数。
+Local Relaxed Risk Parity 表示本地资产池中的宽松风险预算模型。Global RRP 表示扩展到全球多资产 ETF 后的基准宽松风险预算模型，用于展示全球分散化风险预算的基础表现。Global RRP 的意义在于把债券、可转债、中国权益、港股、海外权益和商品放入统一风险预算框架。其优点是风险预算逻辑清楚、资产分散更广；局限是换手较高，对交易成本和执行容量更敏感，且基础版本没有直接将 CVaR 尾部约束放入目标函数。
 
 \subsection{Defensive Dynamic RRP}
 Defensive Dynamic RRP 的动机是在压力环境中降低组合脆弱性。它可以使用状态变量、图结构特征或风险覆盖信号影响预算、约束或惩罚参数，但最终权重仍由优化器生成。该模型不是直接择时策略，也不是用机器学习信号直接给出买卖权重。
@@ -279,7 +279,7 @@ CVaR_\alpha(L)=\min_\eta\left[\eta+\frac{1}{(1-\alpha)T}\sum_{s=1}^{T}\max(L_s-\
 \subsection{HRP 与 HERC Benchmark}
 HRP Benchmark 的流程包括：基于收益率估计相关矩阵，将相关性转化为距离矩阵，进行层次聚类，按照聚类顺序进行准对角化，最后通过递归二分分配权重\cite{lopezdeprado2016building}。HERC Benchmark 在层次结构中加入风险贡献思想，使簇内和簇间风险分配更接近风险预算逻辑\cite{raffinot2018hierarchical}。
 
-当前结果中，HRP/HERC 的收益和夏普比率具有竞争力，但最大回撤和换手率高于 Improved Convex Adaptive Global RRP。本文不否定 HRP/HERC，而是把它们作为强 benchmark。它们的局限在于对聚类结构和样本区间敏感，且难以直接表达 CVaR 和换手约束。
+当前结果中，HRP/HERC 的收益和夏普比率具有竞争力，但最大回撤和换手率高于 Improved Convex Adaptive Global RRP。本文不否定 HRP/HERC，而是把它们作为重要的竞争性基准。它们的局限在于对聚类结构和样本区间敏感，且难以直接表达 CVaR 和换手约束。
 
 \subsection{模型定位与理论框架总结}
 \begin{table}[H]
@@ -293,7 +293,7 @@ Model & Role in Thesis & Main Advantage & Main Limitation \\
 \midrule
 Standard Risk Parity & 理论参照 & 风险贡献清晰 & 多约束下求解困难 \\
 Local Relaxed Risk Parity & 本地宽松风险预算 & 降低严格等式刚性 & 资产池较窄 \\
-Global RRP & 收益效率展示模型 & 全球资产分散与风险预算清楚 & 换手较高 \\
+Global RRP & 基准宽松风险预算模型 & 全球资产分散与风险预算清楚 & 换手较高 \\
 Defensive Dynamic RRP & 防御覆盖实验 & 可讨论压力期风险覆盖 & 可能牺牲上行收益 \\
 Convex Adaptive Global RRP & 凸化风险预算近似 & 兼容换手和组别约束 & 不是经典 RP 精确等价 \\
 Improved Convex Adaptive Global RRP & 可实施性改进模型 & 低换手、CVaR-aware & 参数依赖与样本依赖 \\
@@ -339,7 +339,7 @@ ETF & Ticker & Asset Class \\
 短融 ETF 用于表达低波动底仓和流动性配置；可转债 ETF 兼具债性和权益弹性；沪深300、中证1000、科创50、红利和上证指数 ETF 覆盖境内权益不同风格；恒生和恒生科技 ETF 代表港股风险；纳指、标普500 和日经225 ETF 代表海外权益；黄金、有色和豆粕 ETF 则提供商品和通胀相关风险来源。
 
 \subsection{数据来源与处理流程}
-价格数据来自 Tushare ETF 数据缓存，使用处理后的复权或可比价格序列。日收益率按相邻交易日价格变化计算，并对不同 ETF 的交易日进行对齐。上市前缺失价格不进行填补；若某 ETF 在再平衡日前历史窗口不足，则不参与当期优化。评价起点设定为 2021-01-01，主要考虑到 ETF 资产池在该时点后更完整，且可以保留足够滚动估计窗口。
+价格数据来自 Tushare ETF 数据接口，使用经复权处理后的可比价格序列。日收益率按相邻交易日价格变化计算，并对不同 ETF 的交易日进行对齐。上市前缺失价格不进行填补；若某 ETF 在再平衡日前历史窗口不足，则不参与当期优化。评价起点设定为 2021-01-01，主要考虑到 ETF 资产池在该时点后更完整，且可以保留足够滚动估计窗口。
 
 部分资产如中证1000 ETF 上市时间较晚，可用观测数较少，因此其历史统计和模型参与频率与早上市 ETF 不完全一致。本文通过描述性统计和无前视设计披露该问题，并在延长样本稳健性检验中纳入 2018-01-02 起的真实 ETF 价格面板，通过点对点可投资过滤使延长样本证据可审计，而不是人为补造历史数据。
 
@@ -367,7 +367,7 @@ r_{p,t}^{net}=r_{p,t}^{gross}-TC_t
 本文默认交易成本为 3 bps，并在结果中区分 gross return 和 net return。该处理仍是简化设定，没有覆盖冲击成本、买卖价差、申赎费用和市场容量。
 
 \subsection{组合约束与调仓规则}
-本文模型在长仓约束下比较，权重和为 1，不允许卖空。部分脚本中债券类资产可能存在受限杠杆设定，但论文主结果按现有公开结果表解释，不额外引入新的杠杆假设。模型包含单资产权重上限、资产组边界和月度调仓规则。现金资产未作为独立资产建模，组合权重在可投资 ETF 中分配。
+本文模型在长仓约束下比较，权重和为 1，不允许卖空。在部分模型设定中，债券类资产可能存在受限杠杆设定，但论文主结果按现有公开结果表解释，不额外引入新的杠杆假设。模型包含单资产权重上限、资产组边界和月度调仓规则。现金资产未作为独立资产建模，组合权重在可投资 ETF 中分配。
 
 月度调仓意味着模型不会每天重估目标权重，而是在每个月末附近的再平衡点使用当时可获得的历史窗口估计风险输入。这种频率适合长期配置研究，也能避免过高交易频率导致的执行成本问题。
 
@@ -425,7 +425,7 @@ ETF & Obs. & Ann. Return & Ann. Vol. & Max DD \\
 \section{实证结果分析}
 
 \subsection{主模型绩效结果}
-表 \ref{tab:core_perf} 给出核心模型绩效。Global RRP 的净年化收益为 4.97\%，夏普比率为 0.71，最大回撤为 -4.71\%，平均月度换手率为 19.87\%。这一结果说明 Global RRP 仍可作为主要收益效率展示模型，但较高换手率提示其在真实执行中需要关注成本和交易容量。
+表 \ref{tab:core_perf} 给出核心模型绩效。Global RRP 的净年化收益为 4.97\%，夏普比率为 0.71，最大回撤为 -4.71\%，平均月度换手率为 19.87\%。该结果表明，基准宽松风险预算模型在全球 ETF 资产池中提供了可解释的风险分散，但较高的换手率提示，在考虑真实交易成本时需审慎评估其实施可行性。
 
 Defensive Dynamic RRP 的净年化收益为 4.06\%，夏普比率为 0.47，最大回撤为 -7.22\%，平均月度换手率为 17.53\%。在当前样本中，防御覆盖没有带来更优风险收益平衡，可能与其牺牲部分上行参与有关。Convex Adaptive Global RRP 的净年化收益为 6.43\%，夏普比率为 0.78，最大回撤为 -5.08\%，平均月度换手率为 0.80\%，说明凸化约束显著降低换手。Improved Convex Adaptive Global RRP 的净年化收益为 6.47\%，夏普比率为 0.96，最大回撤为 -3.51\%，平均月度换手率为 0.21\%，在收益、回撤和换手之间形成较均衡表现。
 
@@ -448,9 +448,9 @@ Improved Convex Adaptive Global RRP & 6.47\% & 0.96 & -3.51\% & 1.84 & 0.21\% \\
 \end{table}
 
 \subsection{HRP/HERC Benchmark 对比}
-表 \ref{tab:benchmark_perf} 给出同口径重新生成的 HRP/HERC benchmark 绩效。HRP Benchmark 的净年化收益为 6.19\%，夏普比率为 0.95，最大回撤为 -8.29\%，平均月度换手率为 9.44\%。HERC Benchmark 的净年化收益为 6.95\%，夏普比率为 1.05，最大回撤为 -9.69\%，平均月度换手率为 8.29\%。
+表 \ref{tab:benchmark_perf} 给出同口径下计算的 HRP/HERC benchmark 绩效。HRP Benchmark 的净年化收益为 6.19\%，夏普比率为 0.95，最大回撤为 -8.29\%，平均月度换手率为 9.44\%。HERC Benchmark 的净年化收益为 6.95\%，夏普比率为 1.05，最大回撤为 -9.69\%，平均月度换手率为 8.29\%。
 
-这些结果说明 HRP/HERC 在当前样本中具有竞争力，不能被简单描述为无效方法。与 Improved Convex Adaptive Global RRP 相比，HRP/HERC 的收益和夏普不弱，但最大回撤更深，换手率也高于 Improved Convex Adaptive Global RRP。本文主线不是单纯追求收益排名，而是强调约束透明、低换手、CVaR-aware 和验证框架。
+这些结果说明 HRP/HERC 在当前样本中具有较强的竞争力，不应被忽视。与 Improved Convex Adaptive Global RRP 相比，HRP/HERC 的收益和夏普比率表现接近，但最大回撤更深，换手率也更高。本文主线不是单纯追求收益排名，而是强调约束透明、低换手、CVaR-aware 设计和多层验证框架下的综合比较。
 
 \begin{table}[H]
 \centering
@@ -483,7 +483,7 @@ HERC Benchmark & 6.95\% & 1.05 & -9.69\% & 0.72 & 8.29\% \\
 CVaR 与最大回撤不同。最大回撤依赖完整净值路径，CVaR 则关注历史日度损失尾部的平均水平。CVaR-aware 设计能够让尾部风险进入优化目标，提高风险解释能力。但 CVaR 依赖历史窗口和置信水平，不能覆盖所有未来极端情景。本文因此只把 CVaR 作为尾部风险诊断和约束工具，不把它解释为极端损失的完整防护机制。
 
 \subsection{小结}
-实证结果显示，Improved Convex Adaptive Global RRP 并非所有维度都绝对第一，但在当前样本中体现了较好的收益、回撤和低换手平衡。HRP/HERC 是强 benchmark，具有竞争性收益和夏普表现。本文更关注可实施性、低换手、尾部风险解释和验证框架，而不是单一收益排名。
+实证结果显示，各模型的优势维度存在差异。Improved Convex Adaptive Global RRP 在当前样本中体现了较好的收益、回撤和低换手平衡；HRP/HERC 在收益和夏普比率方面具有竞争力，但回撤控制和换手率表现不同。本文更关注可实施性、低换手特征、尾部风险解释和验证框架，而不是以单一收益排名作为结论依据。
 
 \section{稳健性检验与过拟合诊断}
 
@@ -507,7 +507,7 @@ CVaR 与最大回撤不同。最大回撤依赖完整净值路径，CVaR 则关�
 
 \subsection{参数扰动与求解器稳定性}
 \figmaybe{robustness_parameter_sensitivity.png}{参数扰动敏感性检验}{fig:param}
-参数扰动采用单因素变化方式，观察模型是否对某一个参数过度敏感。如果只有非常窄的参数区间有效，则部署风险较高。当前结果只能说明模型在已测试扰动下没有完全崩溃，不能证明参数在所有市场状态下都稳健。求解器稳定性同样重要，因为凸优化模型需要在每个再平衡点稳定求解，求解失败或频繁 fallback 会影响结果可信度。
+参数扰动采用单因素变化方式，观察模型是否对某一个参数过度敏感。若只有非常窄的参数区间有效，则部署风险较高。当前结果表明模型在已测试扰动范围内表现相对稳定，但并不能证明参数在所有市场状态下均保持稳健。求解器稳定性同样值得关注：凸优化模型需要在每个再平衡点稳定求解，求解失败或频繁 fallback 会影响结果的可信度。
 
 \subsection{协方差估计敏感性}
 \figmaybe{robustness_covariance_comparison.png}{协方差估计稳健性比较}{fig:cov_old}
@@ -522,7 +522,7 @@ CVaR 与最大回撤不同。最大回撤依赖完整净值路径，CVaR 则关�
 
 \subsection{CSCV/PBO 过拟合诊断}
 \figmaybe{robustness_overfitting_diagnostic.png}{过拟合诊断}{fig:overfit}
-CSCV/PBO 用于估计候选参数选择带来的过拟合概率\cite{bailey2014probability,bailey2017pbo}。本次运行使用 4 个候选、6 个区块和 6 个组合，PBO 为 0.3333，运行类型为 intermediate。该结果提示候选选择偏差风险仍然存在。由于候选数和组合数有限，本文不能声称已完成完整的正式验证，也不宜断言”无过拟合”。
+CSCV/PBO 用于估计候选参数选择带来的过拟合概率\cite{bailey2014probability,bailey2017pbo}。本次运行使用 4 个候选、6 个区块和 6 个组合，PBO 为 0.3333，按 intermediate evidence 解读。该结果提示候选选择偏差风险仍然存在。由于候选数和组合数有限，本文不能声称已完成完整的正式验证，也不宜得出"已消除过拟合风险"的结论。
 
 \subsection{Walk-Forward、Nested 与 Frozen OOS}
 Walk-Forward 和 Nested Validation 的共同目标是把参数选择和测试评价分开。Walk-Forward 使用滚动训练/测试切片，Nested Validation 进一步区分训练、验证和测试层。当前两类验证均包含 23 个测试切片，测试窗口平均净年化收益为 7.18\%，平均夏普比率为 1.12，平均最大回撤为 -2.07\%。这些切片较短，指标波动较大，应作为滚动诊断证据。
@@ -530,7 +530,7 @@ Walk-Forward 和 Nested Validation 的共同目标是把参数选择和测试评
 Frozen OOS 测试区间为 2025-01-02 至 2026-04-30，预先候选为 candidate\_09。该区间净年化收益为 13.56\%，夏普比率为 2.48，最大回撤为 -3.32\%。由于 2025 年以后的数据可能已在前期开发中被观察过，本文将其解释为 pseudo-frozen 条件性证据，不把 Sharpe 2.48 过度外推。另一方面，回顾性 holdout 切片（2024-01-01 和 2025-01-01 起点）提供额外的时间切片透明度，但同样属于回顾性证据。
 
 \subsection{无前视审计}
-无前视审计包括以下检查：数据窗口只使用调仓日前收益；协方差估计使用 trailing window；再平衡日期不使用未来收益；交易成本在调仓换手上扣减；压力期标签只用于事后评价；bootstrap、PBO、Walk-Forward 和 Nested 不用于主模型重新选择；Frozen OOS 在可能被开发过程观察时按 pseudo-frozen 解读。审计通过只代表当前脚本未发现明显前视泄露，不代表未来表现稳定。
+无前视审计包括以下检查：数据窗口只使用调仓日前收益；协方差估计使用 trailing window；再平衡日期不使用未来收益；交易成本在调仓换手上扣减；压力期标签只用于事后评价；bootstrap、PBO、Walk-Forward 和 Nested 不用于主模型重新选择；Frozen OOS 在可能被开发过程观察时按 pseudo-frozen 解读。审计通过只代表当前框架未发现明显前视偏差，不代表未来表现稳定。
 
 \subsection{小结}
 多层验证提升了论文可信度，因为它迫使研究结论与样本、参数、成本和候选选择过程绑定。但验证不是收益保证，也不能完全消除过拟合风险。本文最终结论必须与评价区间、交易成本假设和 pseudo-frozen / intermediate validation 限制一起理解。
@@ -543,41 +543,41 @@ Frozen OOS 测试区间为 2025-01-02 至 2026-04-30，预先候选为 candidate
 风险预算模型在长期资金配置中的一个重要优势在于：它将讨论重心从”预期收益是多少”转向”风险从何而来、如何分配”。这种思维方式和战略资产配置文献更一致\cite{campbell2002strategic}，也更容易融入投资委员会的风险讨论。Global RRP 以等风险贡献为起点，直接展示全球多资产风险预算的全貌，适合作为透明沟通工具。Improved Convex Adaptive Global RRP 在此基础上进一步加入低换手、CVaR 约束和组别限制，更接近实际可实施配置方案。HRP/HERC 则提供了依赖不同逻辑的层次化对照，有助于委员会理解不同方法在不同市场环境下的预期行为差异。
 
 \subsection{低换手与执行约束}
-长期资金配置的执行成本由显性手续费、隐性冲击成本和调仓治理成本三层叠加而成。显性手续费通常只占交易成本的一小部分，买卖价差、冲击成本和大额交易滑点往往更为关键。当组合月度换手率较高时，这些隐性成本可能显著侵蚀净收益；此外，频繁调仓还意味着更高的运营管理负担和投资委员会治理压力。
+长期资金配置的执行成本由显性手续费、隐性冲击成本和调仓治理成本三层叠加而成。显性手续费通常只占交易成本的一小部分，买卖价差、冲击成本和大额交易滑点往往更为关键。当组合月度换手率较高时，这些隐性成本可能显著侵蚀净收益；频繁调仓还意味着更高的运营管理负担和投资委员会治理压力。
 
-Improved Convex Adaptive Global RRP 在当前样本中的平均月度换手率为 0.21\%，明显低于传统风险平价模型，是该方法在长期资金应用讨论中的主要优势之一。低换手路径不仅降低了显性交易费用，更间接约束了隐性冲击成本的发生频率，同时减少了组合再平衡的运营复杂度和调仓决策对投资纪律的考验。
+Improved Convex Adaptive Global RRP 在当前样本中的平均月度换手率为 0.21\%，明显低于传统风险平价模型。这是该方法对长期资金最重要的应用价值之一：低换手通过降低调仓频率，间接约束了显性交易费用与隐性冲击成本的累积速度，同时减少了组合再平衡的运营复杂度和调仓决策对投资纪律的考验。
 
-但这一讨论必须在当前数据限制下定位。由于缺少真实成交额、买卖价差和基金规模数据，本文尚无法将换手率优势转化为真实的容量测试或冲击成本估计，只能通过固定费率下的成本敏感性诊断提供近似参考。
+但这一讨论必须在当前数据限制下定位。由于缺少真实成交额、买卖价差、日均成交量和基金规模数据，本文尚无法将换手率优势转化为严谨的容量测试或冲击成本估计，只能通过固定费率下的成本敏感性诊断提供近似参考。
 
 此外需注意，低换手不是越低越好。当市场结构在短时间内发生显著变化时，过低的换手率可能导致组合对新的风险状态反应不足，使组合暴露于过时的风险配置。因此，低换手设计应当与定期的风险状态重新评估相结合，而非被当作静态的被动管理目标。
 
 \subsection{尾部风险与风险治理}
-CVaR 在长期资金的风险治理中具有独特价值。与波动率强调偏离均值的幅度不同，CVaR 聚焦尾部损失的严重程度；与 VaR 仅关注单一分位点不同，CVaR 度量超过分位点之后的平均损失水平；与最大回撤依赖于特定净值路径不同，CVaR 直接从收益率分布尾部提取信息。对于保险资金和养老金，尾部极端损失不仅侵蚀组合净值和风险预算，还会连锁影响偿付能力资本占用、客户赎回压力和投资委员会的风险纪律。因此，CVaR 更适合被理解为历史尾部损失的治理工具，而不是极端风险的精确保险或预测。
+CVaR 在长期资金的风险治理中具有独特价值。与波动率强调偏离均值的幅度不同，CVaR 聚焦尾部损失的严重程度；与 VaR 仅关注单一分位点不同，CVaR 度量超过分位点之后的平均损失水平；与最大回撤依赖于特定净值路径不同，CVaR 直接从收益率分布尾部提取信息。对于保险资金和养老金，尾部极端损失不仅侵蚀组合净值和风险预算，还会连锁影响偿付能力资本占用、客户赎回压力和投资委员会的风险纪律。因此，CVaR 更适合被理解为一种尾部风险治理工具——为资本占用估计、风险预算设定和投资纪律提供历史尾部信息参考——而不是极端风险的精确保险或预测。
 
 本文使用 CVaR 的主要目的是将尾部风险信息纳入组合优化和风险诊断，而非提供独立的风险管理体系。Improved Convex Adaptive Global RRP 的 CVaR-aware 设计正是以此为目标。但历史 CVaR 依赖于回看窗口和置信水平的选择，且仅能反映历史样本中实际出现的损失形态，无法覆盖历史上从未发生过的结构性冲击或尾部事件。因此，CVaR-aware 设计应当与压力测试、情景分析和 stress period 检验相结合，而不应被孤立地解释为尾部风险的完整度量或监管合规证明。特别地，当市场风险结构发生体制性变化时，历史 CVaR 的参考价值将显著下降。
 
 \subsection{HRP/HERC 对机构配置的参考意义}
-本文不能简单否定 HRP/HERC 的结果。当前样本中，HRP Benchmark 和 HERC Benchmark 的净年化收益与夏普比率均有竞争力，说明层次化方法在全球多资产 ETF 配置中具有一定的实证合理性。HRP/HERC 的优势在于结构直观、解释性强、依赖较少复杂优化参数，这对投资委员会的讨论明显有利。
+本文不能简单否定 HRP/HERC 的结果。当前样本中，HRP Benchmark 和 HERC Benchmark 的净年化收益与夏普比率均有竞争力，说明层次化方法在全球多资产 ETF 配置中具有一定的实证合理性。HRP/HERC 的优势在于结构直观、解释性强、依赖较少复杂优化参数，这有利于投资委员会的讨论和审计。
 
 然而，HRP/HERC 的聚类结构可能随样本区间变化，且其默认框架较难直接表达 CVaR 约束、换手惩罚和复杂资产组限制。这些不足不意味着 HRP/HERC 是”错误”模型，而是说明它们更适合作为对照方案和 benchmark，帮助研究者理解不同建模路径的权衡。对长期资金配置委员会而言，同一张对比表中并列展示风险预算模型和层次化模型，比仅展示单一模型更有利于形成全面的风险认知。
 
 \subsection{适用边界与 ALM 扩展}
-本文框架适用于中低频、多资产、长仓配置的研究场景。具体而言，它适合每月或更低频率的再平衡，完全多头仓位，以风险预算为主要分配逻辑的全球 ETF 组合研究。它不适合直接用于高频交易、包含强杠杆或做空机制的策略、单资产择时或市场择时。
+本文框架适用于投资端中低频、多资产、长仓配置的研究场景。具体而言，它适合每月或更低频率的再平衡，完全多头仓位，以风险预算为主要分配逻辑的全球 ETF 组合研究。它不适合直接用于高频交易、包含强杠杆或做空机制的策略、单资产择时或市场择时。
 
-从机构配置落地角度看，本文与完整 ALM 模型之间存在明确的距离。真实的 ALM 需要同时处理资产端与负债端，纳入负债现金流预测、久期匹配、偿付能力资本约束、保险会计分类、税务处理、产品流动性限制和资金容量约束等多维要素。本文仅从资产端出发，为风险预算提供一个透明的优化起点，但尚未建模负债端的任何具体维度。
+从机构配置落地角度看，本文与完整 ALM 模型之间存在明确的距离。真实的 ALM 需要同时处理资产端与负债端，纳入负债现金流预测、久期匹配、偿付能力资本约束、保险会计分类、税务处理、产品流动性限制和资金容量约束等多维要素。本文仅从资产端出发，为风险预算提供一个透明的优化起点，但尚未建模负债端的任何具体维度。因此，本文不能被直接解释为保险资金或养老金的完整 ALM 方案，也不能直接落地为负债驱动投资策略。
 
-若未来面向保险资金或养老金的实际配置场景，后续研究需要将负债久期缺口纳入优化目标，同时考虑偿付能力资本占用规则、会计准则对组合再平衡的约束，以及大规模资金在特定 ETF 上的容量上限。这些扩展属于独立研究课题，不是对已完成工作的简单补充。本文的贡献保持在资产端配置的透明优化框架内，并明确标示当前未覆盖的负债端约束范围。
+若未来面向保险资金或养老金的实际配置场景，后续研究需要将负债久期缺口纳入优化目标，同时考虑偿付能力资本占用规则、会计准则对组合再平衡的约束、大规模资金在特定 ETF 上的容量上限，以及产品层面的申购赎回流动性需求。这些扩展属于独立研究课题，不是对已完成工作的简单补充。本文的贡献保持在投资端资产配置的透明优化框架内，并明确标示当前未覆盖的负债端约束范围。
 
 \subsection{主要结论}
 第一，在全球 ETF 资产池下，风险预算方法和层次化方法均展示了一定的配置价值。Global RRP 提供了一个可解释的全球多资产风险预算基准，HRP/HERC 则提供了依赖不同逻辑的层次化对照方案。长期配置研究不应局限于单一模型思路，而应在多个透明框架之间进行比较和讨论。
 
 第二，Improved Convex Adaptive Global RRP 在当前主样本（2021-01-01 起）中体现了较好的收益、回撤和低换手平衡。其净年化收益为 6.47\%，夏普比率为 0.96，最大回撤为 -3.51\%，平均月度换手率为 0.21\%。这一结果支持继续研究低换手、CVaR-aware 和组别约束在风险预算框架中的协同作用，但并不构成对任何单一维度的优先性断言。
 
-第三，HRP/HERC 是强 benchmark，不能被忽视。它们在当前样本中的收益和夏普表现具有竞争力，但在最大回撤和换手率方面与 Improved Convex Adaptive Global RRP 存在差异。本文的主线不是宣称某一模型全面优于所有 benchmark，而是比较不同方法在收益、风险、换手和约束表达能力之间的权衡。
+第三，HRP/HERC 是具有竞争力的层次化基准，不能被忽视。它们在当前样本中的收益和夏普表现良好，但在最大回撤和换手率方面与 Improved Convex Adaptive Global RRP 存在差异。本文的主线不是宣称某一模型全面优于所有 benchmark，而是比较不同方法在收益、风险、换手和约束表达能力之间的权衡。
 
 第四，多层验证框架提升了结论的透明度，但不构成未来收益的保证。CSCV/PBO 诊断的 PBO 为 0.3333，按 intermediate evidence 解读，提示仍存在候选选择偏差风险。Frozen OOS 按 pseudo-frozen 条件性证据解读，回顾性 holdout 切片提供额外的时间透明度。这些验证结果的意义在于限定结论的适用范围，而非消除不确定性。
 
-第五，本文的核心贡献在于可实施的约束表达、透明的优化框架和分层验证设计。最终组合权重由优化器在给定约束下产生，不依赖机器学习、图特征或市场状态模块直接输出交易信号。这种设计使模型更容易审计和复现，也更适合本科实证研究论文的规范表达。
+第五，本文的核心贡献在于将低换手约束、CVaR-aware 设计和组别约束纳入统一的凸优化框架，并通过分层验证设计限定结论的适用边界。最终组合权重由优化器在给定约束下产生，不依赖机器学习、图特征或市场状态模块直接输出交易信号。这一设计提高了模型的透明度和可审计性。
 
 上述结论说明，本文框架在当前样本和约束条件下具有一定解释价值，但其适用范围仍受到数据维度、投资端建模边界和未来市场不确定性的限制。
 
@@ -734,14 +734,14 @@ CVaR & 给定置信水平下尾部损失均值，衡量历史尾部风险 \\
 
 \section{无前视检查清单}
 \begin{itemize}
-  \item Returns are lagged correctly and realized after portfolio formation.
-  \item Covariance estimation uses trailing windows only.
-  \item Rebalance date inputs exclude future data.
-  \item Transaction costs are deducted from rebalance turnover.
-  \item Stress labels are used for ex post evaluation only.
-  \item Robustness diagnostics are not used for retuning the public model.
-  \item Bootstrap and PBO are validation-only diagnostics.
-  \item Frozen OOS is interpreted as pseudo-frozen when the period may have been observed.
+  \item 收益率按调仓日后实现顺序滞后计算，不提前使用未来收益。
+  \item 协方差估计仅使用调仓日前的历史窗口数据。
+  \item 再平衡日期输入不包含未来数据。
+  \item 交易成本在调仓换手上扣减。
+  \item 压力期标签仅用于事后评价，不作交易信号。
+  \item 稳健性诊断不用于重新选择或调优公开主模型参数。
+  \item Bootstrap 和 PBO 仅作为验证层诊断工具。
+  \item Frozen OOS 在可能已被开发过程观察时按 pseudo-frozen 条件性证据解读。
 \end{itemize}
 
 \clearpage
