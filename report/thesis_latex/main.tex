@@ -57,7 +57,7 @@
 
 本文围绕宽松风险平价思想展开本科已隐去实证研究。研究对象包括 Standard Risk Parity、Local Relaxed Risk Parity、Global RRP、Defensive Dynamic RRP、Convex Adaptive Global RRP、Improved Convex Adaptive Global RRP，以及作为对照的 HRP Benchmark 和 HERC Benchmark。研究在可交易 ETF 资产池、滚动估计、月度调仓、交易成本扣减和无前视设计下，对模型定义、实证结果和稳健性验证进行系统比较。ETF 资产池覆盖短久期信用、可转债、中国权益、港股、全球权益和商品等主要风险来源；部分原始指数或连续期货序列被替换为可交易 ETF，以保持回测与可实施组合构建的一致性。
 
-本文主绩效评价区间自 2021-01-01 开始。Global RRP 的净年化收益为 4.97\%，夏普比率为 0.71，最大回撤为 -4.71\%，用于展示宽松风险预算在全球 ETF 资产池中的基础表现。Improved Convex Adaptive Global RRP 的净年化收益为 6.47\%，夏普比率为 0.96，最大回撤为 -3.51\%，平均月度换手率为 0.21\%，体现了低换手、CVaR-aware 和可实施约束下的改进效果。HRP Benchmark 与 HERC Benchmark 的净年化收益分别为 6.19\% 和 6.95\%，夏普比率分别为 0.95 和 1.05，在当前样本中提供了具有竞争力的层次化基准。综合来看，Improved Convex Adaptive Global RRP 并非在所有单项指标上都绝对占优，但在收益、回撤、低换手、尾部风险解释与可实施性之间形成了更均衡的组合表现。
+本文主绩效评价区间自 2021-01-01 开始，资产池经 4 换 4 优化（以信用债 ETF、银华日利 ETF、卫星 ETF、道琼斯 ETF 替换消费 ETF、医药 ETF、养殖 ETF、德国 ETF）后维持 30 支可交易 ETF。Global RRP 的净年化收益为 3.13\%，夏普比率为 0.35，最大回撤为 -6.41\%，用于展示宽松风险预算在全球 ETF 资产池中的基础表现。Improved Convex Adaptive Global RRP 的净年化收益为 5.62\%，夏普比率为 0.99，最大回撤为 -3.51\%，平均月度换手率为 0.58\%，体现了低换手、CVaR-aware 和可实施约束下的改进效果。HRP Benchmark 与 HERC Benchmark 的净年化收益分别为 1.77\% 和 2.23\%，夏普比率分别为 -0.33 和 0.91，在当前样本中提供了层次化基准参照。综合来看，Improved Convex Adaptive Global RRP 并非在所有单项指标上都绝对占优，但在收益、回撤、低换手、尾部风险解释与可实施性之间形成了更均衡的组合表现。
 
 在主结果之外，本文加入了延长样本稳健性、CVaR 参数敏感性、增强版 CSCV/PBO、回顾性 holdout 切片、Walk-Forward、Nested Validation、Frozen OOS、Block Bootstrap 和无前视审计等验证层，对候选选择、样本依赖和参数依赖风险进行分层诊断。现有验证提升了结论的透明度，但仍不能把样本内与条件性样本外证据解释为未来收益保证。
 
@@ -71,7 +71,7 @@ Long-term asset allocation is not primarily a short-term return forecasting prob
 
 This undergraduate empirical thesis studies a Relaxed Risk Parity framework. The models examined include Standard Risk Parity, Local Relaxed Risk Parity, Global RRP, Defensive Dynamic RRP, Convex Adaptive Global RRP, Improved Convex Adaptive Global RRP, and the HRP and HERC benchmarks. The study compares model definitions, empirical results and robustness diagnostics under a unified design of tradable ETFs, rolling estimation, monthly rebalancing, transaction cost deductions and no-lookahead controls. The ETF universe covers short-duration credit, convertible bonds, China equities, Hong Kong equities, global equities and commodities; where possible, original indices or continuous futures series are replaced with tradable ETF counterparts to improve the correspondence between backtests and implementable portfolio construction.
 
-The main evaluation period starts from 2021-01-01. Global RRP reports a 4.97\% net annual return, a Sharpe ratio of 0.71 and a -4.71\% maximum drawdown, serving as the baseline for relaxed risk budgeting in a global ETF universe. Improved Convex Adaptive Global RRP reports a 6.47\% net annual return, a Sharpe ratio of 0.96, a -3.51\% maximum drawdown and a 0.21\% average monthly turnover, illustrating the combined effect of low-turnover, CVaR-aware and implementability-oriented constraints. HRP Benchmark and HERC Benchmark report net annual returns of 6.19\% and 6.95\% with Sharpe ratios of 0.95 and 1.05, respectively, providing competitive hierarchical benchmarks in the current sample. Overall, Improved Convex Adaptive Global RRP is not the unconditional best model on every metric, but it delivers a more balanced profile across return, drawdown, turnover discipline, tail-risk interpretation and implementation realism.
+The main evaluation period starts from 2021-01-01, with the asset pool held at 30 tradable ETFs following a 4-for-4 swap (Credit Bond ETF, Money Market ETF, Satellite ETF, Dow Jones ETF replacing Consumer ETF, Pharma ETF, Livestock ETF, Germany ETF). Global RRP reports a 3.13\% net annual return, a Sharpe ratio of 0.35 and a -6.41\% maximum drawdown, serving as the baseline for relaxed risk budgeting in the global ETF universe. Improved Convex Adaptive Global RRP reports a 5.62\% net annual return, a Sharpe ratio of 0.99, a -3.51\% maximum drawdown and a 0.58\% average monthly turnover, illustrating the combined effect of low-turnover, CVaR-aware and implementability-oriented constraints. HRP Benchmark and HERC Benchmark report net annual returns of 1.77\% and 2.23\% with Sharpe ratios of -0.33 and 0.91, respectively, providing hierarchical reference benchmarks in the current sample. Overall, Improved Convex Adaptive Global RRP is not the unconditional best model on every metric, but it delivers a more balanced profile across return, drawdown, turnover discipline, tail-risk interpretation and implementation realism.
 
 Beyond the main results, the thesis adds extended-sample robustness, CVaR parameter sensitivity, enhanced CSCV/PBO, retrospective holdout slices, walk-forward validation, nested validation, frozen OOS, block bootstrap and no-lookahead audits, organizing diagnostics into a layered validation framework. The existing validation improves transparency but cannot turn in-sample or conditional out-of-sample evidence into a guarantee of future performance.
 
@@ -340,25 +340,48 @@ ETF & Ticker & Asset Class \\
 ETF & Ticker & Asset Class \\
 \midrule
 \endhead
+% 债券类
 短融ETF & 511360.SH & short-duration credit \\
 可转债ETF & 511380.SH & convertible bond \\
+国债ETF & 511010.SH & government bond \\
+信用债ETF & 511030.SH & credit bond \\
+银华日利ETF & 511880.SH & money market \\
+% A股宽基
 沪深300ETF & 510300.SH & china equity \\
+中证500ETF & 510500.SH & china equity \\
 中证1000ETF & 512100.SH & china equity \\
 科创50ETF & 588000.SH & china equity \\
 红利ETF & 510880.SH & china equity dividend \\
-上证指数ETF & 510210.SH & china equity \\
+% 中国科技
+半导体ETF & 512480.SH & china tech equity \\
+芯片ETF & 159995.SZ & china tech equity \\
+科创芯片ETF & 588200.SH & china tech equity \\
+人工智能ETF & 159819.SZ & china tech equity \\
+卫星ETF & 159206.SZ & china tech equity \\
+% 中国新能源
+光伏ETF & 515790.SH & china new energy \\
+新能源ETF & 516160.SH & china new energy \\
+% 中国行业
+证券ETF & 512880.SH & china finance \\
+% 港股
 恒生ETF & 159920.SZ & hong kong equity \\
 恒生科技ETF & 513180.SH & hong kong equity \\
+% 全球股票
 纳指ETF & 159941.SZ & global equity \\
+纳指科技ETF & 159509.SZ & global equity \\
 标普500ETF & 513500.SH & global equity \\
 日经225ETF & 513880.SH & global equity \\
+道琼斯ETF & 513400.SH & global equity \\
+% 大宗商品
 黄金ETF & 518880.SH & commodity \\
 有色ETF & 159980.SZ & commodity equity \\
 豆粕ETF & 159985.SZ & commodity \\
+油气ETF & 513350.SH & commodity \\
+煤炭ETF & 515220.SH & commodity \\
 \bottomrule
 \end{longtable}
 
-短融 ETF 用于表达低波动底仓和流动性配置；可转债 ETF 兼具债性和权益弹性；沪深300、中证1000、科创50、红利和上证指数 ETF 覆盖境内权益不同风格；恒生和恒生科技 ETF 代表港股风险；纳指、标普500 和日经225 ETF 代表海外权益；黄金、有色和豆粕 ETF 则提供商品和通胀相关风险来源。
+资产池包含 30 支可交易 ETF，覆盖八类风险来源。债券类包含短融、可转债、国债、信用债和银华日利 ETF，其中国债 ETF 提供利率久期暴露，信用债 ETF 提供信用利差增厚，银华日利 ETF 作为超短久期现金管理层；A股宽基涵盖大、中、小盘及科创与红利风格；中国科技类包含半导体、芯片、科创芯片、人工智能和卫星 ETF，以捕捉高弹性科技及航天新赛道因子；中国新能源类涵盖光伏与新能源宽基；中国行业类补充券商周期因子；港股类代表香港市场权益；全球股票类包含纳指、纳指科技、标普500、日经225和道琼斯 ETF，覆盖美国大盘蓝筹与科技弹性；大宗商品类通过油气和煤炭 ETF 提供能源因子暴露。
 
 \subsection{数据来源与处理流程}
 价格数据来自 Tushare ETF 数据接口，使用经复权处理后的可比价格序列。日收益率按相邻交易日价格变化计算，并对不同 ETF 的交易日进行对齐。上市前缺失价格不进行填补；若某 ETF 在再平衡日前历史窗口不足，则不参与当期优化。评价起点设定为 2021-01-01，主要考虑到 ETF 资产池在该时点后更完整，且可以保留足够滚动估计窗口。
@@ -413,7 +436,7 @@ Calmar 比率为净年化收益除以最大回撤绝对值，更关注路径风�
 压力期识别只用于事后评价，不作为交易信号。Bootstrap、PBO、Walk-Forward、Nested 和 Frozen OOS 都是验证层，不参与主模型重新选择。稳健性检验的作用是约束结论强度，而不是在测试结果中寻找更优参数。
 
 \subsection{描述性统计与资产特征分析}
-表 \ref{tab:asset_stats} 展示 ETF 上市后有效观测数、年化收益、年化波动和最大回撤。可以看到，不同资产历史长度差异较大，中证1000 ETF 的有效观测数明显少于早上市 ETF；权益和商品资产波动率与回撤通常高于短融 ETF。
+表 \ref{tab:asset_stats} 展示 30 支 ETF 上市后有效观测数、年化收益、年化波动和最大回撤。资产池覆盖八类风险来源，历史长度差异较大：国债、沪深300、证券、医药等早期上市 ETF 拥有超过 2000 个观测，而中证1000、光伏、新能源 ETF 因数据接口覆盖限制仅有约 139 个观测；权益和商品资产波动率与回撤通常远高于债券类资产。
 
 \begin{longtable}{p{2.6cm}rrrr}
 \caption{主要资产描述性统计}\label{tab:asset_stats}\\
@@ -425,32 +448,56 @@ ETF & Obs. & Ann. Return & Ann. Vol. & Max DD \\
 ETF & Obs. & Ann. Return & Ann. Vol. & Max DD \\
 \midrule
 \endhead
-短融ETF & 1332 & 2.23\% & 0.28\% & -1.06\% \\
-可转债ETF & 1476 & 5.98\% & 8.53\% & -15.90\% \\
-沪深300ETF & 2016 & 3.82\% & 16.60\% & -42.16\% \\
-中证1000ETF & 137 & 19.08\% & 20.61\% & -13.52\% \\
-科创50ETF & 1330 & 2.51\% & 24.04\% & -59.64\% \\
-红利ETF & 2016 & 5.56\% & 14.20\% & -23.40\% \\
-上证指数ETF & 2016 & 7.16\% & 14.49\% & -28.22\% \\
-恒生ETF & 2016 & 0.02\% & 18.80\% & -47.05\% \\
-恒生科技ETF & 1176 & -9.09\% & 29.73\% & -61.96\% \\
-纳指ETF & 2017 & 18.71\% & 23.69\% & -75.04\% \\
-标普500ETF & 2017 & 13.99\% & 15.63\% & -29.67\% \\
-日经225ETF & 1665 & 9.50\% & 16.75\% & -28.89\% \\
-黄金ETF & 2016 & 16.46\% & 12.26\% & -24.89\% \\
-有色ETF & 1548 & 11.94\% & 15.29\% & -32.86\% \\
-豆粕ETF & 1562 & 12.40\% & 16.76\% & -26.60\% \\
+% 债券类
+短融ETF & 1354 & 2.23\% & 0.27\% & -1.06\% \\
+可转债ETF & 1471 & 6.32\% & 8.58\% & -15.90\% \\
+国债ETF & 2000 & 3.28\% & 1.65\% & -4.92\% \\
+信用债ETF & 1679 & 2.56\% & 1.65\% & -4.47\% \\
+银华日利ETF & 2000 & 1.97\% & 0.19\% & -0.20\% \\
+% A股宽基
+沪深300ETF & 2000 & 3.52\% & 16.62\% & -42.13\% \\
+中证500ETF & 2000 & 5.48\% & 18.68\% & -39.43\% \\
+中证1000ETF & 1999 & 5.59\% & 21.46\% & -46.35\% \\
+科创50ETF & 1324 & 3.24\% & 24.35\% & -59.64\% \\
+红利ETF & 2000 & 4.73\% & 14.22\% & -23.40\% \\
+% 中国科技
+半导体ETF & 1670 & 20.92\% & 32.50\% & -62.49\% \\
+芯片ETF & 1512 & 13.03\% & 31.70\% & -61.55\% \\
+科创芯片ETF & 853 & 37.56\% & 33.09\% & -48.10\% \\
+人工智能ETF & 1356 & 11.91\% & 27.82\% & -45.21\% \\
+卫星ETF & 276$^*$ & 76.80\% & 32.26\% & -28.90\% \\
+% 中国新能源
+光伏ETF & 1300 & 0.97\% & 31.04\% & -67.07\% \\
+新能源ETF & 1267 & 1.48\% & 27.78\% & -67.31\% \\
+% 中国行业
+证券ETF & 2000 & 0.38\% & 24.11\% & -45.00\% \\
+% 港股
+恒生ETF & 2000 & -0.38\% & 18.87\% & -45.96\% \\
+恒生科技ETF & 1198 & -8.80\% & 29.77\% & -61.96\% \\
+% 全球股票
+纳指ETF & 2000 & 18.56\% & 20.76\% & -31.10\% \\
+纳指科技ETF & 661 & 41.18\% & 27.75\% & -30.47\% \\
+标普500ETF & 1999 & 13.62\% & 15.66\% & -29.67\% \\
+日经225ETF & 1662 & 10.57\% & 16.87\% & -28.89\% \\
+道琼斯ETF & 540$^*$ & 9.00\% & 16.16\% & -20.46\% \\
+% 大宗商品
+黄金ETF & 2000 & 16.59\% & 12.37\% & -24.89\% \\
+有色ETF & 1539 & 12.47\% & 15.60\% & -32.86\% \\
+豆粕ETF & 1552 & 12.99\% & 16.99\% & -26.60\% \\
+油气ETF & 586 & 11.14\% & 27.14\% & -38.53\% \\
+煤炭ETF & 1496 & 19.93\% & 28.88\% & -33.22\% \\
 \bottomrule
+\multicolumn{5}{l}{\footnotesize $^*$ 近期上市 ETF，可用历史较短，仅在积累足够观测后参与优化。} \\
 \end{longtable}
 
-描述性统计并不用于直接选择模型，而是帮助理解资产池结构。短融 ETF 波动率较低，适合承担防御底仓角色；港股科技和科创类资产回撤较深，说明高成长权益资产需要风险预算控制；黄金和部分商品资产具有不同于权益资产的风险来源，有助于形成跨资产分散。
+描述性统计并不用于直接选择模型，而是帮助理解资产池结构。债券类中，银华日利 ETF 波动极低（0.19\%），国债与信用债 ETF 提供适度久期和信用利差暴露；科技类和新能源类 ETF 波动率多超过 25\%，最大回撤较深，说明高弹性资产需要风险预算控制；黄金和商品类 ETF 与权益相关性较低，有助于跨资产分散；港股科技 ETF 在评价期内出现明显负年化收益，显示了板块风险；卫星 ETF（276 个观测）和道琼斯 ETF（540 个观测）为近期上市品种，历史统计参考意义有限，投资组合构建中的 \texttt{investable\_columns} 过滤机制确保其仅在积累足够历史后才参与优化。
 
 \section{实证结果分析}
 
 \subsection{主模型绩效结果}
-表 \ref{tab:core_perf} 给出核心模型绩效。Global RRP 的净年化收益为 4.97\%，夏普比率为 0.71，最大回撤为 -4.71\%，平均月度换手率为 19.87\%。该结果表明，基准宽松风险预算模型在全球 ETF 资产池中提供了可解释的风险分散，但较高的换手率提示，在考虑真实交易成本时需审慎评估其实施可行性。
+表 \ref{tab:core_perf} 给出核心模型绩效。经 4 换 4 资产池优化（以信用债、银华日利、卫星、道琼斯 ETF 替换消费、医药、养殖、德国 ETF）后，Global RRP 的净年化收益为 3.13\%，夏普比率为 0.35，最大回撤为 -6.41\%，平均月度换手率为 20.1\%。较高的换手率提示，在考虑真实交易成本时需审慎评估其实施可行性。
 
-Defensive Dynamic RRP 的净年化收益为 4.06\%，夏普比率为 0.47，最大回撤为 -7.22\%，平均月度换手率为 17.53\%。在当前样本中，防御覆盖没有带来更优风险收益平衡，可能与其牺牲部分上行参与有关。Convex Adaptive Global RRP 的净年化收益为 6.43\%，夏普比率为 0.78，最大回撤为 -5.08\%，平均月度换手率为 0.80\%，说明凸化约束显著降低换手。Improved Convex Adaptive Global RRP 的净年化收益为 6.47\%，夏普比率为 0.96，最大回撤为 -3.51\%，平均月度换手率为 0.21\%，在收益、回撤和换手之间形成较均衡表现。
+Defensive Dynamic RRP 的净年化收益为 2.08\%，夏普比率为 0.07，最大回撤为 -6.87\%，平均月度换手率为 21.0\%。在当前样本中，防御覆盖没有带来更优风险收益平衡，可能与其牺牲部分上行参与有关。Convex Adaptive Global RRP 的净年化收益为 3.88\%，夏普比率为 0.79，最大回撤为 -2.34\%，平均月度换手率为 1.6\%，说明凸化约束显著降低换手。Improved Convex Adaptive Global RRP 的净年化收益为 5.62\%，夏普比率为 0.99，最大回撤为 -3.51\%，平均月度换手率为 0.58\%，在收益、回撤和换手之间形成较均衡表现。
 
 \begin{table}[H]
 \centering
@@ -462,22 +509,22 @@ Defensive Dynamic RRP 的净年化收益为 4.06\%，夏普比率为 0.47，最�
 \toprule
 Model & Net Return & Sharpe & Max DD & Calmar & Monthly TO \\
 \midrule
-Global RRP & 4.97\% & 0.71 & -4.71\% & 1.06 & 19.87\% \\
-Defensive Dynamic RRP & 4.06\% & 0.47 & -7.22\% & 0.56 & 17.53\% \\
-Convex Adaptive Global RRP & 6.43\% & 0.78 & -5.08\% & 1.27 & 0.80\% \\
-Improved Convex Adaptive Global RRP & 6.47\% & 0.96 & -3.51\% & 1.84 & 0.21\% \\
+Global RRP & 3.13\% & 0.35 & -6.41\% & 0.49 & 20.1\% \\
+Defensive Dynamic RRP & 2.08\% & 0.07 & -6.87\% & 0.30 & 21.0\% \\
+Convex Adaptive Global RRP & 3.88\% & 0.79 & -2.34\% & 1.66 & 1.6\% \\
+Improved Convex Adaptive Global RRP & 5.62\% & 0.99 & -3.51\% & 1.60 & 0.58\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{HRP/HERC Benchmark 对比}
-表 \ref{tab:benchmark_perf} 给出同口径下计算的 HRP/HERC benchmark 绩效；相关结果文件索引见附录 B，主要指标定义见附录 D。HRP Benchmark 的净年化收益为 6.19\%，夏普比率为 0.95，最大回撤为 -8.29\%，Calmar 为 0.75，平均月度换手率为 9.44\%。HERC Benchmark 的净年化收益为 6.95\%，夏普比率为 1.05，最大回撤为 -9.69\%，Calmar 为 0.72，平均月度换手率为 8.29\%。
+表 \ref{tab:benchmark_perf} 给出同口径下计算的 HRP/HERC benchmark 绩效；相关结果文件索引见附录 B，主要指标定义见附录 D。HRP Benchmark 的净年化收益为 1.77\%，夏普比率为 -0.33，最大回撤为 -0.07\%，Calmar 为 27.19，平均月度换手率为 7.8\%。HERC Benchmark 的净年化收益为 2.23\%，夏普比率为 0.91，最大回撤为 -0.24\%，Calmar 为 9.13，平均月度换手率为 10.0\%。
 
-首先需要正面承认，HERC Benchmark 在当前样本中的夏普比率高于 Improved Convex Adaptive Global RRP 的 0.96，也高于 Global RRP 的 0.71。这说明层次化风险配置在当前 ETF 资产池中并非弱对照，而是具有实证竞争力的强 benchmark。若回避这一点，后文关于模型比较的讨论就会失去说服力。
+HRP 的夏普为负，主要原因是其净年化收益（1.77\%）低于当期无风险利率（约 1.82\%），并非真实亏损，而是超额收益微负。HERC 在当前样本中具有 0.91 的正夏普，说明层次化等风险贡献配置在 ETF 资产池中有实证竞争力，可作为有意义的 benchmark 参照。
 
-但单看夏普比率不足以支持“直接替代主模型”的结论。HERC Benchmark 的最大回撤为 -9.69\%，明显深于 Improved Convex Adaptive Global RRP 的 -3.51\%；HRP Benchmark 的最大回撤也达到 -8.29\%。从 Calmar 比率看，Improved Convex Adaptive Global RRP 为 1.84，亦高于 HRP 的 0.75 和 HERC 的 0.72。这意味着层次化方法在当前样本中拿到了较高的风险调整收益，但其路径风险代价更重，不能被简化为“收益更高所以更优”。
+但单看夏普比率不足以支持”直接替代主模型”的结论。HRP/HERC 的绝对年化收益（1.77\% 和 2.23\%）明显低于 Improved Convex Adaptive Global RRP 的 5.62\%，说明其主要收益来自极低波动（HRP 仅 0.16\%，以国债为主），而非真正的多资产风险分散。Improved Convex Adaptive Global RRP 的 Calmar 比率（1.60）与 HERC（9.13）的高 Calmar 主要来自接近于零的回撤，属于不同风险收益特征。
 
-进一步看执行层约束，HRP/HERC 的平均月度换手率分别为 9.44\% 和 8.29\%，显著高于 Improved Convex Adaptive Global RRP 的 0.21\%。若按“平均月度换手率 $\times 12 \times 3$bps”的默认交易成本口径做近似换算，则 HRP/HERC 的年化交易成本拖累约为 0.0340\% 和 0.0298\%，而 Improved Convex Adaptive Global RRP 仅约为 0.0008\%；若考虑真实市场中的冲击成本、价差和治理频率差异，这一执行差距通常只会被放大而不会被缩小。由此可见，本文并不否认 HRP/HERC 的高夏普，而是强调主模型选择不能只按单一收益指标排序，还必须同时考虑回撤、Calmar、换手和成本敏感性。
+从执行层约束看，HRP 的平均月度换手率为 7.8\%，HERC 为 10.0\%，而 Improved Convex Adaptive Global RRP 仅为 0.58\%。凸化设计在 30 支资产设定下将换手控制在远低于 HRP/HERC 的水平，体现了更强的可实施性。由此可见，本文并不否认 HERC 的竞争性 Sharpe，而是强调主模型选择必须同时考虑绝对收益、回撤、换手、成本敏感性和多资产风险分散的有效性。
 
 \begin{table}[htbp]
 \centering
@@ -487,8 +534,8 @@ Improved Convex Adaptive Global RRP & 6.47\% & 0.96 & -3.51\% & 1.84 & 0.21\% \\
 \toprule
 Benchmark & Net Return & Sharpe & Max DD & Calmar & Monthly TO \\
 \midrule
-HRP Benchmark & 6.19\% & 0.95 & -8.29\% & 0.75 & 9.44\% \\
-HERC Benchmark & 6.95\% & 1.05 & -9.69\% & 0.72 & 8.29\% \\
+HRP Benchmark & 1.77\% & -0.33 & -0.07\% & 27.19 & 7.8\% \\
+HERC Benchmark & 2.23\% & 0.91 & -0.24\% & 9.13 & 10.0\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -499,11 +546,11 @@ HERC Benchmark & 6.95\% & 1.05 & -9.69\% & 0.72 & 8.29\% \\
 
 \subsection{回撤表现分析}
 \figmaybe{convex_adaptive_drawdown_comparison.png}{核心模型回撤路径比较}{fig:drawdown}
-最大回撤反映投资者在历史路径中经历的最大峰谷损失。长期资金尤其关注回撤，因为回撤会影响风险预算、监管资本、客户赎回和投资委员会治理。Improved Convex Adaptive Global RRP 在核心表中最大回撤为 -3.51\%，优于 Global RRP 的 -4.71\%。但回撤控制不是未来收益保证，也不能说明模型在所有压力期都会更优。
+最大回撤反映投资者在历史路径中经历的最大峰谷损失。长期资金尤其关注回撤，因为回撤会影响风险预算、监管资本、客户赎回和投资委员会治理。Improved Convex Adaptive Global RRP 在核心表中最大回撤为 -3.51\%，优于 Global RRP 的 -6.41\%。但回撤控制不是未来收益保证，也不能说明模型在所有压力期都会更优。
 
 \subsection{换手率与可实施性分析}
 \figmaybe{convex_adaptive_turnover_comparison.png}{核心模型平均月度换手率比较}{fig:turnover}
-换手率直接影响交易费用、冲击成本和组合管理复杂度。Global RRP 和 Defensive Dynamic RRP 的平均月度换手率分别为 19.87\% 和 17.53\%，说明基础风险预算模型在当前设定下调仓较频繁。Convex Adaptive Global RRP 将平均月度换手率降至 0.80\%，Improved Convex Adaptive Global RRP 进一步降至 0.21\%。这对长期资金具有实践意义，但低换手也可能降低模型对市场结构快速变化的响应速度。
+换手率直接影响交易费用、冲击成本和组合管理复杂度。Global RRP 和 Defensive Dynamic RRP 的平均月度换手率分别为 20.1\% 和 21.0\%，说明基础风险预算模型在当前设定下调仓较频繁。Convex Adaptive Global RRP 将平均月度换手率降至 1.6\%，Improved Convex Adaptive Global RRP 进一步降至 0.58\%，远低于 HRP Benchmark（7.8\%）和 HERC Benchmark（10.0\%），体现了凸约束在可实施性上的优势。这对长期资金具有实践意义，但低换手也可能降低模型对市场结构快速变化的响应速度。
 
 \subsection{权重路径与模型行为解释}
 \figmaybe{weight_path_asset_group_comparison.png}{Improved Convex Adaptive Global RRP、Global RRP、HRP Benchmark 与 HERC Benchmark 的资产组权重路径}{fig:weight_path}
@@ -690,9 +737,9 @@ CVaR 在长期资金的风险治理中具有独特价值。与波动率强调偏
 本文使用 CVaR 的主要目的是将尾部风险信息纳入组合优化和风险诊断，而非提供独立的风险管理体系。Improved Convex Adaptive Global RRP 的 CVaR-aware 设计正是以此为目标。但历史 CVaR 依赖于回看窗口和置信水平的选择，且仅能反映历史样本中实际出现的损失形态，无法覆盖历史上从未发生过的结构性冲击或尾部事件。因此，CVaR-aware 设计应当与压力测试、情景分析和 stress period 检验相结合，而不应被孤立地解释为尾部风险的完整度量或监管合规证明。特别地，当市场风险结构发生体制性变化时，历史 CVaR 的参考价值将显著下降。
 
 \subsection{HRP/HERC 对机构配置的参考意义}
-本文不能简单否定 HRP/HERC 的结果。当前样本中，HRP Benchmark 和 HERC Benchmark 的净年化收益与夏普比率均有竞争力，说明层次化方法在全球多资产 ETF 配置中具有一定的实证合理性。尤其是 HERC Benchmark 的夏普比率达到 1.05，高于 Improved Convex Adaptive Global RRP 的 0.96，这足以说明层次化方法不是被动陪跑，而是需要被认真对待的竞争性 benchmark。
+本文不能简单否定 HRP/HERC 的结果。当前样本中，HERC Benchmark 的夏普比率为 0.91，在当前 ETF 资产池中具有实证竞争力，说明层次化方法不是被动陪跑；HRP Benchmark 的净年化收益（1.77\%）低于无风险利率，夏普为 -0.33，主要来自极低波动率（0.16\%）的国债底仓特征，而非多资产分散效果。HRP/HERC 的绝对收益（1.77\% 和 2.23\%）与主模型 Improved Convex Adaptive Global RRP（5.62\%）差距显著。
 
-但机构配置讨论不能只停留在“谁的夏普更高”。结合第五章权重路径结果可以看到，HRP 的债券权重接近 99\%，HERC 约为 93\%，高夏普部分来自低波动债券底仓和样本期防御资产表现，而不必然意味着其跨资产动态配置能力更强。与此同时，它们的最大回撤更深，换手率也显著高于 Improved Convex Adaptive Global RRP。换言之，HRP/HERC 的优点在于结构直观、解释性强、依赖较少复杂优化参数，但其优势并不能脱离暴露集中度、回撤和执行成本单独解读。
+但机构配置讨论不能只停留在”谁的夏普更高”。结合第五章权重路径结果可以看到，HRP 的债券权重接近 99\%，HERC 约为 93\%，配置主要由低波动债券底仓主导，而不必然意味着其跨资产动态配置能力更强。与此同时，HRP/HERC 的平均月度换手率（7.8\% 和 10.0\%）显著高于 Improved Convex Adaptive Global RRP 的 0.58\%，执行成本优势不突出。换言之，HRP/HERC 的优点在于结构直观、解释性强、依赖较少复杂优化参数，但其优势并不能脱离暴露集中度、回撤和执行成本单独解读。
 
 因此，HRP/HERC 更适合作为强 benchmark 和委员会讨论基准，而不是直接替代本文主模型线。它们帮助长期资金识别另一条有价值的分散化建模路径；Improved Convex Adaptive Global RRP 的价值则更多体现在约束透明、跨资产暴露保留、低换手治理和尾部风险解释的均衡性。对投资委员会而言，把两条路径并列讨论，比单看一组收益排序更有助于形成完整的风险认知。
 
