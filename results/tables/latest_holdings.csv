@@ -1,31 +1,31 @@
 ﻿holding_month,as_of_date,rebalance_date,model,allocation_type,etf,ticker,asset_class,weight,weight_pct
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,日利ETF,511880.SH,money market,0.1879721758,18.7972175759
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,信用债ETF,511030.SH,credit bond,0.1798811191,17.9881119135
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,5年国债ETF,511010.SH,government bond,0.1783539194,17.8353919364
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,10年国债ETF,511260.SH,government bond,0.1762292519,17.6229251881
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,豆粕ETF,159985.SZ,commodity,0.0332845852,3.3284585205
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,能源化工期货ETF,159981.SZ,commodity,0.0306115801,3.0611580057
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,消费ETF,159928.SZ,china consumer,0.0299098844,2.9909884405
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,红利ETF,510880.SH,china equity dividend,0.0260427931,2.6042793104
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,可转债ETF,511380.SH,convertible bond,0.0255888272,2.5588827232
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,欧洲ETF,513030.SH,global equity,0.0219840911,2.1984091077
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,标普500ETF,513500.SH,global equity,0.0212782590,2.1278259006
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,恒生ETF,159920.SZ,hong kong equity,0.0158383228,1.5838322769
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,沪深300ETF,510300.SH,china equity,0.0125082691,1.2508269070
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,证券ETF,512880.SH,china finance,0.0120162711,1.2016271147
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,原油ETF,162411.SZ,commodity,0.0117924576,1.1792457566
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,纳指ETF,159941.SZ,global equity,0.0104776885,1.0477688505
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,有色金属期货ETF,159980.SZ,commodity,0.0083737871,0.8373787058
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,中证2000ETF,563300.SH,china equity,0.0055927331,0.5592733100
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,军工ETF,512660.SH,china defense,0.0037198445,0.3719844453
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,黄金ETF,518880.SH,commodity,0.0022377861,0.2237786086
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,新能源ETF,516160.SH,china new energy,0.0021079735,0.2107973455
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,中证1000ETF,512100.SH,china equity,0.0017786551,0.1778655061
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,半导体ETF,512480.SH,china tech equity,0.0010569314,0.1056931375
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,科创50ETF,588000.SH,china tech equity,0.0010346511,0.1034651119
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,煤炭ETF,515220.SH,commodity,0.0003248306,0.0324830606
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,中证500ETF,510500.SH,china equity,0.0000026157,0.0002615687
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,日经225ETF,513880.SH,global equity,0.0000005067,0.0000506657
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,创业板ETF,159915.SZ,china equity,0.0000001341,0.0000134100
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,人工智能ETF,159819.SZ,china tech equity,0.0000000524,0.0000052444
-2026-11,2026-11-13,2026-11-20,Global RRP,weekly_target_forecast,白银LOF,161226.SZ,commodity,0.0000000035,0.0000003517
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,日利ETF,511880.SH,money market,0.1903080666,19.0308066634
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,信用债ETF,511030.SH,credit bond,0.1807307392,18.0730739163
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,5年国债ETF,511010.SH,government bond,0.1795794547,17.9579454725
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,10年国债ETF,511260.SH,government bond,0.1751722509,17.5172250866
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,豆粕ETF,159985.SZ,commodity,0.0321935601,3.2193560076
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,消费ETF,159928.SZ,china consumer,0.0310447116,3.1044711606
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,能源化工期货ETF,159981.SZ,commodity,0.0296861901,2.9686190117
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,红利ETF,510880.SH,china equity dividend,0.0276237331,2.7623733103
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,可转债ETF,511380.SH,convertible bond,0.0243929401,2.4392940061
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,标普500ETF,513500.SH,global equity,0.0202526191,2.0252619103
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,欧洲ETF,513030.SH,global equity,0.0202088960,2.0208895982
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,恒生ETF,159920.SZ,hong kong equity,0.0160726618,1.6072661768
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,沪深300ETF,510300.SH,china equity,0.0134127265,1.3412726533
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,证券ETF,512880.SH,china finance,0.0129304263,1.2930426330
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,原油ETF,162411.SZ,commodity,0.0112482141,1.1248214100
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,纳指ETF,159941.SZ,global equity,0.0097881745,0.9788174499
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,有色金属期货ETF,159980.SZ,commodity,0.0084112984,0.8411298408
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,中证2000ETF,563300.SH,china equity,0.0042560525,0.4256052506
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,军工ETF,512660.SH,china defense,0.0032091481,0.3209148100
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,新能源ETF,516160.SH,china new energy,0.0027020197,0.2702019701
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,黄金ETF,518880.SH,commodity,0.0015761762,0.1576176227
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,科创50ETF,588000.SH,china tech equity,0.0015045965,0.1504596478
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,半导体ETF,512480.SH,china tech equity,0.0012058546,0.1205854565
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,中证1000ETF,512100.SH,china equity,0.0011946394,0.1194639419
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,煤炭ETF,515220.SH,commodity,0.0011861350,0.1186135040
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,中证500ETF,510500.SH,china equity,0.0001060128,0.0106012761
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,日经225ETF,513880.SH,global equity,0.0000026480,0.0002647956
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,创业板ETF,159915.SZ,china equity,0.0000000422,0.0000042211
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,人工智能ETF,159819.SZ,china tech equity,0.0000000112,0.0000011200
+2026-11,2026-11-20,2026-11-27,Global RRP,weekly_target_forecast,白银LOF,161226.SZ,commodity,0.0000000008,0.0000000762
