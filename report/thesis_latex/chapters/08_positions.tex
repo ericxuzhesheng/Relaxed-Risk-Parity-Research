@@ -1,6 +1,6 @@
 \subsection{配置路径与市场状态}
 \label{sec:positions}
-图\ref{fig:weight_path}按周列出目标权重，货币工具单列，其余基金共用一套色阶。同一种颜色始终表示同一资本权重区间，各档宽度可由图例查得。国债和信用债在较长时期内维持相对稳定的持仓，权益与商品相关工具的权重则随估计输入调整。
+图\ref{fig:weight_path}中，同一种颜色在不同基金、不同时点都对应同一段权重区间。货币工具单独列示，其余基金共用图例，读数时需注意各档宽度不同。国债和信用债在较长时期内占据相对稳定的资金份额，权益和商品相关工具则随各期估计调整。
 
 \figmaybe{primary_weights.pdf}{Global RRP 周度目标权重}{fig:weight_path}
 \FloatBarrier
@@ -23,7 +23,7 @@
 \fitthesistable{\input{generated_brinson_summary.tex}}
 \end{table}
 
-表\ref{tab:brinson_summary}报告单日效应的算术平均值，每个基点等于 0.01 个百分点。复合年化收益还取决于每日收益的累积过程。此处按沪深300ETF 当日实际收益为负识别下跌日，表\ref{tab:position_states}的市场状态则只用调仓前的数据。
+表\ref{tab:brinson_summary}的数字表示每天平均相差多少个基点，一个基点为 0.01 个百分点。下跌日按沪深300ETF 当日收益小于零选取。表\ref{tab:position_states}的划分则在调仓前完成，使用的是此前的市场表现。
 
-在沪深300ETF 下跌的交易日，主模型相对原始 Equal Weight 的日均净收益差为\attrEqualNetDown{}个基点。扩大到整个样本后为\attrEqualNetAll{}个基点。下跌日的缓冲伴随全期收益的机会成本。改用风险匹配等权路径作基准，全样本与下跌日的日均净差分别为\attrMatchedNetAll{}和\attrMatchedNetDown{}个基点。归因解释了相对哪个基准取得收益差，承担了多少风险还要结合波动、回撤和消融结果判断。
+相对于 Equal Weight，主模型在境内宽基下跌日平均多取得\attrEqualNetDown{}个基点的净收益，全样本的日均差额却为\attrEqualNetAll{}个基点。较低的风险敞口在下跌日缓冲了损失，全期也付出了收益代价。若等权基准先与货币工具混合以匹配事前风险，全样本和下跌日的日均差额分别为\attrMatchedNetAll{}和\attrMatchedNetDown{}个基点。两组差额须结合各自基准的实际波动和回撤解读。
 \FloatBarrier

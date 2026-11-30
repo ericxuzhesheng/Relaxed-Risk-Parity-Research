@@ -1,7 +1,7 @@
 \subsection{持仓结构与风险水平的解释}
-Global RRP 平均将\primaryCashMean{}的资金配置于货币 ETF。若将两只国债工具和一只信用债工具一并计入，平均合计权重为\primaryDefensiveMean。现金与债券占用较多资本，有助于解释组合为何波动较低，也意味着权益上涨时组合参与较少。国债仍承担利率风险，信用债还承担信用风险。第\ref{sec:positions}节进一步比较不同调仓前市场状态下的持仓。
+在 Global RRP 的平均持仓中，货币 ETF 占\primaryCashMean{}。加上两只国债工具和一只信用债工具后，合计占\primaryDefensiveMean。这样的资金分配使组合较少随权益市场波动，也减少了上涨时的收益参与。三只债券工具仍承受利率风险，信用债另有信用风险。第\ref{sec:positions}节按调仓前市场状态进一步查看这些权重。
 
-货币工具的实际日收益相对平稳，但收缩估计会把它的方差向所有资产的共同水平拉近。它既可能占用较多资本，也可能在模型中承担较高的估计风险。表\ref{tab:group_risk_contribution}固定持仓，仅替换协方差矩阵，以观察这一估计选择的影响。
+观察货币持仓时，资金占比与风险份额要分别计算。货币工具的实际日收益波动很小，但向共同方差水平收缩会提高它在模型中的估计风险。表\ref{tab:group_risk_contribution}用两套矩阵对同一组持仓作了核算。
 
 \begin{table}[htbp]\centering
 \caption{同一目标持仓在两种协方差尺度下的风险贡献份额}\label{tab:group_risk_contribution}
@@ -11,13 +11,13 @@ Global RRP 平均将\primaryCashMean{}的资金配置于货币 ETF。若将两�
 
 表\ref{tab:group_risk_contribution}按资产组汇总每个决策日的风险贡献。给定同一组目标权重，货币工具在样本协方差下的风险份额很小，在收缩矩阵下则明显较高。权益与商品占用的资本较少，却承担较多的样本风险。两种矩阵各自将组合风险分解为百分之百，资本占比则以资金总额为分母。
 
-因此，参考组合达到等预算，是相对于求解时的收缩矩阵而言。要解释持仓的经济效果，还需查看资金实际投向哪些资产，以及这些资产随后产生怎样的收益与损失。
+因此，第一阶段所称的风险贡献均衡，须连同生成参考权重的收缩矩阵理解。实际持有货币与债券获得了多少收益，还要回到基金价格和持仓路径核算。
 
-在主模型的 Ledoit--Wolf 矩阵下，先找出每个决策日偏离等预算最多的资产，再对各期最大偏离取平均。最终组合的结果为\diagPrimaryRCError{}个百分点，风险预算参考仅为\diagReferenceRCError{}个百分点（表\ref{tab:diagnostic_mechanism}）。从参考到最终配置的这段差距，反映了模型对方差和预测收益要求的权衡。
+表\ref{tab:diagnostic_mechanism}在每个调仓日找出风险份额偏离等预算最远的资产，再将这些最大偏离取平均。按求解所用的 Ledoit--Wolf 矩阵衡量，参考组合仅偏离\diagReferenceRCError{}个百分点，最终组合则偏离\diagPrimaryRCError{}个百分点。前者反映求解误差，后者包含为控制方差和预测收益短缺而主动做出的权重调整。
 
 \subsubsection{资本距离与风险偏离的配对诊断}
 \label{sec:tracking_risk_empirical}
-每周都在同一合格资产集合和同一收缩矩阵下计算资本距离 $d_t=\|w_t-q_t\|_2$ 及第\ref{sec:tracking_risk_bound}节定义的风险偏离 $E_t(w_t)$。参考权重取自相同输入下的风险预算实验，距离平方和风险偏离逐期与求解记录核对。图\ref{fig:tracking_risk}与表\ref{tab:tracking_risk}将两个指标并列，便于直接查看资本距离较小时实际还剩多少风险偏离。
+图\ref{fig:tracking_risk}中每个点对应同一周的一对观察。横轴取最终权重与同输入参考权重的距离 $d_t=\|w_t-q_t\|_2$，纵轴取第\ref{sec:tracking_risk_bound}节定义的 $E_t(w_t)$。合格资产和收缩矩阵在这项配对中均相同。距离平方与风险偏离已逐期核对求解记录，表\ref{tab:tracking_risk}列出其分布。
 \begin{table}[htbp]\centering
 \caption{资本距离与风险预算偏离的周度配对统计}\label{tab:tracking_risk}
 \fitthesistable{\input{generated_tracking_risk_table.tex}}
@@ -25,16 +25,16 @@ Global RRP 平均将\primaryCashMean{}的资金配置于货币 ETF。若将两�
 \figmaybe{primary_tracking_risk.pdf}{资本参考距离与风险预算偏离}{fig:tracking_risk}
 \FloatBarrier
 
-两项指标的跨期秩相关为\trackingRiskCorrelation{}。各期协方差和合格资产数都在变化，这个相关系数只能描述历史上的共同变化。以资本距离的样本第一四分位点\trackingLowThreshold{}为上限，在距离较小的调仓日中，\trackingExampleDate{}的最大风险偏离最高。当日资本距离为\trackingExampleDistance{}，\trackingExampleAsset{}的风险份额偏离等预算\trackingExampleError{}个百分点。该日期按事后规则选出，只用于解释两个指标。
+各期资本距离与风险偏离的秩相关为\trackingRiskCorrelation{}，计算时每期使用各自的协方差和合格资产。只看资本距离不超过第一四分位点\trackingLowThreshold{}的调仓日，仍有一期的偏离达到\trackingExampleError{}个百分点。它发生在\trackingExampleDate{}，资本距离为\trackingExampleDistance{}，偏离最大的是\trackingExampleAsset{}。这一日期按样本内的距离和偏离事后选取，说明较小的权重变化也值得核对风险份额。
 
-投资者若对各项资产的风险份额另有容忍区间，应将观测到的偏离与该区间直接比较。仅凭权重跟踪项的形式或目标函数的严格凸性，无法判断调整后的风险分配是否合意。
+对风险份额有明确容忍区间的投资者，可以将上面的逐期偏离与自己的上限直接对照。资本距离本身并未给出这个上限。
 
 \subsubsection{统一风险尺度下的辅助比较}
-表\ref{tab:diagnostic_matched}将简单基准与货币 ETF 混合。每次调仓前，用同一历史样本协方差衡量双方风险，使辅助组合的估计方差不超过主模型。主模型的权重仍按原 Ledoit--Wolf 矩阵求解。在原收缩矩阵下，各次匹配均不可行，故这项历史诊断使用样本矩阵统一计量风险。附录\ref{app:empirical}列出计算与可行性记录。
+在表\ref{tab:diagnostic_matched}的比较中，简单基准通过增持货币 ETF 降低事前风险。主模型的持仓保持原样，双方均以调仓日前的样本协方差计量，辅助组合的估计方差至多等于主模型。若沿用生成主模型持仓的收缩矩阵，各次混合都无法达到目标。附录\ref{app:empirical}列出这项历史诊断的计算和可行性记录。
 \begin{table}[htbp]\centering
 \caption{指定事前风险尺度下的辅助比较}\label{tab:diagnostic_matched}
 \fitthesistable{\input{generated_diagnostic_matched.tex}}
 \end{table}
 
-按这一事前尺度匹配后，Global RRP 的净收益和夏普仍高于两条辅助路径，实现波动也更高，从净值高点到低点的最大跌幅更深。匹配控制了调仓前的一项方差估计，持有期的损失路径仍受资产构成影响。正文给出资产组风险贡献与归因汇总，附录列出归因公式和分组细节。
+两条辅助路径的净收益和夏普均低于 Global RRP，但其持有期波动也更低，最大回撤更浅。可见，用同一矩阵匹配调仓前的方差后，投资者随后经历的损失路径仍取决于持仓。下文用资产组归因核对收益差的来源。
 \FloatBarrier

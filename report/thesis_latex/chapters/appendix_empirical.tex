@@ -26,7 +26,7 @@ Global RRP 毛年化收益为 \globalGrossReturn，按单边 \txCostBps{} 个基
 \fitthesistable{\input{generated_diagnostic_mechanism.tex}}
 \end{table}
 
-表\ref{tab:diagnostic_mechanism}中的资本距离直接比较两组权重。风险预算偏离则先用当期 Ledoit--Wolf 矩阵计算各资产的风险份额，逐期取其与等预算之差的最大绝对值，再在各期之间平均。按此口径，最终组合和参考组合分别偏离\diagPrimaryRCError{}和\diagReferenceRCError{}个百分点。数值表示风险份额偏差，单位与年化波动、收益损失不同。
+复核表\ref{tab:diagnostic_mechanism}时，对每期目标权重先在对应的 Ledoit--Wolf 矩阵下计算各资产风险份额，再取其与等预算的最大绝对差，最后对调仓日求平均。得到的最终组合和参考组合偏离依次为\diagPrimaryRCError{}和\diagReferenceRCError{}个百分点。表中的另一列直接从两组资本权重计算距离，不涉及协方差矩阵。
 
 \figmaybe{primary_diagnostic_ablation.pdf}{目标项消融的收益与风险预算偏离}{fig:diagnostic_ablation}
 
@@ -35,16 +35,16 @@ Global RRP 毛年化收益为 \globalGrossReturn，按单边 \txCostBps{} 个基
 
 
 \subsection{事前风险匹配的计算与可行性}
-对 Equal Weight 和 60/40 Benchmark，记其当期目标为 $u_t$，货币 ETF 的单位持仓向量为 $e_t^{\rm cash}$。辅助配置取
+构造辅助组合时，先保留原基准在当周给出的目标 $u_t$。它分别取自 Equal Weight 或 60/40 Benchmark。记全部持有货币 ETF 的权重为 $e_t^{\rm cash}$，将两组权重作凸组合，得到
 \[
 z_t(a)=a u_t+(1-a)e_t^{\rm cash},\qquad 0\leq a\leq1.
 \]
-取调仓日前最多 252 个交易日的共同完整观察，估计样本协方差 $\widehat S_t$，并按估计模块的规则作半正定数值修复。主模型仍由原 Ledoit--Wolf 输入确定权重。计量风险时，对双方统一使用 $\widehat S_t$，并选取满足下式
+匹配用的 $\widehat S_t$ 由调仓日前最多 252 个交易日的共同完整观察估计，并按估计模块的约定作半正定修复。这一步只改变风险计量，主模型持仓仍取自原 Ledoit--Wolf 输入。将两组权重分别代入同一个 $\widehat S_t$，选择满足下列条件
 \[
 z_t(a)^\mathsf T\widehat S_t z_t(a)
 \leq w_t^\mathsf T\widehat S_t w_t
 \]
-的最大 $a$。计算保留货币 ETF 自身的波动及其与其他资产的协方差。若完整的简单组合已满足风险上限，就保留原组合。若混合集合中方差最低的配置也超过上限，则记录当日匹配不可行，并保留该最低方差配置。
+的最大 $a$。货币工具自身的波动及其与其他资产的协方差都进入左端二次型。原基准已满足上限时无需混入货币。若最低可达方差依然超过上限，保留混合集合内方差最低的持仓，同时将该次匹配记为不可行。
 
 混合权重每周依据调仓前可获得的信息重新求解，满足多头、满仓和无杠杆条件。随后持仓按日漂移，扣费按辅助组合自身的交易量计算。事前控制的是估计方差，故同时报告预测风险误差及持有期实际波动。
 
@@ -54,14 +54,14 @@ z_t(a)^\mathsf T\widehat S_t z_t(a)
 
 \figmaybe{primary_diagnostic_risk_matched.pdf}{主模型与事前风险匹配辅助配置的净值}{fig:diagnostic_matched}
 \subsection{成本、执行与估计敏感性}
-表\ref{tab:diagnostic_robustness}对同一主模型改变三项实施条件。不同费率沿用相同目标权重，延迟成交按实际交易日重算交易前权重，改变均值半衰期时则固定年度参数路径。
+阅读表\ref{tab:diagnostic_robustness}时，各项检验的固定条件不同。比较费用时固定原目标持仓，改变成交日时从届时持仓计算交易量。均值半衰期检验只变更收益估计对新数据的响应速度，年度系数路径沿用原设定。
 
 \begin{table}[htbp]\centering
 \caption{当前 Global RRP 的实施与估计敏感性}\label{tab:diagnostic_robustness}
 \fitthesistable{\input{generated_diagnostic_robustness.tex}}
 \end{table}
 
-单边费率提高至 20 个基点后，净年化收益为 \diagCostTwentyReturn。若将原目标延后一个交易日执行，净年化收益为 \diagDelayReturn，年化波动为 \diagDelayVol，夏普为 \diagDelaySharpe，最大回撤为 \diagDelayDD。将均值半衰期改为 10 日或 40 日时，年度惩罚保持固定，持仓随收益估计的响应速度而变化。
+费率提高到单边 20 个基点，对应的净年化收益为 \diagCostTwentyReturn。改为推迟一日执行时，组合的净年化收益为 \diagDelayReturn，夏普为 \diagDelaySharpe，年化波动与最大回撤分别为 \diagDelayVol 和 \diagDelayDD。表中另列 10 日和 40 日半衰期的结果，这两条持仓路径均使用原年度惩罚系数。
 
 较短的半衰期给近期收益更高权重，样本中也产生了更多交易。延长半衰期后，收益估计随新观察调整得更慢。这体现了快速响应与估计噪声、交易费用之间的取舍，与 DeMiguel 等关于估计误差的讨论有关\cite{demiguel2009optimal}。在所检验的半衰期内，净年化收益和风险指标仍处于相近量级。
 
