@@ -1,6 +1,6 @@
 \subsection{实施条件与阶段稳定性}
 \subsubsection{成本与执行时点}
-表\ref{tab:implementation_core}比较基准费率、较高费率与延迟执行三种情景。调整费率时使用同一目标权重路径。延迟执行时，原定交易推迟一个交易日，随后按新的漂移持仓重算交易量和净收益。
+表\ref{tab:implementation_core}分别改变交易价格可用的时点和每单位成交金额的费率。提高费率时，各期目标权重保持固定。若推迟一个交易日成交，则须从延迟后的实际持仓出发计算交易量，随后按新持仓核算净收益。
 \begin{table}[htbp]\centering
 \caption{成本与执行条件的核心比较}\label{tab:implementation_core}
 \begin{tabular}{lr}\toprule
@@ -11,7 +11,7 @@
 \end{tabular}
 \end{table}
 \FloatBarrier
-提高费率后，净收益下降。推迟一个交易日执行时，年化波动为\diagDelayVol，最大回撤为\diagDelayDD，均与基准结果接近。在所检验的执行条件下，主要结果保持相近量级，交易费用仍会降低投资者实际取得的收益。其他费率、风险指标和均值半衰期的结果见表\ref{tab:diagnostic_robustness}。
+提高费率会直接压低净收益。将交易推迟一日后，年化波动为\diagDelayVol，最大回撤为\diagDelayDD，与基准执行约定下的结果相近。表\ref{tab:diagnostic_robustness}给出了其余费率下的表现，并列出改变均值半衰期的结果。
 
 \subsubsection{自然年表现}
 表\ref{tab:annual}按自然年拆开全期业绩，可据此观察哪些年份经历了较大的波动或回撤，并与下文固定子区间的比较相互参照。
@@ -21,23 +21,23 @@
 \input{generated_primary_annual.tex}
 \end{table}
 
-2026 年的观察截至 \evalEndDate{}。组合在这段实际持有期间的累计收益为 \primaryLatestYearCumulativeReturn，折算为年化收益是 \primaryLatestYearReturn。比较不同年份时需考虑末年覆盖的交易日较少。
+末年只覆盖至 \evalEndDate{}。该年实有持有区间的累计收益为 \primaryLatestYearCumulativeReturn，按与完整年份相同的口径折算后，年化收益为 \primaryLatestYearReturn。
 \FloatBarrier
 
 
-2020 年，组合年化波动为 5.01\%，年内最大回撤达到 $-6.80\%$，损失集中于部分交易日。2022 年净年化收益为 $-0.45\%$。两年的记录表明，即使模型在每次调仓时考虑了预测收益短缺，持有期内仍可能出现亏损，年度收益也会受预测误差和市场变化影响。
+长期平均波动较低，仍可能遇到明显的阶段损失。2020 年的年化波动为 5.01\%，年内净值从高点回落最多达 $-6.80\%$。2022 年的净年化收益为 $-0.45\%$。参考收益目标只作用于调仓时的预测值，两个年份的持有结果仍受预测误差与后续市场变化影响。
 
-判断年度调参的效果，还需观察同一时期参考组合和其他基准分别承担了多少风险。下文将所有年份纳入预先固定的子区间，逐段比较风险匹配后的收益和损失路径，避免只以个别年份解释长期结果。
+为考察这些年度差异是否改变模型间的次序，下文按连续区间比较各组合的收益和净值损失，将首末两个年份也纳入相应区间。
 
 \subsubsection{不同时间阶段}
-表\ref{tab:diagnostic_subperiods}在三个连续子区间内比较主模型与两条风险匹配路径。每段都以该段首日净值为基期，用区间内的历史高点计算回撤。最后一个区间只覆盖到 2026 年样本终点。
+表\ref{tab:diagnostic_subperiods}将全期切分为三段，每段同时纳入主模型与两条风险匹配路径。各段从本段首日净值起算，最大回撤也只跟踪本段出现过的高点。末段在 2026 年样本终点结束。
 
 \begin{table}[htbp]\centering
 \caption{固定子区间中的收益、夏普与回撤}\label{tab:diagnostic_subperiods}
 \fitthesistable{\input{generated_diagnostic_subperiods.tex}}
 \end{table}
 
-三个区间内，主模型的净年化收益都高于两条风险匹配路径，其中 2021 至 2023 年收益较低，2024 年至样本终点较高。回撤的次序随阶段变化。2018 至 2020 年主模型最大回撤较深，2021 至 2023 年则较浅。因此，全期收益比较无法概括每个阶段的损失。增长、利率和通胀变化可能影响资产敞口，若要区分其具体作用，还需相应的因子数据。
+分段以后，收益的次序没有改变。三个区间中，Global RRP 的净年化收益都高于两条辅助路径，2021 至 2023 年的收益较低，2024 年至样本终点较高。损失的次序则有变化。相对两条辅助路径，主模型在 2018 至 2020 年回撤较深，在 2021 至 2023 年回撤较浅。若要进一步判断其中有多少由增长、利率或通胀变化引起，还需引入相应的因子数据。
 \FloatBarrier
 
 

@@ -1,8 +1,8 @@
 \section{实证结果与有效性检验}
-本章从五个组合的扣费绩效出发，考察主模型相对风险预算参考改变了哪些持仓，这些调整降低了多少风险，又付出了怎样的收益和交易代价。持仓记录、消融实验与实施检验提供不同角度的证据，完整诊断和收益归因见附录\ref{app:empirical}。
+投资者从风险预算参考转向 Global RRP 后，持仓会怎样变化，降低波动又需要多少交易？本章先用五个组合的净绩效确定比较基准，再比较参考组合与逐项移除惩罚后的配置。完整诊断和收益归因见附录\ref{app:empirical}。
 
 \subsection{整体表现与收益风险取舍}
-表\ref{tab:main_performance}列出 \evalStartDate{} 至 \evalEndDate{} 五种周度配置的回测结果。各模型均按 \annualizationDays{} 个交易日年化，无风险利率取零，单边费率为 \txCostBps{} 个基点。Global RRP 的净年化收益为\globalNetReturn，年化波动为\globalVolatility，最大回撤为\globalMaxDD。
+在 \evalStartDate{} 至 \evalEndDate{} 的共同评价期内，Global RRP 取得\globalNetReturn{}的净年化收益，年化波动为\globalVolatility，最大回撤为\globalMaxDD。表\ref{tab:main_performance}同时列出四个对照的结果。各组合均按周调仓、按 \annualizationDays{} 个交易日年化，以零为无风险利率，每单位成交金额扣除 \txCostBps{} 个基点的费用。
 \begin{table}[htbp]\centering
 \caption{五模型净绩效}\label{tab:main_performance}
 \fitthesistable{\input{generated_global_performance.tex}}
@@ -10,7 +10,7 @@
 
 Global RRP 的波动和回撤幅度都低于 Equal Weight 与 60/40 Benchmark。HRP Benchmark 和 HERC Benchmark 的波动更低，取得的绝对收益也较低。无风险利率取零时，货币资产的正收益全部计入夏普比率的分子。对重仓货币资产的低波动组合，须把这一点与波动分母一起考虑。
 
-图\ref{fig:nav}显示了各组合在何时积累收益、何时从高点回落。Global RRP 月均换手为\globalMonthlyTurnover，毛年化收益与净年化收益相差\globalCostDrag。后文沿用相同的权重路径改变费率，以衡量这部分交易需求对净收益的影响。
+图\ref{fig:nav}保留了净值从高点回落的时间顺序。维持主模型持仓所需的月均换手为\globalMonthlyTurnover，计入交易费用后，毛、净年化收益相差\globalCostDrag。后文通过改变费率考察这部分交易对净收益的影响。
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.94\textwidth,height=0.28\textheight,keepaspectratio]{global_rrp_nav_comparison.pdf}\par\medskip
 \includegraphics[width=0.94\textwidth,height=0.28\textheight,keepaspectratio]{global_rrp_drawdown_comparison.pdf}
