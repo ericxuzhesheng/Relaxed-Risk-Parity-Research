@@ -1,7 +1,7 @@
 \subsection{持仓结构与风险水平的解释}
-Global RRP平均货币ETF权重为\primaryCashMean，货币ETF与三只国债、信用债工具的平均合计权重为\primaryDefensiveMean。现金和债券占用较多资本，是理解较低实现波动的重要原因；同时，较低的权益敞口也会减少上涨阶段的收益参与。国债与信用债仍分别承担利率和信用风险，不能与现金等同。配置路径与调仓前市场状态见第\ref{sec:positions}节。
+Global RRP 平均将\primaryCashMean{}的资金配置于货币 ETF。若将两只国债工具和一只信用债工具一并计入，平均合计权重为\primaryDefensiveMean。现金与债券占用较多资本，有助于解释组合为何波动较低，也意味着权益上涨时组合参与较少。国债仍承担利率风险，信用债还承担信用风险。第\ref{sec:positions}节进一步比较不同调仓前市场状态下的持仓。
 
-低波动持仓对绩效的解释还需结合估计方法。收缩矩阵将各资产方差向共同水平拉近，对货币工具估计风险的影响尤其明显。因此，较高资本占比与模型中较高风险贡献可能同时出现，而其实际日收益仍较平稳。本文用两种矩阵下的同一持仓对照识别这一影响，相关资产组结果见表\ref{tab:group_risk_contribution}。
+货币工具的实际日收益相对平稳，但收缩估计会把它的方差向所有资产的共同水平拉近。它既可能占用较多资本，也可能在模型中承担较高的估计风险。表\ref{tab:group_risk_contribution}固定持仓，仅替换协方差矩阵，以观察这一估计选择的影响。
 
 \begin{table}[htbp]\centering
 \caption{同一目标持仓在两种协方差尺度下的风险贡献份额}\label{tab:group_risk_contribution}
@@ -9,15 +9,15 @@ Global RRP平均货币ETF权重为\primaryCashMean，货币ETF与三只国债、
 \end{table}
 \FloatBarrier
 
-表\ref{tab:group_risk_contribution}保持每个决策日的目标权重相同，仅改变评价风险的协方差矩阵，再分别汇总资产组贡献。货币工具在样本矩阵下的风险份额很小，收缩矩阵则赋予其更高份额。权益与商品的资本权重相对有限，仍承担较多样本风险。两列风险贡献各自合计为百分之百，不能与资本占比直接相加。
+表\ref{tab:group_risk_contribution}按资产组汇总每个决策日的风险贡献。给定同一组目标权重，货币工具在样本协方差下的风险份额很小，在收缩矩阵下则明显较高。权益与商品占用的资本较少，却承担较多的样本风险。两种矩阵各自将组合风险分解为百分之百，资本占比则以资金总额为分母。
 
-这组比较说明，本文的参考组合对应收缩风险模型下的预算配置。判断结果时，需要同时观察资本用途、估计风险分配和实现收益路径。降低估计方差的数学目标与降低市场实际损失的经济效果，通过相同持仓的对照和回测结果连接。
+因此，参考组合达到等预算，是相对于求解时的收缩矩阵而言。要解释持仓的经济效果，还需查看资金实际投向哪些资产，以及这些资产随后产生怎样的收益与损失。
 
-资本权重与风险贡献回答不同问题。参考组合按当期协方差近似满足等风险预算，最终组合为兼顾方差和收益目标而接受偏离。采用主模型的Ledoit--Wolf矩阵计算，完整模型的平均最大风险预算偏离为\diagPrimaryRCError{}个百分点，参考组合为\diagReferenceRCError{}个百分点，具体定义和结果见表\ref{tab:diagnostic_mechanism}。这说明最终配置围绕参考组合进行调整，同时允许风险预算不再严格相等。
+在主模型的 Ledoit--Wolf 矩阵下，先找出每个决策日偏离等预算最多的资产，再对各期最大偏离取平均。最终组合的结果为\diagPrimaryRCError{}个百分点，风险预算参考仅为\diagReferenceRCError{}个百分点（表\ref{tab:diagnostic_mechanism}）。从参考到最终配置的这段差距，反映了模型对方差和预测收益要求的权衡。
 
 \subsubsection{资本距离与风险偏离的配对诊断}
 \label{sec:tracking_risk_empirical}
-在每个周度决策日，采用同一合格资产集合及主模型的收缩协方差，计算 $d_t=\|w_t-q_t\|_2$ 与第\ref{sec:tracking_risk_bound}节的 $E_t(w_t)$。参考权重取同输入的风险预算参考实验，距离平方及风险偏离逐期与保存的求解诊断核对。图\ref{fig:tracking_risk}和表\ref{tab:tracking_risk}展示两个指标，而不预先将某个资本距离阈值认定为风险预算接近的充分条件。
+每周都在同一合格资产集合和同一收缩矩阵下计算资本距离 $d_t=\|w_t-q_t\|_2$ 及第\ref{sec:tracking_risk_bound}节定义的风险偏离 $E_t(w_t)$。参考权重取自相同输入下的风险预算实验，距离平方和风险偏离逐期与求解记录核对。图\ref{fig:tracking_risk}与表\ref{tab:tracking_risk}将两个指标并列，便于直接查看资本距离较小时实际还剩多少风险偏离。
 \begin{table}[htbp]\centering
 \caption{资本距离与风险预算偏离的周度配对统计}\label{tab:tracking_risk}
 \fitthesistable{\input{generated_tracking_risk_table.tex}}
@@ -25,16 +25,16 @@ Global RRP平均货币ETF权重为\primaryCashMean，货币ETF与三只国债、
 \figmaybe{primary_tracking_risk.pdf}{资本参考距离与风险预算偏离}{fig:tracking_risk}
 \FloatBarrier
 
-跨期秩相关为\trackingRiskCorrelation{}。协方差与合格资产数随日期变化，该统计描述历史共同变化，不是固定输入下敏感性界限的估计，也不能证明因果关系。为观察距离较小的决策，按资本距离不超过样本第一四分位点\trackingLowThreshold{}分组；其中风险偏离最大的一期为\trackingExampleDate{}，距离为\trackingExampleDistance{}，最大偏离为\trackingExampleError{}个百分点，对应\trackingExampleAsset{}。该日期依上述规则事后选取，仅用于说明两个指标需要分别评价，不代表前瞻交易信号。
+两项指标的跨期秩相关为\trackingRiskCorrelation{}。各期协方差和合格资产数都在变化，这个相关系数只能描述历史上的共同变化。以资本距离的样本第一四分位点\trackingLowThreshold{}为上限，在距离较小的调仓日中，\trackingExampleDate{}的最大风险偏离最高。当日资本距离为\trackingExampleDistance{}，\trackingExampleAsset{}的风险份额偏离等预算\trackingExampleError{}个百分点。该日期按事后规则选出，只用于解释两个指标。
 
-因此，本文报告“围绕风险预算参考调整”的资本结构，并直接披露调整后的风险份额。是否可接受所观察到的预算偏离取决于投资者的风险分配要求，不能由严格凸性或参考跟踪形式自动确定。
+投资者若对各项资产的风险份额另有容忍区间，应将观测到的偏离与该区间直接比较。仅凭权重跟踪项的形式或目标函数的严格凸性，无法判断调整后的风险分配是否合意。
 
 \subsubsection{统一风险尺度下的辅助比较}
-为进一步观察低风险资产配置的影响，表\ref{tab:diagnostic_matched}将简单基准与货币ETF混合，在每次调仓前使用同一历史样本协方差衡量双方风险，使辅助组合的估计方差不超过主模型。主模型权重仍由原有Ledoit--Wolf协方差求得。原收缩矩阵下的匹配均不可行，因此此处采用样本矩阵统一比较；该尺度是在历史诊断中确定的，计算与可行性记录见附录\ref{app:empirical}。
+表\ref{tab:diagnostic_matched}将简单基准与货币 ETF 混合。每次调仓前，用同一历史样本协方差衡量双方风险，使辅助组合的估计方差不超过主模型。主模型的权重仍按原 Ledoit--Wolf 矩阵求解。在原收缩矩阵下，各次匹配均不可行，故这项历史诊断使用样本矩阵统一计量风险。附录\ref{app:empirical}列出计算与可行性记录。
 \begin{table}[htbp]\centering
 \caption{指定事前风险尺度下的辅助比较}\label{tab:diagnostic_matched}
 \fitthesistable{\input{generated_diagnostic_matched.tex}}
 \end{table}
 
-在这一尺度下，Global RRP的净收益和夏普高于两条辅助路径，但其实现波动及最大回撤幅度也更高。因此，结果支持不同资产构成形成了不同的收益风险取舍，不能据此认定所有风险均相同或模型在各项指标上占优。资产组风险贡献与归因汇总列于正文，附录保留归因公式和分组细节，供核查配置原因。
+按这一事前尺度匹配后，Global RRP 的净收益和夏普仍高于两条辅助路径，实现波动也更高，从净值高点到低点的最大跌幅更深。匹配控制了调仓前的一项方差估计，持有期的损失路径仍受资产构成影响。正文给出资产组风险贡献与归因汇总，附录列出归因公式和分组细节。
 \FloatBarrier
