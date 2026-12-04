@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T09:15:33.596664+00:00",
+  "generated_at_utc": "2026-12-04T13:16:58.521147+00:00",
   "source_label": "tushare:etf_prices_updated.csv",
   "source_path": "D:\\Github Repository\\Relaxed-Risk-Parity-Research\\data\\processed\\etf_prices_updated.csv",
   "source_mtime_utc": "2026-12-04T09:05:19.605464+00:00",
