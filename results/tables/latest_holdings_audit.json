@@ -2,8 +2,8 @@
   "status": "passed",
   "model": "Global RRP",
   "holding_month": "2026-12",
-  "information_cutoff": "2026-12-04",
-  "rebalance_date": "2026-12-11",
+  "information_cutoff": "2026-12-11",
+  "rebalance_date": "2026-12-18",
   "forecast_only": true,
   "future_realized_returns_used": false,
   "refresh_at_next_weekly_rebalance": true,
@@ -12,7 +12,7 @@
   "weight_sum": 1.0000000000000018,
   "selected_variance_penalty": 0.15735878978244452,
   "selected_shortfall_penalty": 3.7925457379872687,
-  "max_constraint_violation": 9.166877448884868e-14,
+  "max_constraint_violation": 4.2509264684562557e-16,
   "solver_success": true,
   "problem_is_dcp": true
 }

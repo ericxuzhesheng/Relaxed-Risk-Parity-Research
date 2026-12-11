@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "daily_reconstruction_max_error": 1.7141236346995825e-16,
-  "daily_attribution_identity_max_error": 9.665879208142769e-15,
-  "days": 2164,
-  "market_down_days": 1072,
+  "daily_reconstruction_max_error": 1.844227895397843e-16,
+  "daily_attribution_identity_max_error": 9.679756995950584e-15,
+  "days": 2169,
+  "market_down_days": 1075,
   "excluded_nav_baseline_date": "2018-01-02",
   "attribution_start": "2018-01-03",
-  "complete_weekly_intervals": 456,
+  "complete_weekly_intervals": 457,
   "missing_held_return_counts": {
     "equal": 0,
     "primary": 0,
