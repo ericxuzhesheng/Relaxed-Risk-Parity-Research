@@ -23,10 +23,10 @@
     "summary_metrics_recomputed": true
   },
   "evaluation_start": "2018-01-02",
-  "evaluation_end": "2026-12-04",
-  "daily_observations": 2165,
-  "rebalance_count": 457,
-  "solver_count": 457,
+  "evaluation_end": "2026-12-11",
+  "daily_observations": 2170,
+  "rebalance_count": 458,
+  "solver_count": 458,
   "covariance_observations_min": 60,
   "covariance_observations_max": 252,
   "maximum_constraint_violation": 1.8038695537292426e-13,
@@ -34,11 +34,11 @@
   "maximum_weight": 0.2643013922051379,
   "parameter_selection_informative_years": 0,
   "recomputed_metrics": {
-    "net_annual_return": 0.05810144421674024,
-    "gross_annual_return": 0.05878233853072001,
-    "annualized_volatility": 0.035818242157685254,
-    "sharpe_ratio": 1.595568284785368,
+    "net_annual_return": 0.05824897360479775,
+    "gross_annual_return": 0.058929013354207305,
+    "annualized_volatility": 0.035821160046134316,
+    "sharpe_ratio": 1.5993342953959229,
     "max_drawdown": -0.06801429955788418,
-    "total_return": 0.6245037354156286
+    "total_return": 0.6282787658750077
   }
 }
