@@ -48,51 +48,96 @@
 \begin{document}
 \begin{frame}[plain]\titlepage\end{frame}
 \section{研究问题}
-\begin{frame}{收益目标与资产覆盖}
+\begin{frame}{风险已经均分，为什么还要调整持仓？}
 \begin{itemize}
-\item 主模型为 Global RRP，以收益、波动、回撤、换手和成本共同评价
-\item 参数选择只使用生效日前数据，主结果按扣费后的净收益计算
-\item 30 只 ETF 均可在满足历史数据条件后进入优化
-\item 允许当期零权重，同时核查每只资产是否曾实际参与
+\item 股债各投一半，波动更大的股票往往承担更多风险。
+\item 即使两者对风险的贡献相等，组合的总波动仍可能过高。
+\item 本文研究能否在不使用杠杆的条件下进一步降低波动。
+\item 评价这次调整，既要看扣费后赚了多少，也要看多做了多少交易。
 \end{itemize}
 \end{frame}
-\begin{frame}{五个模型}
+\begin{frame}{用四种常见配置规则作对照}
 \begin{tabular}{ll}\toprule
-定位 & 模型\\\midrule
-主模型 & Global RRP\\
-对照 & HRP Benchmark\\
-对照 & HERC Benchmark\\
-对照 & Equal Weight\\
-对照 & 60/40 Benchmark\\\bottomrule
+配置方法 & 资金如何分配\\\midrule
+Global RRP & 从等风险贡献出发，兼顾波动与预测收益\\
+HRP Benchmark & 按相关性分组，向方差较小的一侧多分资金\\
+HERC Benchmark & 沿用分组顺序，改按子簇波动率分配\\
+Equal Weight & 在当期合格的基金之间均分资金\\
+60/40 Benchmark & 权益占六成，债券占四成，组内等权\\\bottomrule
 \end{tabular}
 \par\medskip
-五个模型均按周调仓，比较体现各自配置规则的差异。
+\small 五个组合都按周调仓，使用相同的评价日期和交易费率。
 \end{frame}
-\begin{frame}{数据与评价口径}
+\begin{frame}{哪些基金可以进入当周的组合？}
 \begin{itemize}
-\item \evalStartDate{} 至 \evalEndDate{}，共 \primaryObservations{} 个交易日
-\item \annualizationDays{} 日年化，无风险利率固定为零
-\item 单边成本 \txCostBps{} bps，按实际买卖权重变化计费
-\item 收益保留极端观察，上市前不回填
-\item 至少 60 个有效历史观察及正方差，才能进入优化
+\item 样本含 \etfCount{} 只境内上市 ETF，覆盖股票、债券、商品和货币市场。
+\item 每只基金至少有 60 个有效日收益率且方差为正，才可入选。
+\item 保留极端收益，基金上市前的价格留空。
+\item 评价期为 \evalStartDate{} 至 \evalEndDate{}，共 \primaryObservations{} 个交易日。
+\item 买卖各收 \txCostBps{} 个基点，按每年 \annualizationDays{} 个交易日换算，无风险利率取零。
 \end{itemize}
 \end{frame}
-\section{凸优化方法}
-\begin{frame}{风险预算参考}
+\section{配置方法}
+\begin{frame}{“宽松”放宽了哪一项要求？}
+\small
+\begin{itemize}
+\item Gambeta 与 Kwon（2020）用风险平价组合预期收益的倍数设定目标。
+\item Costa 与 Kwon（2020）直接约束风险分散程度，并考虑收益估计误差。
+\item 本文以参考组合的预测收益为目标，允许最终持仓偏离等风险贡献组合。
+\item 对权重偏离取平方，能保证最优权重唯一。
+\item 风险份额还受协方差影响。要判断偏离多大，必须另算每只基金的风险贡献。
+\end{itemize}
+\medskip\scriptsize Gambeta 与 Kwon（2020），JRFM 13(10), 237。Costa 与 Kwon（2020），Journal of Global Optimization 78, 207--238。
+\end{frame}
+\begin{frame}{不用杠杆，为什么要关注资金占比？}
+\begin{itemize}
+\item 自有资金总额固定。每增持一元债券，就要减持一元其他资产。
+\item 低波动资产要分担更多风险，通常需要占用较多资金。
+\item 桥水的全天候框架还可以用全球债券、衍生品和融资调节风险敞口。
+\item 本文只在境内上市 ETF 之间调配资金。引入杠杆后还需估算利息、保证金和展期费用。
+\end{itemize}
+\medskip\scriptsize Bridgewater（2012），Frazzini 与 Pedersen（2014），Brunnermeier 与 Pedersen（2009）。
+\end{frame}
+\begin{frame}{为什么要收缩协方差矩阵？}
+\[
+\widetilde\Sigma=(1-\delta)S^{\rm ML}+\delta\tau I,\qquad
+\tau=\operatorname{tr}(S^{\rm ML})/n
+\]
+\begin{itemize}
+\item 历史记录有限，直接估计资产间的相关性容易受样本噪声影响。
+\item 收缩使各资产方差向平均值靠拢，资产间协方差向零靠拢。
+\item 每周根据样本估计收缩强度 $\delta$，两个惩罚系数则每年更新。
+\item 货币 ETF 的样本方差远低于平均值，因此对收缩尤其敏感。
+\end{itemize}
+\scriptsize 经验矩阵用中心化日收益计算，分母为观测数 $M$。矩阵年化后再修复特征值。参见 Ledoit 与 Wolf（2004）。
+\end{frame}
+\begin{frame}{同一只货币 ETF，为什么有两种波动率？}
+\centering
+\resizebox{0.90\textwidth}{!}{\input{../thesis_latex/generated_covariance_interpretation.tex}}
+\par\medskip
+\[
+w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_2^2
+\]
+\begin{itemize}
+\item 权重越集中，公式右侧的 $\|w\|_2^2$ 越大。重仓货币 ETF 也会受到影响。
+\item 表中两行波动率的差距来自估计方法，持有期盈亏仍由基金价格决定。
+\end{itemize}
+\end{frame}
+\begin{frame}{第一步，让每只基金分担相同的风险}
 \[
 \min_{x>0}\;\frac12x^\mathsf{T}\Sigma_t x-\sum_i b_i\log x_i,
 \qquad q_t=\frac{x_t}{\mathbf1^\mathsf{T}x_t}.
 \]
 \begin{itemize}
-\item 对全部当期合格资产设等风险预算
-\item 最多 \lookbackDays{} 个历史观察，采用 Ledoit--Wolf 收缩协方差
-\item 收益估计采用 20 个交易日半衰期
-\item 所有估计只使用调仓日前历史数据
-\item 正半定二次项与负对数项构成凸目标
+\item 当周有 $n_t$ 只合格基金，每只承担的目标风险份额为 $b_i=1/n_t$。
+\item 用调仓前最多 \lookbackDays{} 个交易日的记录估计协方差矩阵 $\Sigma_t$。
+\item 二次项衡量风险，负对数项使每只合格基金都获得正权重。
+\item 将最优解归一化，得到参考组合 $q_t$，所有资金恰好用完。
+\item 这一步确定各基金如何分担风险，组合总波动率仍可随市场变化。
 \end{itemize}
 \end{frame}
-\begin{frame}{Global RRP：从三目标到加权和}
-在同一可行域上最小化资金权重偏离、方差与预测收益短缺。给定年度权重，三项目标的折中解由下式确定。
+\begin{frame}{第二步，降低方差，同时控制收益损失}
+\small 在只做多、满额投资的条件下，Global RRP 同时考虑三项代价。
 \[
 \min_w\;\|w-q_t\|_2^2+\lambda_{v,t}\frac{w^\mathsf{T}\Sigma_t w}{v_t}
 +\lambda_{r,t}\left[\max\left(0,\frac{R_t-\mu_t^\mathsf{T}w}{s_t}\right)\right]^2
@@ -101,246 +146,171 @@
 \mathbf1^\mathsf{T}w=1,\quad w\geq0,\quad v_t=e_t^\mathsf{T}\Sigma_t e_t.
 \]
 \begin{itemize}
-\item $e_t$ 为当期合格资产的等权组合
-\item $R_t=\mu_t^\mathsf{T}q_t$，取当期可行参考组合的预测收益
-\item $\lambda_{v,t}$ 与 $\lambda_{r,t}$ 按年度更新并在年内冻结
-\item 多头、无杠杆；不再叠加求解后的风险缩放
+\item 第一项衡量资金权重离参考组合 $q_t$ 有多远。
+\item 第二项用当期等权组合 $e_t$ 的方差作为尺度，衡量总风险。
+\item 第三项只惩罚预测收益低于 $R_t=\mu_t^\mathsf{T}q_t$ 的部分。
+\item 两个系数 $\lambda_{v,t}$ 与 $\lambda_{r,t}$ 每年选一次，年内保持不变。
 \end{itemize}
 \end{frame}
-\begin{frame}{年度参数校准}
+\begin{frame}{每周怎样从历史数据得到目标持仓？}
+\begin{tabular}{ll}\toprule
+决策环节 & 具体做法\\\midrule
+估计风险 & 用共同交易日的收益计算 Ledoit--Wolf 收缩协方差\\
+预测收益 & 近期收益权重更高，每隔 20 个有效记录权重减半\\
+确定回看期 & 主模型最多回看 \lookbackDays{} 日，对照组合最多回看 240 日\\
+确定方差尺度 & 计算当期等权组合的方差\\
+设定收益目标 & 计算当期等风险贡献组合的预测收益\\
+选取惩罚系数 & 沿用当年生效前已选定的系数\\
+调整持仓 & 每周最后一个交易日调仓，资金全部投入且只做多\\\bottomrule
+\end{tabular}
+\par\medskip
+\small 五个组合的回看期有差异。检验单项惩罚时，另用完全相同的输入作比较。
+\end{frame}
+\begin{frame}{怎样用两个历史窗口选择惩罚系数？}
 \begin{columns}[T]
 \begin{column}{0.47\textwidth}
-\textcolor{holdingBlue}{\textbf{候选尺度}}
+\textcolor{holdingBlue}{\textbf{前 252 个交易日}}
 \par\medskip
-较早 252 日记录目标项量级，按三个分位点分别生成方差及收益短缺惩罚候选。
+比较三项代价的大小，为方差和短缺系数各选三个候选值，组成九组参数。
 \end{column}
 \begin{column}{0.47\textwidth}
-\textcolor{holdingRed}{\textbf{历史验证}}
+\textcolor{holdingRed}{\textbf{后 252 个交易日}}
 \par\medskip
-随后 252 日比较九组候选的扣费净夏普、相邻稳定性与换手，结果从下一年生效。
+比较扣费后的夏普比率。表现接近时，优先考虑相邻参数的表现、换手率和季度稳定性。
 \end{column}
 \end{columns}
 \par\medskip
-\small 十个年度中，每年九组候选均进入筛选集合；采用独立同分布正态近似标准误，非联合置信集合。网格、相邻点与换手排序为本文实施约定。
+\small \primaryParameterYears{} 次年度验证中，每次都有九组参数落在一个标准误以内。仅凭验证期夏普比率，很难判断哪组参数更好。
 \end{frame}
-\begin{frame}{文献定位：宽松的是最终等风险条件}
+\begin{frame}{参数都通过初筛，能说表现相同吗？}
 \small
 \begin{itemize}
-\item Gambeta与Kwon（2020）：二阶锥风险平价模型与参考收益倍数目标
-\item Costa与Kwon（2020）：直接限制风险分散程度，并处理收益估计不确定性
-\item 本文：跟踪等风险贡献参考的资本权重，允许方差与预测收益要求推动偏离
-\item 资本距离惩罚保持严格凸结构，但不保证风险贡献偏离的固定上限
-\item 贡献是境内ETF场景的结构与机制检验，不主张优于未复现的原始方法
+\item 以验证期最高夏普比率为起点，保留落后不超过一个标准误的候选。
+\item 若有多组入选，优先保留在网格中也有相邻点入选的组合。
+\item 当九组全部通过时，最终选择主要取决于换手率和季度表现。
+\item 近似标准误为 $\widehat{\mathrm{se}}(\widehat S)=\sqrt{(252+\widehat S^2/2)/N}$，$N$ 为收益观测数。
+\item 该近似假设收益独立同分布且服从正态分布，不能用来证明各组表现相同。
 \end{itemize}
-\medskip\scriptsize 来源：JRFM 13(10), 237；Journal of Global Optimization 78, 207--238。
+\medskip\scriptsize Hastie 等（2009），第 7.10 节。Lo（2002），Financial Analysts Journal。
 \end{frame}
-\begin{frame}{比较基准与参数筛选的解释边界}
-\small
-\begin{itemize}
-\item HERC Benchmark：单链接排序、列表递归二分、子簇波动比例分配
-\item 不包含原始HERC的完整聚类选择、树结构分配与尾部风险变体
-\item 五模型评价完整规则，主模型252日回看、对照240日回看
-\item 候选筛选宽度：$\widehat{\mathrm{se}}(\widehat S)=\sqrt{(252+\widehat S^2/2)/N}$
-\item 该近似未校正序列相关，也不是候选夏普差的标准误；全部入围不等于统计等价
-\end{itemize}
-\medskip\scriptsize 来源：Raffinot（2018）；Hastie等（2009），第7.10节；Lo（FAJ，2002）。
-\end{frame}
-\begin{frame}{Global RRP 指定配置}
-\begin{tabular}{ll}\toprule
-项目 & 设置\\\midrule
-协方差 & Ledoit--Wolf 收缩估计\\
-收益估计 & 指数加权，半衰期 20 个交易日\\
-历史窗口 & 最多\lookbackDays{}日，使用共同完整观察\\
-方差尺度 & 当期等权组合方差\\
-收益目标 & 当期风险预算参考的预测收益\\
-参数更新 & 年度滚动，生效日前完成验证\\
-调仓 & 周频，多头，无杠杆\\\bottomrule
-\end{tabular}
-\par\medskip
-\small 年化与估计窗口均采用 252 日。规格仍需新增数据验证。
-\end{frame}
-\begin{frame}{为什么采用无杠杆配置}
-\begin{itemize}
-\item 境内ETF机会集合：权益工具较多，独立利率、通胀与货币对冲风险来源较有限
-\item 多头单位预算将风险规模与资本占用相连，低波动配置需要更多资本
-\item 桥水全球机构框架使用更广泛的债券、衍生品及融资安排调节风险规模
-\item 本文完成给定资本预算下的配置；融资扩展需同步计入利息、保证金与展期
-\end{itemize}
-\medskip\scriptsize 来源：Bridgewater（2012）；Frazzini与Pedersen（JFE，2014）；Brunnermeier与Pedersen（RFS，2009）。
-\end{frame}
-\begin{frame}{Ledoit--Wolf：收缩什么，为什么收缩}
-\[
-\widetilde\Sigma=(1-\delta)S^{\rm ML}+\delta\tau I,\qquad
-\tau=\operatorname{tr}(S^{\rm ML})/n
-\]
-\begin{itemize}
-\item 有限样本下平衡估计偏差与噪声，改善矩阵稳定性
-\item 方差向各资产平均方差靠拢，协方差向零靠拢
-\item 强度$\delta$由当期历史数据估计，与年度优化惩罚系数分开
-\item 货币ETF原始波动很低，等方差目标会提高其估计波动
-\end{itemize}
-\scriptsize 经验矩阵使用中心化日收益和$M$分母；年化后再作数值修复。来源：Ledoit与Wolf（Journal of Multivariate Analysis，2004）。
-\end{frame}
-\begin{frame}{收缩估计怎样影响风险判断}
-\centering
-\resizebox{0.90\textwidth}{!}{\input{../thesis_latex/generated_covariance_interpretation.tex}}
-\par\medskip
-\[
-w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_2^2
-\]
-\begin{itemize}
-\item 共同方差目标使资本集中度进入估计风险，现金集中组合也受影响
-\item 表中是调仓时估计值，经济效果由实际收益、波动与回撤评价
-\end{itemize}
-\end{frame}
-\begin{frame}{经济机制与可检验问题}
+\begin{frame}{怎样分清各项调整的作用？}
 \begin{tabular}{p{0.26\textwidth}p{0.64\textwidth}}\toprule
-机制 & 本文的检验\\\midrule
-风险承担数量 & 方差项消融：风险压缩的收益与换手代价\\
-收益维持 & 收益短缺项消融：预测收益约束如何影响实际持仓\\
-估计误差与响应速度 & 冻结首年参数、10/40日均值半衰期\\
-风险规模与配置结构 & 简单组合与货币ETF混合后的事前风险匹配\\\bottomrule
+研究问题 & 对照方法\\\midrule
+为何调整持仓？ & 移除方差项，检查持仓是否回到参考组合\\
+收益目标有何代价？ & 移除短缺项，比较净收益、波动率和换手率\\
+需要逐年调参吗？ & 固定首年系数，另将均值半衰期改为 10 日或 40 日\\
+收益差还剩多少？ & 向简单组合加入货币 ETF，再比较扣费收益\\\bottomrule
 \end{tabular}
-\medskip\scriptsize 理论联系：Moreira与Muir（JF，2017）；DeMiguel等（RFS，2009）；Jagannathan与Ma（JF，2003）。
+\par\medskip\scriptsize 相关讨论见 Moreira 与 Muir（2017），DeMiguel 等（2009），Jagannathan 与 Ma（2003）。
+\end{frame}
+\begin{frame}{怎样核对每次调仓？}
+\begin{itemize}
+\item 每周只使用前一交易日及更早的数据，年度验证也在参数生效前结束。
+\item 两阶段均检查凸性和求解状态，核对持仓非负且权重之和为 1。
+\item 用 $5\times10^{-5}$ 区分实际持仓与数值残差，模型允许零持仓。
+\item 按价格变化更新旧持仓，再与新目标比较，计算买卖金额和费用。
+\item 基准回测假定能按前一交易日收盘价成交，另做推迟一个交易日的检验。
+\end{itemize}
 \end{frame}
 \section{实证结果}
-\begin{frame}{Global RRP 主模型结果}
+\begin{frame}{Global RRP 的净年化收益率为 \globalNetReturn，波动率为 \globalVolatility}
 \begin{columns}[T]
 \begin{column}{0.46\textwidth}
 \begin{tabular}{lr}\toprule
-指标 & 结果\\\midrule
-净年化收益 & \globalNetReturn\\
-年化波动 & \globalVolatility\\
-夏普 & \globalSharpe\\
+指标 & 全期结果\\\midrule
+净年化收益率 & \globalNetReturn\\
+年化波动率 & \globalVolatility\\
+夏普比率 & \globalSharpe\\
 最大回撤 & \globalMaxDD\\
-月均换手 & \globalMonthlyTurnover\\\bottomrule
+月均换手率 & \globalMonthlyTurnover\\\bottomrule
 \end{tabular}
 \end{column}
 \begin{column}{0.49\textwidth}
 \begin{itemize}
-\item 处于低波动层次配置与高波动简单配置之间
-\item 平均货币及三只债券权重 \primaryDefensiveMean
-\item \primaryAssetsUsed{} 只 ETF 曾在合格期间形成实质持仓
-\item 净收益已扣除约定交易成本，历史表现不构成未来保证
+\item 货币和三只债券 ETF 平均占用 \primaryDefensiveMean{} 的资金。
+\item \primaryAssetsUsed{} 只基金都曾进入实际持仓。
+\item 交易费用使年化收益率从 \globalGrossReturn{} 降至 \globalNetReturn。
+\item 最大回撤反映样本内从高点到低点的最大跌幅。
 \end{itemize}
 \end{column}
 \end{columns}
 \end{frame}
-\begin{frame}{五模型比较}
+\begin{frame}{组合波动率介于两类对照之间}
 \resizebox{\textwidth}{!}{\input{../thesis_latex/generated_global_performance.tex}}
 \par\medskip
-五个模型使用相同周度调仓日历、评价日期和成本费率。
+\small 两种层次组合的波动率和绝对收益都较低。无风险利率取零时，极小的波动率会放大夏普比率。
 \end{frame}
-\figframe{累计净值}{global_rrp_nav_comparison.pdf}{0.95}{五模型共同评价区间的净收益路径}
-\figframe{历史回撤}{global_rrp_drawdown_comparison.pdf}{0.95}{主模型最大回撤 \globalMaxDD，历史结果不构成未来风险上界}
-\figframe{换手与交易成本}{global_rrp_turnover_comparison.pdf}{0.95}{五模型均按周调仓，换手按自然月汇总}
-\begin{frame}{主模型持仓结构}
+\figframe{等权组合的全期收益更高，波动也更大}{global_rrp_nav_comparison.pdf}{0.95}{各条曲线均已扣除交易费用。等权组合在上涨阶段参与更多，下跌阶段也承受更大损失。}
+\figframe{与两种简单组合相比，主模型的回撤更浅}{global_rrp_drawdown_comparison.pdf}{0.95}{Global RRP 的最大回撤为 \globalMaxDD。这是样本内的最大跌幅，未来仍可能出现更大损失。}
+\figframe{调仓频率相同，交易量仍有差别}{global_rrp_turnover_comparison.pdf}{0.95}{以交易前的实际持仓为起点，买入和卖出金额都计入换手。Global RRP 的月均换手率为 \globalMonthlyTurnover。}
+\begin{frame}{约三分之二的资金投向货币和三只债券 ETF}
 \begin{columns}
 \begin{column}{0.58\textwidth}
 \includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{primary_weights.pdf}
 \end{column}
 \begin{column}{0.4\textwidth}
 \begin{itemize}
-\item 平均现金权重 \primaryCashMean
-\item 最高现金权重 \primaryCashMax
-\item 现金及三只债券ETF平均合计权重 \primaryDefensiveMean
-\item 所有合格资产进入优化
-\item 零权重允许存在，不人为凑持仓
+\item 货币 ETF 平均占 \primaryCashMean，最高占 \primaryCashMax。
+\item 加上两只国债 ETF 和一只信用债 ETF，平均占 \primaryDefensiveMean。
+\item 基金尚未合格时，权重记为零。
+\item 基金合格后，模型仍可选择暂不持有。
+
 \end{itemize}
 \end{column}
 \end{columns}
 \end{frame}
-\begin{frame}{现金与债券配置也是仓位管理}
+\begin{frame}{调仓前股市下跌时，货币和债券的平均权重更高}
 \begin{itemize}
-\item 满额投资约束下，资本结构仍能调节组合的风险承担
-\item 海龟交易法按波动确定持仓单位；本文通过协方差与资本预算确定ETF权重
-\item 国债与信用债分别承担利率、信用风险，防御效果取决于市场冲击
+\item 按调仓前 63 个交易日沪深 300 ETF 的累计收益率分组。
+\item 此前市场下跌时，货币与三只债券 ETF 的平均合计权重更高。
+\item 该分组用于描述持仓。模型没有按这一指标择时。
 \end{itemize}
 \medskip
 \resizebox{\textwidth}{!}{\input{../thesis_latex/generated_position_states.tex}}
 \par\medskip\scriptsize
-状态使用调仓前63日沪深300ETF收益，仅作持仓描述。来源：OriginalTurtles.org（2003）；Moreira与Muir（JF，2017）。
+持仓统计只计算完整的周度区间。国债承担利率风险，信用债还承担信用风险。参见 Moreira 与 Muir（2017）。
 \end{frame}
-\section{机制与稳健性}
-\begin{frame}{风险贡献、风险匹配、Brinson归因}
-\begin{tabular}{p{0.17\textwidth}p{0.34\textwidth}p{0.36\textwidth}}\toprule
-分析 & 使用的数据 & 解释对象\\\midrule
-风险贡献 & 持仓与指定协方差 & 估计波动如何在资产间分配\\
-风险匹配 & 同一样本矩阵衡量双方 & 事前方差相近时的实现表现\\
-Brinson & 每日持仓与实现收益 & 相对基准的实际收益差\\\bottomrule
-\end{tabular}
-\par\medskip
-\small 三者共享持仓路径。估计风险份额、日均收益贡献和年化绩效使用不同单位。
-\end{frame}
-\begin{frame}{同一持仓的风险份额随估计尺度变化}
-\centering
-\resizebox{0.88\textwidth}{!}{\input{../thesis_latex/generated_group_risk_contribution.tex}}
-\par\medskip
-\small 各决策日先计算风险份额，再按组加总并取均值；每个风险列合计100\%。
-\par\medskip
-\small 主模型预算偏离按LW计算：\diagPrimaryRCError{}个百分点；参考组合为\diagReferenceRCError{}个百分点。该数是逐期最大份额偏离的均值。
-\end{frame}
-\figframe{资本距离不能替代风险预算偏离}{primary_tracking_risk.pdf}{0.88}{跨期秩相关为\trackingRiskCorrelation{}；距离下四分位组中，\trackingExampleDate{}的距离为\trackingExampleDistance{}，最大风险份额偏离为\trackingExampleError{}个百分点。}
-\begin{frame}{消融：第二阶段优化的作用}
+\section{持仓与风险}
+\begin{frame}{调整持仓后，波动下降，换手增加}
 \resizebox{\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_ablation.tex}}
 \medskip
 \begin{itemize}
-\item 相对风险预算参考：相近净收益、更低实现波动，交易需求上升
-\item 收益短缺项：提高收益，同时增加波动和换手
-\item 冻结首年参数与年度更新接近，贡献主要体现于配置结构
+\item 相比参考组合，主模型的净年化收益率变化不大，年化波动率更低。
+\item 移除短缺惩罚后，收益、波动和换手一起下降，最大回撤却更深。
+\item 固定首年参数与逐年更新的结果接近。
 \end{itemize}
 \end{frame}
-\begin{frame}{事前风险匹配：统一风险尺度的比较}
+\begin{frame}{同一组持仓能回答哪三个问题？}
+\begin{tabular}{p{0.17\textwidth}p{0.34\textwidth}p{0.36\textwidth}}\toprule
+分析方法 & 计算依据 & 回答的问题\\\midrule
+风险贡献 & 持仓和协方差矩阵 & 谁承担了组合的波动？\\
+风险匹配 & 同一矩阵下的事前方差 & 限制风险后，收益还差多少？\\
+收益归因 & 逐日持仓和实际收益 & 哪些持仓带来了收益差？\\\bottomrule
+\end{tabular}
+\par\medskip
+\small 前两项使用调仓前的风险估计，第三项使用持有期内已经实现的收益。
+\end{frame}
+\begin{frame}{持仓不变，货币 ETF 的估计风险份额也会改变}
+\centering
+\resizebox{0.88\textwidth}{!}{\input{../thesis_latex/generated_group_risk_contribution.tex}}
+\par\medskip
+\small 两列风险份额分别用收缩矩阵和样本矩阵计算。收缩提高了货币 ETF 的风险份额。
+\par\medskip
+\small 按收缩矩阵逐期计算最大风险份额偏差，参考组合平均为 \diagReferenceRCError{} 个百分点，调整后为 \diagPrimaryRCError{} 个百分点。
+\end{frame}
+\figframe{权重很接近，风险份额仍可能相差很大}{primary_tracking_risk.pdf}{0.88}{两项指标的秩相关为 \trackingRiskCorrelation。\trackingExampleDate{} 的权重距离仅为 \trackingExampleDistance，\trackingExampleAsset{} 的风险份额却偏离预算 \trackingExampleError{} 个百分点。}
+\begin{frame}{事前风险受限后，主模型收益更高，回撤也更深}
 \resizebox{\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_matched.tex}}
 \medskip
 \begin{itemize}
-\item 同一历史样本矩阵衡量双方风险：\primaryRebalances{}个决策日、两个基准
-\item 简单组合与货币ETF混合，保持无杠杆并按各自换手计费
-\item 主模型净收益和夏普更高，实现波动与全期回撤幅度也更高
+\item 保持主模型持仓不变，在两种简单组合中加入货币 ETF。
+\item 用同一份样本协方差估计风险，使对照组合的方差不超过主模型。
+\item 调仓后，主模型的收益率和夏普比率更高，实际波动率也更高。
 \end{itemize}
-\scriptsize 样本矩阵下\diagMatchFeasible{}次达到目标；LW下\diagLWMatchInfeasible{}次不可达。属于指定估计尺度下的历史辅助比较。
+\scriptsize 两个对照组合共匹配 \diagMatchDecisions{} 次。按样本协方差计算，\diagMatchFeasible{} 次可行。按收缩矩阵计算，\diagLWMatchInfeasible{} 次不可行。
 \end{frame}
-\figframe{风险匹配后的净值路径}{primary_diagnostic_risk_matched.pdf}{0.95}{比较控制调仓时估计风险；实现波动仍由后续收益和资产构成决定。}
-\begin{frame}{当前主模型的稳健性}
-\centering
-\resizebox{0.88\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_robustness.tex}}
-\par\medskip
-\small 费用、执行时点和均值响应速度分别变化，其余规则保持一致。
-\end{frame}
-\begin{frame}{配对差异的统计证据}
-\resizebox{\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_bootstrap.tex}}
-\medskip
-\begin{itemize}
-\item 对参考及风险匹配路径：三种区块长度的区间均位于零上方
-\item 对短缺项置零及冻结参数：区间覆盖零，按机制权衡解释
-\end{itemize}
-\scriptsize 表中为21日区块、2000次配对抽样的95\%逐项百分位区间；5/63日作敏感性检查，条件于历史规格。
-\end{frame}
-\begin{frame}{分自然年结果}
-\centering
-{\scriptsize\renewcommand{\arraystretch}{0.88}\input{../thesis_latex/generated_primary_annual.tex}}
-\par\medskip
-\small 最后一年仅截至 \evalEndDate，表中为年化指标。
-\end{frame}
-\begin{frame}{实现检查与资产参与}
-\begin{itemize}
-\item 每期检查 DCP 凸性、求解状态、预算及非负约束
-\item 信息截止时间严格早于调仓日
-\item 年度验证期末严格早于参数生效日
-\item 使用交易前漂移权重计算换手与成本
-\item $5\times10^{-5}$ 只用于识别数值残差，不是最低持仓约束
-\end{itemize}
-\end{frame}
-\begin{frame}{成果适用条件}
-\begin{itemize}
-\item 给定境内30只ETF机会集合与多头单位预算的配置结果
-\item 消融和风险匹配用于识别配置机制，五个正式模型保持一致
-\item 费率与延迟实验覆盖约定执行条件，账户实施接入实际成交与资金规模
-\item 配对区间属于历史规格下的探索性证据，后续冻结规则积累新增观察
-\item 年度参数体现低换手和稳定性偏好，九组候选均在一倍标准误集合内
-\end{itemize}
-\end{frame}
-\begin{frame}{Brinson归因：解释相对基准的收益差}
+\figframe{匹配事前方差后，三条净值曲线仍有差异}{primary_diagnostic_risk_matched.pdf}{0.95}{调仓时的方差估计无法反映持有期的全部风险。各组合的资产构成不同，随后经历的涨跌也不同。}
+\begin{frame}{收益差来自资产类别，还是组内基金选择？}
 \small
 \begin{align*}
 A_g&=(w^P_g-w^B_g)(r^B_g-R^B) &&\text{配置}\\
@@ -348,42 +318,72 @@ S_g&=w^B_g(r^P_g-r^B_g) &&\text{组内选择}\\
 I_g&=(w^P_g-w^B_g)(r^P_g-r^B_g) &&\text{交互}
 \end{align*}
 \begin{itemize}
-\item 三项之和解释毛收益差，加入费用差后逐日核对净收益差
-\item 本文的选择效应指组内ETF配置；风险贡献另由权重和协方差计算
-\item 现金超配的贡献取决于现金收益相对基准整体收益的高低
+\item 配置效应来自各类资产的权重差异，选择效应来自组内基金的收益差异。
+\item 交互效应反映组别权重和组内收益同时变化的影响。
+\item 三项合计得到毛收益差，再扣除交易费用之差，得到每日净收益差。
 \end{itemize}
-\scriptsize 来源：Brinson与Fachler（JPM，1985）；Brinson等（FAJ，1986）；Bacon（CFA Institute，2019）。
+\scriptsize Brinson 与 Fachler（1985），Brinson 等（1986），Bacon（2019）。$P$ 表示主模型，$B$ 表示对照组合，$g$ 表示资产组。
 \end{frame}
-\begin{frame}{下跌日的配置贡献取决于基准}
+\begin{frame}{匹配风险后，下跌日的收益差明显缩小}
 \resizebox{\textwidth}{!}{\input{../thesis_latex/generated_brinson_summary.tex}}
 \par\medskip
 \begin{itemize}
-\item 表中为平均单日基点；下跌日按沪深300ETF当日负收益事后划分
-\item 下跌日货币配置项：相对原始等权为\attrEqualCashDown{}，相对风险匹配等权为\attrMatchedCashDown{}
-\item 风险匹配基准本身持有较多现金，评价应同时观察国债、信用债和组内配置
+\item 沪深 300 ETF 当日收益为负时，主模型的日均收益比等权组合高 \attrEqualNetDown{} 个基点。
+\item 等权组合加入货币 ETF 并匹配风险后，这一差额缩小至 \attrMatchedNetDown{} 个基点。
+\item 仅看货币配置效应，相对两种基准的日均贡献分别为 \attrEqualCashDown{} 和 \attrMatchedCashDown{} 个基点。
 \end{itemize}
 \medskip\scriptsize
-共\attrDays{}个交易日，其中\attrDownDays{}个下跌日。单日算术归因与年化、复合收益分别报告。
+共 \attrDays{} 个交易日，其中 \attrDownDays{} 个下跌日。分组在收盘后完成。表中为日均差额，单位为基点。
+\end{frame}
+\begin{frame}{费率提高或成交推迟，收益会降到多少？}
+\centering
+\resizebox{0.88\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_robustness.tex}}
+\par\medskip
+\small 单边费率提高至 20 个基点，净年化收益率降至 \diagCostTwentyReturn。按原费率推迟一个交易日成交，净年化收益率为 \diagDelayReturn。
+\end{frame}
+\begin{frame}{哪些夏普比率差异在重复抽样中较为稳定？}
+\resizebox{\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_bootstrap.tex}}
+\medskip
+\begin{itemize}
+\item 相比参考组合和两种风险匹配组合，主模型的夏普比率差区间均在零以上。
+\item 与移除短缺项或固定首年系数的组合相比，区间均包含零。
+\end{itemize}
+\scriptsize 表中为 21 日区块、2,000 次配对抽样的逐项 95\% 区间。改用 5 日或 63 日区块，判断一致。
+\end{frame}
+\begin{frame}{低波动组合也会出现年度亏损}
+\centering
+{\scriptsize\renewcommand{\arraystretch}{0.88}\input{../thesis_latex/generated_primary_annual.tex}}
+\par\medskip
+\small 2020 年的最大回撤为 $-6.80\%$，2022 年净年化收益率为 $-0.45\%$。末年仅统计至 \evalEndDate。
 \end{frame}
 \section{结论}
-\begin{frame}{与文献的对话及研究边界}
+\begin{frame}{哪些设定会影响对结果的解释？}
 \small
 \begin{itemize}
-\item 收益目标型风险平价：本样本短缺惩罚以波动与交易需求换取收益维持
-\item 估计风险：共同对角收缩目标改变货币工具风险尺度，未检验替代估计器优劣
-\item 参数复杂度：年度更新与冻结接近，证据主要支持配置结构与信息时序
-\item 近期路径：端到端风险预算学习、厚尾与动态相关模型均未在本文实现
+\item 短缺惩罚越重，模型越不愿为降低方差放弃预测收益。
+\item 协方差收缩提高了货币 ETF 的估计波动率，也改变了风险匹配的可行性。
+\item 多组参数表现接近时，换手率和季度表现会影响最终选择。
+\item 端到端风险预算、厚尾分布与动态相关模型仍需在同一数据上另作比较。
 \end{itemize}
-\medskip\scriptsize 来源：Gambeta与Kwon（2020）；Ledoit与Wolf（2004、2022）；DeMiguel等（2009）；Uysal等（2024）；Paolella等（2025）。
+\medskip\scriptsize Gambeta 与 Kwon（2020），Ledoit 与 Wolf（2004，2022），DeMiguel 等（2009），Uysal 等（2024），Paolella 等（2025）。
 \end{frame}
-\begin{frame}{研究结论}
+\begin{frame}{哪些结论还需要进一步验证？}
 \begin{itemize}
-\item 构建两阶段凸配置框架：可行收益目标、风险预算参考和年度决策规则
-\item 完成机制识别：方差压缩与收益维持的作用由消融分别检验
-\item 完成风险可比评价：主模型收益\globalNetReturn，辅助路径\diagMatchedEWReturn{}与\diagMatchedSBReturn
-\item 完成实施检验：20 bps成本下收益\diagCostTwentyReturn，延后一日执行\diagDelayReturn
-\item 形成可复现证据：完整持仓、核验记录、子区间和配对抽样结果
+\item 本文只考察境内上市的 \etfCount{} 只 ETF，未使用融资或衍生品。
+\item HERC Benchmark 按排序列表递归二分，省略了原方法的选簇步骤。
+\item 固定费率未反映大额交易造成的价格冲击。
+\item 每年九组候选都通过初筛，尚难证明逐年调参能稳定改善收益。
+\item 后续可先固定规则，再用新增数据和真实成交记录检验结果。
 \end{itemize}
 \end{frame}
-\begin{frame}[plain]\centering\Huge 谢谢各位老师\end{frame}
+\begin{frame}{降低波动的主要代价是更多交易}
+\begin{itemize}
+\item \textbf{波动下降。} 从参考组合转向 Global RRP，年化波动率由 \diagReferenceVol{} 降至 \globalVolatility。
+\item \textbf{收益相近。} 净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn。
+\item \textbf{交易增加。} 月均换手率由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。
+\item 保留收益短缺惩罚，样本内收益较高，波动和交易量也更大。
+\item 固定首年参数的结果相近，逐年调参能否增加收益仍不明确。
+\end{itemize}
+\end{frame}
+\begin{frame}[plain]\centering\Huge 谢谢各位老师！\end{frame}
 \end{document}

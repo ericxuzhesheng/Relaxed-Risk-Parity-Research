@@ -1,29 +1,31 @@
-\subsection{配置路径与市场状态}
+\subsection{持仓变化与调仓前的市场表现}
 \label{sec:positions}
-图\ref{fig:weight_path}中，同一种颜色在不同基金、不同时点都对应同一段权重区间。货币工具单独列示，其余基金共用图例，读数时需注意各档宽度不同。国债和信用债在较长时期内占据相对稳定的资金份额，权益和商品相关工具则随各期估计调整。
+图\ref{fig:weight_path}显示，国债和信用债长期占有较稳定的资金份额，权益和商品类基金的权重随时间变化更明显。图中单列货币 ETF，其余基金共用一个图例。同一颜色对应相同的权重区间，各档区间的宽度并不相等。
 
-\figmaybe{primary_weights.pdf}{Global RRP 周度目标权重}{fig:weight_path}
+\figmaybe{primary_weights.pdf}{Global RRP 各周的目标持仓}{fig:weight_path}
 \FloatBarrier
 
-全部 \primaryAssetsUsed{} 只 ETF 都曾在合格期间获得实质配置。读图时，零权重有两种可能。基金可能尚未达到准入要求，也可能已经合格而当期最优持仓为零，逐期准入记录可以区分两者。消融结果说明目标项如何影响配置，随后按实际持仓核算相对收益。
+在各自满足入选条件之后，\primaryAssetsUsed{} 只 ETF 都曾获得实际配置。某周权重为零，可能是基金的历史记录尚不足，也可能是基金已具备资格，但该周的最优持仓为零。逐期入选记录可以区分这两种情况。
 
-表\ref{tab:position_states}取调仓前 63 个交易日沪深300ETF 的累计收益，按其正负划分市场状态。统计只包括相邻决策之间持有期完整的记录。
+为考察此前的市场涨跌与持仓之间的关系，表\ref{tab:position_states}按调仓前 63 个交易日沪深 300 ETF 的累计收益率是否为负分组。统计仅纳入相邻调仓日之间持有期完整的记录。
 \begin{table}[htbp]\centering
-\caption{调仓前市场状态与Global RRP目标权重}\label{tab:position_states}
+\caption{调仓前 63 个交易日的市场表现与平均目标权重}\label{tab:position_states}
 \fitthesistable{\input{generated_position_states.tex}}
 \end{table}
 
-如果此前的沪深300ETF 累计收益为负，组合平均持有更多货币工具，货币与三只债券工具的合计权重也较高。模型没有将上述分组作为交易信号。利率、信用状况及股债相关性都会影响债券能否分散风险。Campbell 等讨论了宏观条件与股债风险的联系\cite{campbell2020macro}，本样本中债券贡献多少仍须按持仓和收益计算。
+此前 63 个交易日市场累计收益为负时，组合平均持有更多货币 ETF，货币与三只债券 ETF 的合计权重也更高。这一分组仅用于事后描述，模型未据此发出买卖信号。债券能否分散权益风险还取决于利率、信用状况和股债相关性。Campbell 等讨论了宏观条件与股债风险的联系\cite{campbell2020macro}。下文直接从逐日持仓和收益计算各类资产的贡献。
 
-\subsection{相对收益差的来源}
-本文按 Brinson 与 Fachler 的方法将相对收益分为配置、组内选择和交互效应\cite{brinson1985measuring}，交易费用差另列一项。归因沿用风险贡献的资产分组，将货币工具、国债和信用债分别列示，便于观察三类防御性持仓各自的贡献。七类资产的划分、归因公式和空组处理见附录第\ref{sec:brinson}节。
+\subsection{相对收益来自哪些持仓}
+本文采用 Brinson 与 Fachler 的归因方法\cite{brinson1985measuring}，将收益差分为资产组之间的配置差异、组内基金选择差异以及两者的交互效应，另列交易费用差。为区分不同防御性持仓的贡献，货币、国债和信用债分别成组。七类资产的划分、计算公式及空组处理见附录第\ref{sec:brinson}节。
 
 \begin{table}[htbp]\centering
-\caption{Brinson与Fachler归因的平均单日贡献（基点）}\label{tab:brinson_summary}
+\caption{主模型相对两种等权组合的日均收益归因（基点）}\label{tab:brinson_summary}
 \fitthesistable{\input{generated_brinson_summary.tex}}
 \end{table}
 
-表\ref{tab:brinson_summary}的数字表示每天平均相差多少个基点，一个基点为 0.01 个百分点。下跌日按沪深300ETF 当日收益小于零选取。表\ref{tab:position_states}的划分则在调仓前完成，使用的是此前的市场表现。
+表\ref{tab:brinson_summary}以主模型收益减去对照组合收益，正值表示主模型当日平均表现较好，1 个基点等于 0.01 个百分点。这里的下跌日指沪深 300 ETF 当日收益为负的交易日，只有收盘后才能确定。上节划分市场状态则只使用调仓前 63 个交易日的信息。
 
-相对于 Equal Weight，主模型在境内宽基下跌日平均多取得\attrEqualNetDown{}个基点的净收益，全样本的日均差额却为\attrEqualNetAll{}个基点。较低的风险敞口在下跌日缓冲了损失，全期也付出了收益代价。若等权基准先与货币工具混合以匹配事前风险，全样本和下跌日的日均差额分别为\attrMatchedNetAll{}和\attrMatchedNetDown{}个基点。两组差额须结合各自基准的实际波动和回撤解读。
+在下跌日，Global RRP 比原始等权组合平均多获得 \attrEqualNetDown{} 个基点的净收益，差额主要来自各类资产之间的资金分配。但在全部交易日中，日均净收益差为 \attrEqualNetAll{} 个基点。下跌日的相对收益不足以抵消其余交易日的相对损失。
+
+将等权组合与货币 ETF 混合并匹配事前风险后，下跌日的日均优势缩小至 \attrMatchedNetDown{} 个基点，全样本日均差额则变为 \attrMatchedNetAll{} 个基点。此时，下跌日的配置效应已转为负值，组内选择和交互效应合计抵消了这一不利影响。可见，比较基准承担多少风险，会改变对相对收益来源的判断。
 \FloatBarrier

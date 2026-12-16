@@ -1,40 +1,40 @@
-\subsection{持仓结构与风险水平的解释}
-在 Global RRP 的平均持仓中，货币 ETF 占\primaryCashMean{}。加上两只国债工具和一只信用债工具后，合计占\primaryDefensiveMean。这样的资金分配使组合较少随权益市场波动，也减少了上涨时的收益参与。三只债券工具仍承受利率风险，信用债另有信用风险。第\ref{sec:positions}节按调仓前市场状态进一步查看这些权重。
+\subsection{持仓结构与风险分担}
+Global RRP 平均将 \primaryCashMean{} 的资金投向货币 ETF。加上两只国债 ETF 和一只信用债 ETF，四只基金合计占 \primaryDefensiveMean，约为总资金的三分之二。这部分持仓减轻了权益市场下跌对组合的影响，也限制了组合从股市上涨中获得的收益。债券持仓仍面临利率风险，信用债还承担信用风险。第\ref{sec:positions}节进一步比较不同市场状态下的持仓。
 
-观察货币持仓时，资金占比与风险份额要分别计算。货币工具的实际日收益波动很小，但向共同方差水平收缩会提高它在模型中的估计风险。表\ref{tab:group_risk_contribution}用两套矩阵对同一组持仓作了核算。
+判断这四只基金承担了多少风险，还需结合波动率和相关性。表\ref{tab:group_risk_contribution}固定每个调仓日的目标持仓，分别用样本协方差矩阵和 Ledoit--Wolf 收缩矩阵计算各组的风险份额。
 
 \begin{table}[htbp]\centering
-\caption{同一目标持仓在两种协方差尺度下的风险贡献份额}\label{tab:group_risk_contribution}
+\caption{相同持仓在两种协方差估计下的风险份额}\label{tab:group_risk_contribution}
 \fitthesistable{\input{generated_group_risk_contribution.tex}}
 \end{table}
 \FloatBarrier
 
-表\ref{tab:group_risk_contribution}按资产组汇总每个决策日的风险贡献。给定同一组目标权重，货币工具在样本协方差下的风险份额很小，在收缩矩阵下则明显较高。权益与商品占用的资本较少，却承担较多的样本风险。两种矩阵各自将组合风险分解为百分之百，资本占比则以资金总额为分母。
+表中最明显的差异出现在货币 ETF 上。按样本协方差计算，它分担的风险接近于零。向共同方差收缩后，它的估计风险份额明显上升。相反，境内外权益和商品类基金合计仅占约三成资金，却承担了按样本协方差计算的绝大部分风险。两列风险份额各自加总为 $100\%$，分母分别是两种矩阵下估计的组合总风险。
 
-因此，第一阶段所称的风险贡献均衡，须连同生成参考权重的收缩矩阵理解。实际持有货币与债券获得了多少收益，还要回到基金价格和持仓路径核算。
+因此，判断第一阶段是否实现风险平价，须使用求解参考权重时的收缩矩阵。判断货币和债券持仓实际赚取了多少收益，则要根据持仓记录和基金价格逐日核算。
 
-表\ref{tab:diagnostic_mechanism}在每个调仓日找出风险份额偏离等预算最远的资产，再将这些最大偏离取平均。按求解所用的 Ledoit--Wolf 矩阵衡量，参考组合仅偏离\diagReferenceRCError{}个百分点，最终组合则偏离\diagPrimaryRCError{}个百分点。前者反映求解误差，后者包含为控制方差和预测收益短缺而主动做出的权重调整。
+为衡量第二阶段偏离风险预算的程度，表\ref{tab:diagnostic_mechanism}在每个调仓日选出风险份额与预算相差最大的资产，再对各期最大绝对偏差取平均。按收缩矩阵计算，参考组合的平均最大偏差仅为 \diagReferenceRCError{} 个百分点，最终组合则为 \diagPrimaryRCError{} 个百分点。两者相差数个数量级，最终组合的偏差显然不能仅用求解误差解释。
 
-\subsubsection{资本距离与风险偏离的配对诊断}
+\subsubsection{权重接近时，风险份额仍可能相差很大}
 \label{sec:tracking_risk_empirical}
-图\ref{fig:tracking_risk}中每个点对应同一周的一对观察。横轴取最终权重与同输入参考权重的距离 $d_t=\|w_t-q_t\|_2$，纵轴取第\ref{sec:tracking_risk_bound}节定义的 $E_t(w_t)$。合格资产和收缩矩阵在这项配对中均相同。距离平方与风险偏离已逐期核对求解记录，表\ref{tab:tracking_risk}列出其分布。
+图\ref{fig:tracking_risk}的每个点代表一次调仓。横轴是最终权重与参考权重的距离 $d_t=\|w_t-q_t\|_2$，纵轴是第\ref{sec:tracking_risk_bound}节定义的最大风险份额偏差 $E_t(w_t)$。同一点对应的两组权重采用相同的合格资产和收缩矩阵。各期取值的分布见表\ref{tab:tracking_risk}。
 \begin{table}[htbp]\centering
-\caption{资本距离与风险预算偏离的周度配对统计}\label{tab:tracking_risk}
+\caption{各调仓日的权重距离与最大风险份额偏差}\label{tab:tracking_risk}
 \fitthesistable{\input{generated_tracking_risk_table.tex}}
 \end{table}
-\figmaybe{primary_tracking_risk.pdf}{资本参考距离与风险预算偏离}{fig:tracking_risk}
+\figmaybe{primary_tracking_risk.pdf}{权重距离与最大风险份额偏差的关系}{fig:tracking_risk}
 \FloatBarrier
 
-各期资本距离与风险偏离的秩相关为\trackingRiskCorrelation{}，计算时每期使用各自的协方差和合格资产。只看资本距离不超过第一四分位点\trackingLowThreshold{}的调仓日，仍有一期的偏离达到\trackingExampleError{}个百分点。它发生在\trackingExampleDate{}，资本距离为\trackingExampleDistance{}，偏离最大的是\trackingExampleAsset{}。这一日期按样本内的距离和偏离事后选取，说明较小的权重变化也值得核对风险份额。
+两项指标的秩相关系数为 \trackingRiskCorrelation。以权重距离最小的四分之一调仓日为例，这些日期的距离均不超过 \trackingLowThreshold。其中，\trackingExampleDate{} 的权重距离仅为 \trackingExampleDistance，\trackingExampleAsset{} 的风险份额却与预算相差 \trackingExampleError{} 个百分点。该日期是回测后选取的例子，用于说明小幅调整也可能伴随较大的风险偏差。
 
-对风险份额有明确容忍区间的投资者，可以将上面的逐期偏离与自己的上限直接对照。资本距离本身并未给出这个上限。
+如果投资者对单项资产的风险份额设有上限，就需要逐期核对实际偏差。只检查权重距离，可能遗漏上述情形。
 
-\subsubsection{统一风险尺度下的辅助比较}
-在表\ref{tab:diagnostic_matched}的比较中，简单基准通过增持货币 ETF 降低事前风险。主模型的持仓保持原样，双方均以调仓日前的样本协方差计量，辅助组合的估计方差至多等于主模型。若沿用生成主模型持仓的收缩矩阵，各次混合都无法达到目标。附录\ref{app:empirical}列出这项历史诊断的计算和可行性记录。
+\subsubsection{限制事前波动率后的收益比较}
+为判断收益差异在多大程度上与风险水平有关，本文保持主模型持仓不变，分别向等权和固定股债组合中加入货币 ETF，使其估计方差不超过主模型。按调仓前的样本协方差计算，\diagMatchDecisions{} 次匹配均可行。若改用求解主模型的收缩矩阵，则有 \diagLWMatchInfeasible{} 次无法达到上限。第四章所述的收缩效应解释了为何增加货币 ETF 的权重仍可能无法充分降低估计方差。计算细节见附录\ref{app:empirical}。
 \begin{table}[htbp]\centering
-\caption{指定事前风险尺度下的辅助比较}\label{tab:diagnostic_matched}
+\caption{按样本协方差匹配事前风险后的扣费绩效}\label{tab:diagnostic_matched}
 \fitthesistable{\input{generated_diagnostic_matched.tex}}
 \end{table}
 
-两条辅助路径的净收益和夏普均低于 Global RRP，但其持有期波动也更低，最大回撤更浅。可见，用同一矩阵匹配调仓前的方差后，投资者随后经历的损失路径仍取决于持仓。下文用资产组归因核对收益差的来源。
+表\ref{tab:diagnostic_matched}显示，匹配后的等权组合和固定股债组合分别取得 \diagMatchedEWReturn{} 和 \diagMatchedSBReturn{} 的净年化收益率，均低于 Global RRP 的 \globalNetReturn。两者的夏普比率也较低，但实际波动率更低，最大回撤更浅。可见，即使调仓前用同一协方差矩阵限制方差，投资者在持有期内承担的风险仍有差别。
 \FloatBarrier

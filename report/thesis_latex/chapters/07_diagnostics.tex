@@ -1,22 +1,22 @@
-\subsection{方差与预测收益短缺惩罚的作用}
+\subsection{降低波动的收益与交易代价}
 \label{sec:ablation_results}
-表\ref{tab:diagnostic_ablation}中的组合使用相同的历史收益、合格资产和费用规则。观察第二阶段整体作用时，以直接持有风险预算参考为对照。考察收益目标时，则只去掉短缺惩罚，方差项仍按原年度系数计入。
+表\ref{tab:diagnostic_ablation}先将完整模型与参考组合比较，衡量第二阶段调整持仓的总体效果。随后固定方差系数，仅移除收益短缺惩罚，考察保留收益目标的代价。三组实验采用相同的历史数据、基金入选条件和费用规则。
 \begin{table}[htbp]\centering
-\caption{两项惩罚的核心消融比较}\label{tab:diagnostic_ablation}
+\caption{参考组合、完整模型与移除短缺惩罚后的绩效}\label{tab:diagnostic_ablation}
 \fitthesistable{%
 \begin{tabular}{lrrrrr}\toprule
 实验设定 & 净年化收益 & 年化波动 & 夏普 & 最大回撤 & 月均换手\\\midrule
-风险预算参考 & \diagReferenceReturn & \diagReferenceVol & \diagReferenceSharpe & \diagReferenceDD & \diagReferenceTurnover\\
+直接持有参考组合 & \diagReferenceReturn & \diagReferenceVol & \diagReferenceSharpe & \diagReferenceDD & \diagReferenceTurnover\\
 Global RRP & \globalNetReturn & \globalVolatility & \globalSharpe & \globalMaxDD & \globalMonthlyTurnover\\
-收益短缺惩罚置零 & \diagNoShortfallReturn & \diagNoShortfallVol & \diagNoShortfallSharpe & \diagNoShortfallDD & \diagNoShortfallTurnover\\\bottomrule
+移除短缺惩罚 & \diagNoShortfallReturn & \diagNoShortfallVol & \diagNoShortfallSharpe & \diagNoShortfallDD & \diagNoShortfallTurnover\\\bottomrule
 \end{tabular}}
 \end{table}
 
-参考组合与完整模型的年化波动分别为\diagReferenceVol{}和\globalVolatility。调整权重后，净年化收益相近，最大回撤有所收窄，但交易更多。表\ref{tab:ablation_full}还给出一个数值对照。去掉方差项后，参考持仓同时使另外两项代价为零，求得的配置也在数值精度内与直接持有参考一致。
+从参考组合转向 Global RRP 后，年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，最大回撤由 \diagReferenceDD{} 收窄至 \globalMaxDD。净年化收益率由 \diagReferenceReturn{} 升至 \globalNetReturn，变化较小。更明显的代价体现在交易上，月均换手率从 \diagReferenceTurnover{} 增至 \globalMonthlyTurnover。移除方差项后，最优持仓在数值精度内回到参考组合（表\ref{tab:ablation_full}），与第三章的推导一致。
 
-保留方差控制、去掉短缺惩罚，组合的净年化收益降到\diagNoShortfallReturn，波动和换手也一并下降。因此，本样本中限制预测收益损失确实伴随较高的实现收益，同时也提高了实现波动和换手。
+如果保留方差项而移除短缺惩罚，年化波动率进一步降至 \diagNoShortfallVol，月均换手率降至 \diagNoShortfallTurnover，净年化收益率也降至 \diagNoShortfallReturn。因此，在本样本中，保留短缺惩罚提高了实际收益，同时增加了波动和交易量。
 
-这里比较的是持有期的实际结果。第三章的单调性只涉及同一调仓日、同一输入下的目标函数，无法单凭该性质推断整段历史的实现波动。检验理论方向是否出现在样本中，仍须以表内的参考持仓和置零实验为据。
+这组结果还说明，降低波动与减轻最大回撤是两个不同的目标。移除短缺惩罚后，尽管波动率下降，最大回撤却从 \globalMaxDD{} 扩大至 \diagNoShortfallDD。第三章证明的单调性只适用于同一调仓日的估计目标，不能直接推断随后净值从高点回落的幅度。
 
-若各年都使用评价首年的系数，净年化收益为\diagFrozenReturn，夏普为\diagFrozenSharpe，与逐年更新的结果接近。各年的九组候选也都落在一倍标准误范围内。两项结果共同限制了对调参收益的解释，历史证据主要支持目标函数对配置的影响。
+每年重选参数带来的差异则很小。如果一直沿用首年系数，净年化收益率为 \diagFrozenReturn，夏普比率为 \diagFrozenSharpe。逐年更新时，两项指标分别为 \globalNetReturn{} 和 \globalSharpe。结合历年九组参数均通过初筛的结果，目前尚难确认逐年更新能稳定改善绩效。
 \FloatBarrier

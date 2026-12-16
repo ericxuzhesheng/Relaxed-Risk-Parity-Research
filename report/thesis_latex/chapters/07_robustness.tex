@@ -1,55 +1,55 @@
-\subsection{实施条件与阶段稳定性}
-\subsubsection{成本与执行时点}
-表\ref{tab:implementation_core}分别改变交易价格可用的时点和每单位成交金额的费率。提高费率时，各期目标权重保持固定。若推迟一个交易日成交，则须从延迟后的实际持仓出发计算交易量，随后按新持仓核算净收益。
+\subsection{交易条件与样本时期的影响}
+\subsubsection{提高费率与推迟成交}
+表\ref{tab:implementation_core}分别考察交易费用上升和成交推迟的影响。提高费率时，目标持仓和交易量保持不变。推迟一个交易日成交时，原持仓市值已经改变，因此需要按成交时的权重重新计算买卖金额和费用。
 \begin{table}[htbp]\centering
-\caption{成本与执行条件的核心比较}\label{tab:implementation_core}
+\caption{交易费率和成交时间对净年化收益率的影响}\label{tab:implementation_core}
 \begin{tabular}{lr}\toprule
 情景 & 净年化收益\\\midrule
-基准单边费率 \txCostBps{} bps & \globalNetReturn\\
-单边成本20 bps & \diagCostTwentyReturn\\
-延后一交易日执行 & \diagDelayReturn\\\bottomrule
+单边费率为 \txCostBps{} 个基点 & \globalNetReturn\\
+单边费率提高至 20 个基点 & \diagCostTwentyReturn\\
+按原费率推迟一个交易日成交 & \diagDelayReturn\\\bottomrule
 \end{tabular}
 \end{table}
 \FloatBarrier
-提高费率会直接压低净收益。将交易推迟一日后，年化波动为\diagDelayVol，最大回撤为\diagDelayDD，与基准执行约定下的结果相近。表\ref{tab:diagnostic_robustness}给出了其余费率下的表现，并列出改变均值半衰期的结果。
+单边费率提高至 20 个基点后，净年化收益率降至 \diagCostTwentyReturn。按原费率推迟一个交易日成交，净年化收益率为 \diagDelayReturn，年化波动率为 \diagDelayVol，最大回撤为 \diagDelayDD。与基准结果相比，推迟成交对这三项指标的影响均较小。其余费率及改变收益估计半衰期后的结果见表\ref{tab:diagnostic_robustness}。
 
-\subsubsection{自然年表现}
-表\ref{tab:annual}按自然年拆开全期业绩，可据此观察哪些年份经历了较大的波动或回撤，并与下文固定子区间的比较相互参照。
+\subsubsection{各年度的波动与回撤}
+全期指标会掩盖不同年份之间的差异。表\ref{tab:annual}按自然年列示绩效，以区分年内从高点回落的幅度与全年持有的盈亏。
 
 \begin{table}[htbp]\centering
-\caption{Global RRP 自然年绩效}\label{tab:annual}
+\caption{Global RRP 分年度扣费绩效}\label{tab:annual}
 \input{generated_primary_annual.tex}
 \end{table}
 
-末年只覆盖至 \evalEndDate{}。该年实有持有区间的累计收益为 \primaryLatestYearCumulativeReturn，按与完整年份相同的口径折算后，年化收益为 \primaryLatestYearReturn。
+末年仅统计至 \evalEndDate{}。在这段实际持有期内，累计收益率为 \primaryLatestYearCumulativeReturn。按与完整年度相同的规则换算，年化收益率为 \primaryLatestYearReturn。
 \FloatBarrier
 
 
-长期平均波动较低，仍可能遇到明显的阶段损失。2020 年的年化波动为 5.01\%，年内净值从高点回落最多达 $-6.80\%$。2022 年的净年化收益为 $-0.45\%$。参考收益目标只作用于调仓时的预测值，两个年份的持有结果仍受预测误差与后续市场变化影响。
+2020 年的年化波动率为 $5.01\%$，年内最大回撤达 $-6.80\%$。2022 年则出现了全年亏损，净年化收益率为 $-0.45\%$。尽管模型每周都以参考组合的预测收益为目标，投资者仍可能遭遇年内较大回撤或全年负收益。
 
-为考察这些年度差异是否改变模型间的次序，下文按连续区间比较各组合的收益和净值损失，将首末两个年份也纳入相应区间。
+为判断这些年度波动是否改变组合之间的相对表现，下面将相邻年份合并为三个连续区间，分别比较净年化收益率和最大回撤。
 
-\subsubsection{不同时间阶段}
-表\ref{tab:diagnostic_subperiods}将全期切分为三段，每段同时纳入主模型与两条风险匹配路径。各段从本段首日净值起算，最大回撤也只跟踪本段出现过的高点。末段在 2026 年样本终点结束。
+\subsubsection{分阶段比较收益与回撤}
+表\ref{tab:diagnostic_subperiods}对照 Global RRP 与两种匹配事前风险后的组合。每段收益均从该段首日净值起算，计算回撤时只追踪本段内出现的净值高点。最后一段截至 \evalEndDate{}。
 
 \begin{table}[htbp]\centering
-\caption{固定子区间中的收益、夏普与回撤}\label{tab:diagnostic_subperiods}
+\caption{三个时期内主模型与风险匹配组合的表现}\label{tab:diagnostic_subperiods}
 \fitthesistable{\input{generated_diagnostic_subperiods.tex}}
 \end{table}
 
-分段以后，收益的次序没有改变。三个区间中，Global RRP 的净年化收益都高于两条辅助路径，2021 至 2023 年的收益较低，2024 年至样本终点较高。损失的次序则有变化。相对两条辅助路径，主模型在 2018 至 2020 年回撤较深，在 2021 至 2023 年回撤较浅。若要进一步判断其中有多少由增长、利率或通胀变化引起，还需引入相应的因子数据。
+三个时期内，Global RRP 的净年化收益率均高于两种风险匹配组合，其中 2021 至 2023 年的收益率最低，2024 年至样本末最高。最大回撤的排序却发生了变化。2018 至 2020 年，主模型的回撤较深，后两个时期则较浅。要进一步区分经济增长、利率和通胀变化各自的影响，还需引入相应的因子数据。
 \FloatBarrier
 
 
-当前样本中，两项惩罚改变了收益与风险的取舍，调整幅度随时期和实施条件而变。附录\ref{app:empirical}报告配对区块抽样的区间估计，可与正文的持仓和绩效对照阅读。
+附录表\ref{tab:diagnostic_bootstrap}给出了配对区块抽样的结果。以 21 个交易日为一个区块时，主模型相对参考组合及两种风险匹配组合的夏普比率差的 $95\%$ 区间均在零以上。与移除短缺惩罚或固定首年系数的组合相比，区间均覆盖零。因此，可以从样本中看出保留短缺项如何改变收益、波动和换手，但尚难据此判断它是否稳定提高了单位风险收益。
 
-\subsection{实证发现与既有研究的联系}
-Gambeta 与 Kwon 对收益目标的讨论\cite{gambeta2020risk}提示，风险分配与收益要求需要同时评价。在本文的 ETF 样本中，移除短缺项后，收益、波动与换手一并下降。这一对照说明了参考收益软目标的作用。原文的二阶锥模型、样本和计费条件均有差异，跨研究的绩效数值难以直接比较。
+\subsection{与既有研究的对照}
+Gambeta 与 Kwon 将收益目标引入风险平价模型\cite{gambeta2020risk}。本文进一步比较了保留和移除收益短缺惩罚两种情形。在境内 ETF 样本中，保留这一目标伴随着更高的收益、更大的波动和更多交易。由于两项研究的优化形式、资产范围和计费方式不同，这一结果只能说明本文收益目标的作用。
 
-逐期配对结果显示，跟踪资本权重仍给风险份额留下了变化空间。Costa 与 Kwon 则直接限制风险分散程度\cite{costa2020generalized}。投资者若特别关注风险预算，可依据已披露的实际偏离判断是否需要更强的约束。仅有较低的组合波动，仍不足以判断各资产的风险贡献有多接近。
+Costa 与 Kwon 直接约束风险分散程度\cite{costa2020generalized}。本文按周比较权重与风险份额后发现，即使权重相近，个别基金承担的风险仍可能明显超出预算。因此，组合总波动率和单项风险份额偏差需要分别报告，前者无法代替后者。
 
-把货币工具的方差向共同水平收缩，会同时影响参考组合的风险分配与现金混合的可行性。Ledoit 与 Wolf 的研究给出了收缩估计的统计依据\cite{ledoit2004well,ledoit2022quadratic}。本文的比较说明，在波动差异较大的资产池中，还需查看收缩目标对各类资产风险尺度的具体影响。现有实验尚不足以对替代估计器排序。
+Ledoit 与 Wolf 的研究为协方差收缩提供了统计依据\cite{ledoit2004well,ledoit2022quadratic}。在本文这组波动率相差较大的 ETF 中，收缩目标还影响经济解释。它既提高了货币 ETF 的估计风险份额，又限制了投资者通过增持货币 ETF 降低估计方差的空间。要比较不同估计器的配置效果，还需分别用它们重新求解持仓。
 
-逐年更新与冻结系数的表现接近，也印证了评价额外估计复杂度时需要设置简单对照的考虑\cite{demiguel2009optimal}。由于每年候选全部入选，本文能确认选参发生在应用之前，却难以识别更新系数本身的绩效优势。端到端预算学习\cite{uysal2024endtoend}以及动态相关与厚尾风险建模\cite{paolella2025riskparity}采用了不同路径，其效果仍需单独检验。
+固定首年系数的组合为评价年度选参提供了一个简单对照\cite{demiguel2009optimal}。两组结果接近，各年候选又均通过初筛，现有证据不足以表明每年重新估计系数值得付出额外成本。端到端风险预算学习\cite{uysal2024endtoend}和动态相关、厚尾风险模型\cite{paolella2025riskparity}会改变输入或决策过程，其效果仍需在相同交易条件下检验。
 
-融资与波动管理研究指出，风险规模会影响绩效比较\cite{asness2012leverage,moreira2017volatility}。本文用无杠杆货币混合匹配指定的事前方差，持有期内的实际波动与回撤仍有差别。因此比较只对给定机会集合和风险估计成立，向其他市场或交易规模推广时，还须考虑历史规格选择、跨境基金定价和实际交易冲击。
+融资约束与波动管理研究强调了风险规模对绩效比较的影响\cite{asness2012leverage,moreira2017volatility}。本文通过加入货币 ETF 限制事前方差后，实际波动和回撤仍有差别。因而，风险匹配的结果取决于可选资产及风险估计方法。将结论推广到其他市场或更大交易规模时，还需考虑历史样本选择、跨境基金定价和市场冲击。

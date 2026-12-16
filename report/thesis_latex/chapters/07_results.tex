@@ -1,19 +1,19 @@
-\section{实证结果与有效性检验}
-投资者从风险预算参考转向 Global RRP 后，持仓会怎样变化，降低波动又需要多少交易？本章先用五个组合的净绩效确定比较基准，再比较参考组合与逐项移除惩罚后的配置。完整诊断和收益归因见附录\ref{app:empirical}。
+\section{实证结果与分析}
+与直接持有等风险贡献组合相比，Global RRP 在净年化收益相近的情况下减小了波动，但每月的交易量更大。本章先比较五种配置规则，再通过移除单项惩罚、固定参数和匹配事前风险，分析这一结果的来源。补充检验和完整收益归因见附录\ref{app:empirical}。
 
-\subsection{整体表现与收益风险取舍}
-在 \evalStartDate{} 至 \evalEndDate{} 的共同评价期内，Global RRP 取得\globalNetReturn{}的净年化收益，年化波动为\globalVolatility，最大回撤为\globalMaxDD。表\ref{tab:main_performance}同时列出四个对照的结果。各组合均按周调仓、按 \annualizationDays{} 个交易日年化，以零为无风险利率，每单位成交金额扣除 \txCostBps{} 个基点的费用。
+\subsection{五种配置规则的收益与风险}
+从 \evalStartDate{} 至 \evalEndDate{}，Global RRP 的净年化收益率为 \globalNetReturn，年化波动率为 \globalVolatility，最大回撤为 \globalMaxDD。表\ref{tab:main_performance}列出了同期四个对照组合的表现。各组合均按周调仓，买卖各按成交金额的 \txCostBps{} 个基点计费。年化计算采用 \annualizationDays{} 个交易日，无风险利率设为零。
 \begin{table}[htbp]\centering
-\caption{五模型净绩效}\label{tab:main_performance}
+\caption{五种配置规则的扣费绩效}\label{tab:main_performance}
 \fitthesistable{\input{generated_global_performance.tex}}
 \end{table}
 
-Global RRP 的波动和回撤幅度都低于 Equal Weight 与 60/40 Benchmark。HRP Benchmark 和 HERC Benchmark 的波动更低，取得的绝对收益也较低。无风险利率取零时，货币资产的正收益全部计入夏普比率的分子。对重仓货币资产的低波动组合，须把这一点与波动分母一起考虑。
+与 Equal Weight 相比，Global RRP 的波动和回撤较小，净年化收益也较低。与 60/40 Benchmark 相比，Global RRP 在降低波动和回撤的同时取得了略高的收益。两种层次组合的波动率更低，绝对收益也更低。由于无风险利率取零，货币 ETF 的全部正收益都计入夏普比率的分子。当组合大量持有这类基金时，极小的波动率分母会放大夏普比率。
 
-图\ref{fig:nav}保留了净值从高点回落的时间顺序。维持主模型持仓所需的月均换手为\globalMonthlyTurnover，计入交易费用后，毛、净年化收益相差\globalCostDrag。后文通过改变费率考察这部分交易对净收益的影响。
+图\ref{fig:nav}将累计净值与回撤按日期对齐，便于辨认净值何时跌离前期高点、何时恢复。Global RRP 的月均双边换手率为 \globalMonthlyTurnover，扣除交易费用后，年化收益率由 \globalGrossReturn{} 降至 \globalNetReturn。后文进一步考察费率上升对收益的影响。
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.94\textwidth,height=0.28\textheight,keepaspectratio]{global_rrp_nav_comparison.pdf}\par\medskip
 \includegraphics[width=0.94\textwidth,height=0.28\textheight,keepaspectratio]{global_rrp_drawdown_comparison.pdf}
-\caption{五模型累计净值与历史回撤}\label{fig:nav}\label{fig:drawdown}
+\caption{五个组合的累计净值与回撤}\label{fig:nav}\label{fig:drawdown}
 \end{figure}
 \FloatBarrier

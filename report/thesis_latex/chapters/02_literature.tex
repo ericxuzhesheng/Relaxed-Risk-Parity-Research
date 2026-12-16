@@ -1,80 +1,81 @@
-\section{相关研究与方法定位}
+\section{文献综述}
 \subsection{风险预算与方差控制}
-Markowitz 用预期收益和协方差描述投资者面临的组合选择\cite{markowitz1959portfolio}。风险预算关心其中一个更具体的问题，即各项资产对组合风险贡献多少。Qian、Maillard 等以及 Roncalli 讨论了边际风险与风险贡献如何决定配置权重\cite{qian2005risk,maillard2010properties,roncalli2013introduction}。本文第一阶段采用 Spinu 的求解方法，通过带负对数项的凸优化得到风险预算参考组合\cite{spinu2013algorithm}。
+在 Markowitz 的均值与方差框架下，投资者依据组合的预期收益与方差选择持仓\cite{markowitz1959portfolio}。若进一步追问组合的波动主要来自哪些资产，就需要把总风险分解到各项持仓。Qian、Maillard 等以及 Roncalli 从边际风险和风险贡献出发，讨论了如何按照预先给定的风险预算配置资金\cite{qian2005risk,maillard2010properties,roncalli2013introduction}。Spinu 将风险预算写成包含负对数项的凸优化问题\cite{spinu2013algorithm}，本文据此求取第一阶段的参考权重。
 
-均衡各资产的风险贡献后，投资者仍需决定愿意承担多大的总风险。Feng 与 Palomar 在 SCRIP 框架中同时考虑风险集中程度和投资者偏好，并用含组合方差的均值与方差函数描述这种偏好\cite{feng2015scrip}。Ardia 等从绩效角度考察了风险型组合的取舍\cite{ardia2018beyond}。Gambeta 与 Kwon 则给出了将收益要求纳入风险平价的二阶锥模型\cite{gambeta2020risk}。
+风险预算规定了各资产分担风险的比例，却没有规定投资者愿意承担的风险总量。Feng 与 Palomar 的 SCRIP 框架同时考虑风险集中程度和投资者的均值与方差偏好，使组合总方差直接影响权重选择\cite{feng2015scrip}。Ardia 等从投资绩效出发分析不同风险配置方法的取舍\cite{ardia2018beyond}。Gambeta 与 Kwon 则通过二阶锥规划把收益要求引入风险平价模型\cite{gambeta2020risk}。
 
-Costa 与 Kwon 在广义风险平价模型中限制风险分散程度，同时权衡收益与风险，并考虑收益估计的不确定性\cite{costa2020generalized}。本文用最终权重与参考权重之间的平方距离衡量偏离，由此得到严格凸二次规划。给定同样的权重距离，风险贡献可能有多大变化，还取决于协方差结构和组合方差。第三章推导这种关系成立的条件，第五章用调仓时的实际权重检验偏离幅度。
+将这些目标放在一起时，关键在于如何度量组合对风险平价的偏离。Costa 与 Kwon 在广义风险平价模型中约束风险分散程度，同时考虑收益、风险和收益估计的不确定性\cite{costa2020generalized}。本文直接度量最终权重与参考权重之间的平方距离，使目标函数对权重严格凸。相同幅度的资金调整可能引起不同程度的风险再分配，具体差异取决于协方差结构和组合方差。第三章推导这一关系，第五章用调仓记录检验其实际影响。
 
-景奎在整合 ESG 的双层风险预算模型中，通过预算参数影响下层投资权重\cite{jing2026esg}。本文固定各资产的风险预算比例，先求出等风险贡献参考组合，再据此调整权重。第三章据此分别讨论两个阶段的解及其关系。
+另一种调整方法是改变风险预算本身。景奎在纳入 ESG 因素的双层模型中，通过上层预算参数影响下层持仓\cite{jing2026esg}。本文保留等额风险预算，将调整放在求得参考组合之后。这样就能在每个调仓日直接比较调整前后的持仓。
 
-\subsection{参考跟踪与预测收益短缺}
-Bourgeron 等用 Tikhonov 正则化控制配置权重与参考权重之间的平方距离\cite{bourgeron2018robust}。本文沿用这一度量 $\|w-q_t\|_2^2$，并在每个决策日重新计算风险预算参考组合。基金配置中也有以基准为参照的另一种做法。王志强、赵庆同时考虑目标收益和基准跟踪，研究风险与成本如何影响配置\cite{wang2015tracking}。他们度量组合收益相对基准收益的跟踪误差，本文度量两组资本权重之间的距离。
+\subsection{参考权重与收益目标}
+跟踪基准可以有两种含义。王志强、赵庆研究目标收益、风险和成本如何共同影响基金配置，以组合收益与基准收益之差衡量跟踪误差\cite{wang2015tracking}。Bourgeron 等采用 Tikhonov 正则化，限制持仓权重偏离参考权重的幅度\cite{bourgeron2018robust}。本文采用后一种度量 $\|w-q_t\|_2^2$，其中 $q_t$ 随调仓日的风险估计更新。
 
-Gambeta 与 Kwon 先求出风险平价组合，再按其预期收益的一定倍数设定收益目标\cite{gambeta2020risk}。原研究通过提高目标推动组合偏离风险平价。本文直接采用当期可行参考组合的预测收益，因而每次求解时都有一个恰好达到目标的组合。
+收益目标的高低决定了组合偏离参考权重的动机。Gambeta 与 Kwon 以风险平价组合的预期收益为基数，按一定倍数设定目标，通过提高收益要求推动权重调整\cite{gambeta2020risk}。本文把这一倍数固定为 1。直接持有参考组合就能达到目标，因而投资者无须为满足更高的收益要求而主动增加风险。
 
-从参考组合出发，调整权重可能降低组合方差。若调整后的预测收益仍达到目标，短缺惩罚为零。只有当预测收益降至目标以下时，优化才需要在进一步降低方差与承担收益短缺之间取舍。最终解可以接受一定短缺，这使本文能够考察降低风险所付出的收益代价。
+在这一设定下，调整持仓的直接动因是降低方差。只要调整后的预测收益仍达到目标，短缺项就为零。预测收益一旦低于目标，模型便要比较进一步降险的好处与放弃预测收益的代价。
 
-Nocedal 与 Wright 用约束违反量正部的平方构造二次罚函数\cite{nocedal2006numerical}。Boyd 等在组合优化中使用正部惩罚，把投资要求写成软约束\cite{boyd2017multiperiod}。本文结合这两种做法，按预测收益低于目标的幅度计算平方惩罚。
+收益短缺的代价可以用罚函数表示。Nocedal 与 Wright 以约束违反量正部的平方构造二次罚函数\cite{nocedal2006numerical}。Boyd 等用正部惩罚把组合投资要求写成软约束\cite{boyd2017multiperiod}。沿用这两种方法，本文只对低于目标的部分取平方。短缺幅度翻倍，相应惩罚就增至原来的四倍。
 
-Siegmann 与 Lucas 对低于基准财富的随机短缺施加二次惩罚\cite{siegmann2005discrete}。刘家和等将状态依赖和损失厌恶引入鲁棒配置\cite{liu2018lossaverse}，王宗润、何瑭瑭则研究参照点随时间变化时的下侧风险\cite{wang2021reference}。这些研究说明，投资者可以对高于和低于参照目标的结果作不同评价。本文在调仓时即可根据预测均值算出短缺，随机财富短缺的期望还取决于财富的分布。
+短缺的含义还取决于计算时点。Siegmann 与 Lucas 研究未来财富低于基准时的二次损失\cite{siegmann2005discrete}。刘家和等把状态依赖和损失厌恶引入鲁棒配置\cite{liu2018lossaverse}，王宗润、何瑭瑭讨论了参照点变化对下侧风险的影响\cite{wang2021reference}。计算未来财富的期望短缺损失需要知道财富分布。本文考察的是两组持仓在调仓日的预测均值之差，给定当期收益估计即可计算。即使这一差额为零，持有期仍可能发生亏损。
 
-将跟踪项、方差项和短缺项合用后，某一项对最终持仓的影响要结合其余目标判断。第五章逐项移除惩罚，比较扣费后的配置结果。
+收益目标是否值得保留，最终取决于它给持仓和扣费收益带来的变化。第五章在其余设定相同的条件下移除短缺项，以衡量这一变化。
 
-\subsection{估计误差与鲁棒组合研究}
-Chopra 与 Ziemba 研究了组合选择对输入估计误差的敏感性\cite{chopra1993effect}，Laloux 等指出有限样本的相关矩阵含有噪声\cite{laloux1999noise}。本文用 Ledoit 与 Wolf 的收缩方法估计协方差\cite{ledoit2004well}，用指数加权均值估计收益。即使优化器可靠地求出了给定输入下的最优解，两类历史估计仍可能偏离随后实现的收益和风险。
+\subsection{参数估计误差与风险度量}
+收益和协方差都需要从有限的历史记录中估计。Chopra 与 Ziemba 考察了输入误差对最优持仓的影响\cite{chopra1993effect}，Laloux 等指出样本相关矩阵中含有噪声\cite{laloux1999noise}。本文用指数加权均值估计收益，并采用 Ledoit 与 Wolf 的收缩方法估计协方差\cite{ledoit2004well}。这两项估计共同决定调仓时的最优解，其预测能力则需要用随后实现的收益来检验。
 
-梁锡坤等以均值与方差模型为起点，梳理了鲁棒投资组合的研究进展\cite{liang2014robust}。安晓敏用基于“势”的不确定集描述收益和协方差参数的扰动\cite{an2014robust}。本文通过收缩协方差和惩罚权重偏离来减轻输入波动的影响。若要进一步考察最坏情形，还需明确给定不确定集并在其上求解。
+对估计误差的处理可以延伸到优化问题本身。梁锡坤等从均值与方差模型出发梳理了鲁棒组合研究\cite{liang2014robust}。安晓敏用基于“势”的不确定集描述收益和协方差的可能扰动\cite{an2014robust}。本文通过收缩估计和权重惩罚减轻参数波动的影响，未指定不确定集，因而不能据此推断组合在最坏情形下的表现。
 
-康志林、李仲飞在鲁棒均值与 CVaR 模型中考虑均值估计风险，并研究对偶与光滑求解方法\cite{kang2017cvar}。刘家和等用最大违反概率表达投资者的安全要求\cite{liu2016cvar}。本文在确定持仓时使用方差，在持仓形成后才用 CVaR 衡量尾部损失。该统计量的依据见 Rockafellar 与 Uryasev\cite{rockafellar2000optimization,rockafellar2002conditional}。
+尾部风险也可以直接进入配置决策。康志林、李仲飞在鲁棒均值与条件风险价值（CVaR）模型中考虑均值估计风险，并研究对偶与光滑求解方法\cite{kang2017cvar}。刘家和等以最大违反概率描述投资者的安全要求\cite{liu2016cvar}。本文在配置时采用方差，回测后再按照 Rockafellar 与 Uryasev 的方法用 CVaR 描述尾部损失\cite{rockafellar2000optimization,rockafellar2002conditional}。
 
-\subsection{求解与实证定位}
+\subsection{组合绩效的比较方法}
 \label{sec:literature_empirical}
-给定收益和协方差估计后，可用凸优化的最优性条件核验求解结果\cite{boyd2004convex}。本文沿用现有求解器，考察目标函数如何改变配置。境内市场的风险平价实践和低利率环境下的资产配置研究为这一问题提供了背景\cite{htsc2024practice,htsc2025lowrate}。
+凸优化的最优性条件可以检验给定估计值下的求解结果\cite{boyd2004convex}。至于调整持仓能否改善投资表现，还需要选取合适的对照。境内市场的风险平价实践和低利率环境下的资产配置研究尤其关注这一问题\cite{htsc2024practice,htsc2025lowrate}。
 
-本文以 HRP、HERC 的层次配置思路构建两项对照\cite{lopezdeprado2016building,raffinot2018hierarchical}，另设等权和固定股债预算组合。DeMiguel 等的样本外研究说明，简单规则也可用于衡量引入估计信息的收益\cite{demiguel2009optimal}。Jagannathan 与 Ma 讨论了限制权重非负对估计误差的缓和作用\cite{jagannathan2003risk}。第四章和附录说明本文如何实现各项规则。
+本文选择两类对照。第一类借鉴 HRP 和 HERC 的层次配置方法，考察按相关性分组后分配风险的结果\cite{lopezdeprado2016building,raffinot2018hierarchical}。第二类采用等权和固定股债比例，衡量使用额外估计信息是否能改善简单规则的表现\cite{demiguel2009optimal}。考虑到非负约束本身可能缓和估计误差的影响\cite{jagannathan2003risk}，各组合均限定为多头持仓。
 
-融资约束和波动管理研究表明，承担风险的规模也会影响绩效比较\cite{frazzini2014betting,moreira2017volatility}。为此，本文同时查看持仓和事前风险匹配结果。净收益按固定费率扣费，若要估计不同交易规模下的市场冲击，还需另行建模\cite{almgren2001optimal}。历史回测同样受规格选择影响\cite{white2000reality,bailey2014probability,bailey2017pbo}，因此消融、成本与执行检验的解释范围限于所选资产池和研究设定。
+融资约束与波动管理的研究提示，组合间的收益差异可能仅仅源于承担的风险不同\cite{frazzini2014betting,moreira2017volatility}。因此，本文先比较原始持仓，再将简单组合的事前方差限制在主模型的估计方差以内。交易费用按固定费率计算，未计入随订单规模变化的市场冲击\cite{almgren2001optimal}。历史回测还会受研究者选择模型和参数的影响\cite{white2000reality,bailey2014probability,bailey2017pbo}，同一时期的多项检验不能替代新增样本上的验证。
 
-\subsection{近期研究与本文的选择}
-Uysal 等把风险预算优化嵌入神经网络，使输入信息和配置目标能够端到端学习\cite{uysal2024endtoend}。本文分别估计历史参数、求解参考权重和优化最终配置，便于追溯每项惩罚如何影响持仓。收益估计与配置决策分别完成，输入误差仍会传递到权重。
+\subsection{收益预测、协方差估计与杠杆约束}
+预测与配置既可以联合求解，也可以分步完成。Uysal 等将风险预算优化嵌入神经网络，使模型能够围绕配置目标学习输入信息\cite{uysal2024endtoend}。本文依次估计参数、计算参考权重并调整持仓。分步求解便于追踪每一项惩罚如何改变权重，代价是前一步的估计误差会传递到下一步。
 
-Paolella 等研究厚尾收益和动态相关性下的风险平价\cite{paolella2025riskparity}。本文用线性收缩估计二阶矩，并在回测后统计尾部损失，未对厚尾条件分布或相关性的动态过程建模。Ledoit 与 Wolf 还提出了二次收缩估计\cite{ledoit2022quadratic}。本文沿用等方差对角目标，将同一组持仓分别代入样本矩阵与收缩矩阵，考察货币市场工具风险份额对估计方式的敏感性。该比较只改变风险计量口径。
+协方差估计还影响投资者对持仓风险的解释。Paolella 等研究厚尾收益和动态相关性下的风险平价\cite{paolella2025riskparity}，Ledoit 与 Wolf 提出了二次收缩估计\cite{ledoit2022quadratic}。本文采用以等方差对角矩阵为目标的线性收缩估计，并在回测后单独统计尾部损失。为考察收缩对低波动资产的影响，第五章固定持仓，分别用样本协方差和收缩协方差计算货币 ETF 的风险份额。
 
-Asness 等从投资者厌恶杠杆的角度讨论风险平价\cite{asness2012leverage}。本文的 ETF 组合完全使用自有资本，配置低波动资产也要占用资本预算。机构借助融资或衍生品放大风险敞口时，面临不同的资金约束，本文的比较限于无杠杆条件。
+Asness 等从投资者厌恶杠杆的角度解释风险平价配置\cite{asness2012leverage}。对完全使用自有资金的投资者而言，增持低波动资产意味着必须减持其他资产。本文关注这一资金约束下的取舍。能够通过融资或衍生品放大敞口的机构面临不同的配置选择。
 
-\subsection{最接近研究的比较与研究问题}
-表\ref{tab:nearest_literature}列出与本文目标函数最接近的研究，重点比较各自度量哪一种偏离，以及如何设定收益目标。表中关于参数和成本的说明限于本文采用的程序。
+\subsection{相关模型的比较}
+表\ref{tab:nearest_literature}从两个角度比较相关模型。一是组合偏离风险平价时，模型约束的是风险份额还是资金权重。二是预测收益低于目标时，模型是否仍允许投资者持有该组合。
 \begin{table}[htbp]\centering
-\caption{最接近研究与本文目标设计的区别}\label{tab:nearest_literature}
+\caption{不同模型对风险分散与收益目标的处理}\label{tab:nearest_literature}
 \begin{tabularx}{\textwidth}{@{}p{2.7cm} L L@{}}
-\toprule 研究 & 核心处理 & 本文的对应与边界\\\midrule
-Feng与Palomar\cite{feng2015scrip} & 风险集中与均值--方差偏好；逐次凸优化 & 用资本参考距离替代直接风险集中目标，最终问题为严格凸二次规划\\
-Gambeta与Kwon\cite{gambeta2020risk} & 二阶锥风险平价模型；参考收益倍数目标 & 采用参考自身收益与平方短缺软惩罚；不复现其原始目标函数\\
-Costa与Kwon\cite{costa2020generalized} & 限制风险分散程度；处理收益不确定性及一般配置 & 不设置风险贡献偏离硬界限，不建立最坏情形收益问题\\
-Bourgeron等\cite{bourgeron2018robust} & 参考组合的Tikhonov正则化 & 令参考随风险预算更新；权重距离与风险距离分别检验\\
-本文 & 等预算参考、方差与预测短缺的顺序凸优化 & 以前期数据年度选择惩罚，按实际换手计费；结论限定于本资产池\\\bottomrule
+\toprule 研究 & 主要方法 & 与本文设定的关系\\\midrule
+Feng 与 Palomar\cite{feng2015scrip} & 以逐次凸优化兼顾风险分散和均值与方差偏好 & 本文度量权重偏离，第二阶段可写成二次规划\\
+Gambeta 与 Kwon\cite{gambeta2020risk} & 以参考收益的倍数设定二阶锥规划的收益目标 & 本文以参考收益为目标，允许预测收益低于目标\\
+Costa 与 Kwon\cite{costa2020generalized} & 约束风险分散程度并考虑收益不确定性 & 本文未对风险份额偏离设上限，也未求解最坏情形\\
+Bourgeron 等\cite{bourgeron2018robust} & 对偏离参考组合的权重施加 Tikhonov 正则化 & 本文随风险估计更新参考权重，另行检验风险份额\\
+本文 & 先求等风险贡献组合，再权衡权重偏离、方差和预测收益短缺 & 每年用此前数据选取系数，按买卖金额计费\\\bottomrule
 \end{tabularx}
 \end{table}
 \FloatBarrier
 
-第五章把参考权重距离和风险贡献偏离放在同一决策日比较，以检验资本跟踪实际保留了多少风险均衡特征。随后移除收益短缺惩罚，观察降低方差的收益代价，再用冻结首年系数的组合检验年度更新的增量作用。上述实验针对本文的配置规则，尚缺少在相同数据上与各原始模型逐一比较的证据。
+这些差异决定了实证比较的对象。第五章在同一调仓日对照权重和风险份额，随后分别移除短缺惩罚、固定首年系数，考察配置结果如何变化。上述比较衡量各项设定在本文模型中的作用，尚不能据此给表中各模型的绩效排序。
 
-Gambeta 与 Kwon 以 50 只美国股票为样本，根据周收益计算绩效，用换手间接衡量交易成本\cite{gambeta2020risk}。本文按日核算境内上市多资产 ETF 的净值，按周调仓，并按实际买卖权重变化收取单边 3 个基点的费用。候选参数和年度筛选都取自本文的历史样本。市场、时期和计费方式的差异限制了跨研究绩效比较。
+以 Gambeta 与 Kwon 的研究为例，该文选取 50 只美国股票，以周收益评价绩效，用换手率间接反映交易成本\cite{gambeta2020risk}。本文对境内上市 ETF 按周调仓，按日计算净值，买入和卖出均按成交金额的 \txCostBps{} 个基点计费。即使两项研究采用相同的绩效指标，市场、样本期和计费方法的差异也会影响比较。
 
-\subsection{本文设定与既有研究的对应}
-表\ref{tab:literature_model_link}归纳了本文从各项研究中采用的设定。下文先推导两阶段组合的权重，再用境内 ETF 持仓检验配置结果。年度验证另有一个问题，即当多组系数取得相近表现时，历史数据究竟能将它们区分到何种程度。
+\Needspace{14\baselineskip}
+\subsection{模型设定的依据}
+表\ref{tab:literature_model_link}列出各项设定的来源。风险预算决定参考权重，方差与收益短缺决定调整持仓的方向和幅度。两项惩罚的相对强度仍需从历史数据中选择。如果多组系数在验证期的表现接近，就需要另行检验逐年重选系数的必要性。
 
 \begin{table}[htbp]\centering
-\caption{模型设定的文献依据与本文处理}\label{tab:literature_model_link}
+\caption{模型各项设定的文献依据与具体用法}\label{tab:literature_model_link}
 \begin{tabularx}{\textwidth}{@{}p{2.6cm} L L@{}}
 \toprule 设定 & 研究依据 & 本文处理\\\midrule
-风险预算参考 & Spinu 的对数凸模型\cite{spinu2013algorithm} & 求解后归一化，确定跟踪中心\\
-方差控制 & SCRIP 中的方差偏好项\cite{feng2015scrip} & 控制总风险并允许偏离参考\\
-参考正则化 & 参考组合平方范数惩罚\cite{bourgeron2018robust} & 跟踪当期风险预算权重\\
-预测收益目标 & 风险平价参考收益目标\cite{gambeta2020risk} & 取参考自身收益，保持目标可行\\
-平方短缺 & 二次罚函数与参照财富损失\cite{nocedal2006numerical,siegmann2005discrete} & 惩罚预测均值的不足，区别于随机财富尾部损失\\
-年度筛选 & 一标准误规则的模型选择思想\cite{hastie2009elements}；夏普估计误差\cite{lo2002statistics} & 使用近似标准误筛选；网格、相邻点及换手排序为本文实施约定\\
+风险预算 & Spinu 的对数凸模型\cite{spinu2013algorithm} & 将最优解归一化，得到参考权重\\
+方差控制 & SCRIP 的方差偏好项\cite{feng2015scrip} & 在参考组合附近降低总方差\\
+权重跟踪 & 权重差的平方范数\cite{bourgeron2018robust} & 对偏离当期参考权重的幅度施加惩罚\\
+收益目标 & 风险平价组合的预期收益\cite{gambeta2020risk} & 以当期参考组合可达到的预测收益为目标\\
+短缺惩罚 & 二次罚函数与参照财富损失\cite{nocedal2006numerical,siegmann2005discrete} & 仅对预测收益低于目标的部分取平方\\
+年度选参 & 一标准误规则\cite{hastie2009elements}与夏普比率估计误差\cite{lo2002statistics} & 用近似标准误筛选候选系数，再按本文规定的相邻点与换手规则排序\\
 \bottomrule
 \end{tabularx}
 \end{table}
