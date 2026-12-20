@@ -1,9 +1,6 @@
 name: Monthly ETF and RRP refresh
 
 on:
-  schedule:
-    # 10:00 China Standard Time on the second day of each month.
-    - cron: "0 2 2 * *"
   workflow_dispatch:
     inputs:
       end_date:
