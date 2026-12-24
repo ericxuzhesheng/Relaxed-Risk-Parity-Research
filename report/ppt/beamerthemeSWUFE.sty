@@ -110,16 +110,8 @@
 \setbeamercolor{caption name}{fg=swufeBlue}
 
 % Title metadata helpers.
-\newcommand{\swufeStudentID}{}
-\newcommand{\swufeSchool}{}
-\newcommand{\swufeMajor}{}
-\newcommand{\swufeSupervisor}{}
 \newcommand{\swufeUniversityCN}{西南财经大学}
 \newcommand{\swufeUniversityEN}{Southwest University of Finance and Economics}
-\newcommand{\studentid}[1]{\renewcommand{\swufeStudentID}{#1}}
-\newcommand{\school}[1]{\renewcommand{\swufeSchool}{#1}}
-\newcommand{\major}[1]{\renewcommand{\swufeMajor}{#1}}
-\newcommand{\supervisor}[1]{\renewcommand{\swufeSupervisor}{#1}}
 \newcommand{\universitycn}[1]{\renewcommand{\swufeUniversityCN}{#1}}
 \newcommand{\universityen}[1]{\renewcommand{\swufeUniversityEN}{#1}}
 
@@ -141,8 +133,6 @@
     \draw[swufeGold,line width=2pt] ([xshift=0.85cm,yshift=-3.55cm]current page.north west) -- ++(2.6cm,0);
     \node[anchor=north west,text=white,font=\sffamily\normalsize] at ([xshift=0.85cm,yshift=-3.9cm]current page.north west) {\insertsubtitle};
     \node[anchor=south west,text=white,text width=13.5cm,align=left,font=\sffamily\small] at ([xshift=0.85cm,yshift=0.65cm]current page.south west) {
-      \insertauthor\quad\swufeStudentID\qquad 指导老师\quad\swufeSupervisor\\[0.3em]
-      \swufeSchool\quad\swufeMajor\\[0.3em]
       \insertdate
     };
   \end{tikzpicture}

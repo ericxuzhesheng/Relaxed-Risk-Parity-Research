@@ -1,15 +1,5 @@
 \documentclass{thesisSWUFE}
 
-% 封面信息。
-\covertitle{\shortstack[c]{\zihao{3}基于宽松风险平价多目标优化视角下的\\\zihao{3}多资产 ETF 配置研究}}
-\covercollege{已隐去}
-\covermajor{\shortstack[c]{已隐去\\}}
-\coverauthor{已隐去}
-\coverstudentid{已隐去}
-\covergrade{已隐去}
-\coveradvisor{已隐去}
-\coverdate{}
-
 \usepackage{xcolor}
 \usepackage{flafter}
 \usepackage{placeins}
@@ -23,7 +13,7 @@
 \hypersetup{
   hypertexnames=false,
   pdftitle={基于宽松风险平价多目标优化视角下的多资产 ETF 配置研究},
-  pdfauthor={已隐去},
+  pdfauthor={},
   pdfkeywords={宽松风险平价, 凸优化, 消融实验, 风险匹配, ETF}
 }
 
@@ -163,7 +153,23 @@
 \begin{document}
 % 中文文献先列，英文文献随后按引用顺序排列。
 \nocite{jing2026esg,wang2015tracking,liu2018lossaverse,wang2021reference,liang2014robust,an2014robust,kang2017cvar,liu2016cvar,htsc2024practice,htsc2025lowrate}
-\makecover
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  \includegraphics[width=8cm]{swufe/swufe_title.pdf}\par
+  \vspace{1cm}
+  \includegraphics[width=2.8cm]{swufe/swufe_logo.pdf}\par
+  \vfill
+  {\heiti\zihao{3}\color{holdingBlue}本科毕业论文\quad 公开展示版\par}
+  \vspace{0.55cm}
+  {\color{holdingRed}\rule{2cm}{1.5pt}\par}
+  \vspace{0.8cm}
+  {\hwzhongsong\bfseries\zihao{2}基于宽松风险平价多目标优化视角下的\\[0.4em]
+    多资产 ETF 配置研究\par}
+  \vfill
+  {\large\bfseries\color{holdingBlue}Global RRP\par}
+  \vspace*{1.2cm}
+\end{titlepage}
 \clearpage
 \section*{学术声明}
 \thispagestyle{empty}
@@ -172,15 +178,6 @@
 本毕业论文成果归西南财经大学所有。
 
 特此声明。
-
-\vspace{2\baselineskip}
-毕业论文作者签名\quad\underline{\hspace{5cm}}
-
-作者专业\quad\underline{\hspace{6cm}}
-
-作者学号\quad\underline{\hspace{6cm}}
-
-\hfill 年\quad 月\quad 日
 
 \clearpage
 \pagenumbering{arabic}
@@ -267,10 +264,6 @@ $RC_i$ & 相对于估计协方差的资产波动风险贡献\\
 \section*{致谢}
 \addcontentsline{toc}{section}{致谢}
 
-感谢我的指导老师已隐去教授。从确定选题到细化实证方法，再到多次修改论文，已隐去一直耐心指导我。跟随老师梳理研究问题和配置方法的过程，加深了我对量化资产配置的理解。我也感谢老师在研究过程中给予我的关心和鼓励。
-
-感谢已隐去和已隐去专业的任课老师。本文用到的数学方法、金融知识和编程技能，都建立在各位老师的教学之上。感谢同门同学在学习和讨论中给我的启发与帮助。
-
-感谢父母多年来的理解和支持。写作这篇论文的过程中，你们的鼓励对我始终十分重要。
+衷心感谢指导教师在选题、研究方法及论文写作方面的悉心指导，感谢各位任课教师的教诲、同学们在学术讨论中给予的帮助以及家人长期以来的理解与支持。
 
 \end{document}
