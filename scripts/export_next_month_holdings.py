@@ -102,8 +102,25 @@ def main():
     returns = load_data(source="tushare", force_update=False)
     if pd.Timestamp(returns.index.max()) != pd.Timestamp(config["evaluation_end_date"]):
         raise ValueError("Latest data and published configuration do not agree")
+    # The first decision after year-end needs next year's calibration, even
+    # though the realized backtest and its schedule still end in December.
+    decision_year = pd.Timestamp(args.rebalance_date).year
+    forecast_row = None
+    if decision_year > returns.index.max().year:
+        from scripts.run_global_rrp_rolling_calibration import BASE, _calibrate_year
+
+        diagnostics = {}
+        unit = {**BASE, "rrp_variance_penalty": 1.0, "lambda_pen": 1.0}
+        run_static_backtest(returns, "relaxed", unit, diagnostics)
+        forecast_row, candidates = _calibrate_year(returns, decision_year, diagnostics["solver"])
+        if (forecast_row["information_end"] >= forecast_row["effective_date"]
+                or not candidates.future_information_count.eq(0).all()):
+            raise ValueError("Forecast calibration uses future observations")
+        config["rrp_parameter_schedule"].append(forecast_row)
     builder = build_holdings_forecast if args.latest else build_next_month_holdings
     holdings, audit = builder(returns, config, args.rebalance_date)
+    if forecast_row is not None:
+        audit["forecast_calibration"] = forecast_row
     stem = "latest_holdings" if args.latest else "next_month_holdings"
     output = tables / f"{stem}.csv"
     holdings.to_csv(output, index=False, encoding="utf-8-sig", float_format="%.10f")

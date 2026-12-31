@@ -18,8 +18,8 @@
   "parameter_selection_informative_years": 0,
   "parameter_selection_years": 10,
   "all_eligible_assets_ever_used": true,
-  "daily_observations": 2180,
-  "rebalance_count": 460,
+  "daily_observations": 2184,
+  "rebalance_count": 461,
   "publication_rebalance_frequency": "W",
   "common_rebalance_calendar": true,
   "risk_free_rate": 0.0,
@@ -51,10 +51,10 @@
       "summary_metrics_recomputed": true
     },
     "evaluation_start": "2018-01-02",
-    "evaluation_end": "2026-12-25",
-    "daily_observations": 2180,
-    "rebalance_count": 460,
-    "solver_count": 460,
+    "evaluation_end": "2026-12-31",
+    "daily_observations": 2184,
+    "rebalance_count": 461,
+    "solver_count": 461,
     "covariance_observations_min": 60,
     "covariance_observations_max": 252,
     "maximum_constraint_violation": 1.8038695537292426e-13,
@@ -62,12 +62,12 @@
     "maximum_weight": 0.2643013922051379,
     "parameter_selection_informative_years": 0,
     "recomputed_metrics": {
-      "net_annual_return": 0.058061112249539804,
-      "gross_annual_return": 0.05873866082346102,
-      "annualized_volatility": 0.03575916994445682,
-      "sharpe_ratio": 1.597073207469148,
+      "net_annual_return": 0.05820763212661251,
+      "gross_annual_return": 0.05888428165760806,
+      "annualized_volatility": 0.03573722069602913,
+      "sharpe_ratio": 1.601908136420067,
       "max_drawdown": -0.06801429955788418,
-      "total_return": 0.6294365882195436
+      "total_return": 0.6328553321791541
     }
   }
 }
