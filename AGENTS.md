@@ -39,15 +39,15 @@ Current results use 2018-01-02 to 2026-12-31, unfiltered realized returns, rf=0,
 
 | Model | Net annual return | Volatility | Sharpe | Sortino | Max drawdown | Monthly turnover |
 |---|---:|---:|---:|---:|---:|---:|
-| Global RRP | 5.81% | 3.58% | 1.597 | 2.278 | -6.80% | 17.09% |
-| HRP Benchmark | 2.07% | 0.26% | 7.772 | 17.261 | -0.19% | 3.67% |
-| HERC Benchmark | 2.46% | 0.81% | 3.022 | 4.545 | -1.57% | 16.10% |
-| Equal Weight | 7.34% | 13.29% | 0.600 | 0.847 | -18.62% | 8.88% |
-| 60/40 Benchmark | 5.37% | 12.26% | 0.488 | 0.700 | -20.46% | 7.74% |
+| Global RRP | 5.82% | 3.57% | 1.602 | 2.285 | -6.80% | 17.10% |
+| HRP Benchmark | 2.07% | 0.26% | 7.777 | 17.274 | -0.19% | 3.67% |
+| HERC Benchmark | 2.46% | 0.81% | 3.026 | 4.551 | -1.57% | 16.11% |
+| Equal Weight | 7.42% | 13.28% | 0.606 | 0.855 | -18.62% | 8.90% |
+| 60/40 Benchmark | 5.43% | 12.26% | 0.493 | 0.707 | -20.46% | 7.75% |
 
-Primary average money-market weight is 18.04%, with a maximum of 26.43%. The average combined money-market and three-bond weight is 66.48%. All 30 ETFs receive material allocations during eligible periods. The annual calibration has 0 informative years out of 10 under the one-standard-error rule.
+Primary average money-market weight is 18.04%, with a maximum of 26.43%. The average combined money-market and three-bond weight is 66.49%. All 30 ETFs receive material allocations during eligible periods. The annual calibration has 0 informative years out of 10 under the one-standard-error rule.
 
-Current-specification ablations, ex-ante risk-matched comparisons and robustness diagnostics are in `primary_diagnostic_summary.csv`, `primary_robustness.csv`, `primary_subperiods.csv` and `primary_paired_bootstrap.csv`. They explain the designated model and do not select a replacement. Risk matching uses the same prior sample covariance for both portfolios, while original Ledoit-Wolf feasibility is recorded separately. All 920 sample-covariance matches attain the target; 920 original-shrinkage matches are infeasible because of the money-market variance estimate. The protocol is a reproducibility record for this historical diagnostic study. Bootstrap intervals are pointwise and conditional on the historical specification.
+Current-specification ablations, ex-ante risk-matched comparisons and robustness diagnostics are in `primary_diagnostic_summary.csv`, `primary_robustness.csv`, `primary_subperiods.csv` and `primary_paired_bootstrap.csv`. They explain the designated model and do not select a replacement. Risk matching uses the same prior sample covariance for both portfolios, while original Ledoit-Wolf feasibility is recorded separately. All 922 sample-covariance matches attain the target; 922 original-shrinkage matches are infeasible because of the money-market variance estimate. The protocol is a reproducibility record for this historical diagnostic study. Bootstrap intervals are pointwise and conditional on the historical specification.
 
 Holdings-based Brinson-Fachler attribution is in `primary_brinson_summary.csv`, `primary_brinson_categories.csv` and `primary_attribution_audit.json`. Seven attribution groups separate cash, government bonds and credit bonds without changing the ETF universe. Attribution excludes the initial NAV date to align with NAV-derived return statistics. `primary_group_risk_contribution.csv` evaluates identical decision weights under LW and sample covariance; risk-budget deviations are percentage points. `primary_defense_consistency_audit.json` verifies LW reconstruction and Euler identities. The primary model uses a 252-day lookback; published benchmark implementations retain 240 days. Effects are arithmetic mean daily basis points, not annualized or compounded; down-day attribution is ex-post descriptive. Risk contribution, prior-state position analysis and return attribution are distinct outputs. Turtle position sizing is an economic analogy, not an implemented breakout strategy.
 

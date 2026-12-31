@@ -9,10 +9,21 @@
   "refresh_at_next_weekly_rebalance": true,
   "estimation_observations": 252,
   "asset_count": 30,
-  "weight_sum": 1.000000000000002,
-  "selected_variance_penalty": 0.15735878978244452,
-  "selected_shortfall_penalty": 3.7925457379872687,
-  "max_constraint_violation": 6.253613219965771e-16,
+  "weight_sum": 1.0000000000000007,
+  "selected_variance_penalty": 0.13590883440016843,
+  "selected_shortfall_penalty": 3.33516173287722,
+  "max_constraint_violation": 1.4312732426804905e-15,
   "solver_success": true,
-  "problem_is_dcp": true
+  "problem_is_dcp": true,
+  "forecast_calibration": {
+    "effective_date": "2027-01-01",
+    "information_end": "2026-12-31",
+    "rrp_variance_penalty": 0.13590883440016843,
+    "lambda_pen": 3.33516173287722,
+    "validation_net_sharpe": 1.5814407665826409,
+    "validation_annualized_turnover": 1.4262979969909775,
+    "candidate_count": 9,
+    "within_one_standard_error_count": 9,
+    "selected_has_eligible_neighbor": true
+  }
 }
