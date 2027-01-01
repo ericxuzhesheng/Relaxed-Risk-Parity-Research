@@ -1,14 +1,14 @@
 \subsection{交易条件与样本时期的影响}
 \subsubsection{提高费率与推迟成交}
-基准回测假定投资者能以形成信号时的收盘价成交。表\ref{tab:implementation_core}将五个组合的成交时点统一推迟一个交易日，保持目标权重不变，按成交前的漂移持仓重算交易费用。表中收益与波动率均按年化口径列示。
+基准回测按信号形成当日的收盘价成交。表\ref{tab:implementation_core}将成交推迟一个交易日，保持目标权重不变，按成交前的漂移持仓重算费用。收益与波动率均已年化。
 \begin{table}[htbp]\centering
 \caption{五个组合延迟一个交易日成交的扣费绩效}\label{tab:implementation_core}
 \fitthesistable{\input{generated_execution_delay.tex}}
 \end{table}
 
-延迟成交后，Global RRP 的净年化收益率由 \globalNetReturn{} 降至 \diagDelayReturn，年化波动率为 \diagDelayVol，最大回撤为 \diagDelayDD。五个组合的净年化收益排序保持不变。这项检验放宽了信号形成后立即成交的假设，仍假定全部指令可以按下一收盘价执行，未涵盖成交量不足和价格冲击。
+延迟成交后，Global RRP 的净年化收益率由 \globalNetReturn{} 降至 \diagDelayReturn，年化波动率为 \diagDelayVol，最大回撤为 \diagDelayDD。五个组合的收益排序不变。检验仍假定全部指令可按下一交易日的收盘价成交。
 
-单独考察费率时，成交时点和目标权重均保持不变。单边费率由 \txCostBps{} 个基点提高至 20 个基点后，主模型的净年化收益率降至 \diagCostTwentyReturn。其他费率及收益估计半衰期的检验见表\ref{tab:diagnostic_robustness}。
+单独考察费率时，成交时点和目标权重均保持不变。单边费率由 \txCostBps{} 个基点提高至 20 个基点后，主模型的净年化收益率降至 \diagCostTwentyReturn。固定年度惩罚系数路径，将收益估计半衰期由 20 日分别改为 10 日与 40 日，较短的半衰期对应较高的月均换手率，两种设定下的净年化收益率均与主模型接近。
 \FloatBarrier
 
 \subsubsection{各年度的波动与回撤}
@@ -22,8 +22,6 @@
 \FloatBarrier
 表中累计净收益包含各年首个交易日的收益。2020 年最大回撤达 $-6.80\%$，全年仍有正收益。2022 年回撤较浅，累计净收益却为 $-0.29\%$。这说明年内从高点回落的最大幅度与年末盈亏反映了不同的持有风险。
 
-为判断这些年度波动是否改变组合之间的相对表现，下面将相邻年份合并为三个连续区间，分别比较净年化收益率和最大回撤。
-
 \subsubsection{分阶段比较收益与回撤}
 表\ref{tab:diagnostic_subperiods}对照 Global RRP 与两种匹配事前风险后的组合。每段收益均从该段首日净值起算，计算回撤时只追踪本段内出现的净值高点。最后一段截至 \evalEndDate{}。
 
@@ -32,11 +30,17 @@
 \fitthesistable{\input{generated_diagnostic_subperiods.tex}}
 \end{table}
 
-三个时期内，Global RRP 的净年化收益率均高于两种风险匹配组合，其中 2021 至 2023 年的收益率最低，2024 年至样本末最高。最大回撤的排序却发生了变化。2018 至 2020 年，主模型的回撤较深，后两个时期则较浅。要进一步区分经济增长、利率和通胀变化各自的影响，还需引入相应的因子数据。
+三个时期内，Global RRP 的净年化收益率均高于两种风险匹配组合。2018 至 2020 年，主模型的最大回撤较深，后两个时期则较浅。
 \FloatBarrier
 
 
-附录表\ref{tab:diagnostic_bootstrap}给出了配对区块抽样的结果。以 21 个交易日为一个区块时，主模型相对参考组合及两种风险匹配组合的夏普比率差的 $95\%$ 区间均在零以上。与移除短缺惩罚或固定首年系数的组合相比，区间均覆盖零。因此，可以从样本中看出保留短缺项如何改变收益、波动和换手，但尚难据此判断它是否稳定提高了单位风险收益。
+\subsubsection{夏普比率差异的统计不确定性}
+图\ref{fig:diagnostic_bootstrap}中的点表示 Global RRP 的年化夏普比率减去比较组合的年化夏普比率，横线表示配对区块抽样的逐项 95\% 区间。每组抽样中，两条收益序列使用相同的交易日区块，计算方法见附录第\ref{app:resampling}节。
+
+\figmaybe{primary_diagnostic_bootstrap.pdf}{不同区块长度下的年化夏普比率差及其 95\% 区间}{fig:diagnostic_bootstrap}
+
+三种区块长度下，主模型相对参考组合和两条风险匹配路径的区间均位于零的右侧。与移除短缺惩罚或固定首年系数的组合相比，区间均覆盖零。因而，在既定基金池和交易规则下，调整参考持仓对单位风险收益的影响较为明确，短缺惩罚及年度选参能否稳定提高夏普比率仍难判断。
+\FloatBarrier
 
 \subsection{与既有研究的对照}
 Gambeta 与 Kwon 将收益目标引入风险平价模型\cite{gambeta2020risk}。本文进一步比较了保留和移除收益短缺惩罚两种情形。在本文的场内基金样本中，保留这一目标伴随着更高的收益、更大的波动和更多交易。由于两项研究的优化形式、资产范围和计费方式不同，这一结果只能说明本文收益目标的作用。

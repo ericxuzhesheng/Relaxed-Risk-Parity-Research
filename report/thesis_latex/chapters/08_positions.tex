@@ -23,9 +23,12 @@
 \fitthesistable{\input{generated_brinson_summary.tex}}
 \end{table}
 
-表\ref{tab:brinson_summary}以主模型收益减去对照组合收益，正值表示主模型当日平均表现较好，1 个基点等于 0.01 个百分点。这里的下跌日指沪深 300 ETF 当日收益为负的交易日，只有收盘后才能确定。上节划分市场状态则只使用调仓前 63 个交易日的信息。
+表\ref{tab:brinson_summary}以主模型收益减去对照组合收益，正值表示主模型当日平均表现较好，1 个基点等于 0.01 个百分点。在 \attrDays{} 个归因交易日中，沪深 300 ETF 当日收益为负的 \attrDownDays{} 日归为下跌日，只有收盘后才能确定。上节划分市场状态则只使用调仓前 63 个交易日的信息。
 
 在下跌日，Global RRP 比原始等权组合平均多获得 \attrEqualNetDown{} 个基点的净收益，差额主要来自各类资产之间的资金分配。但在全部交易日中，日均净收益差为 \attrEqualNetAll{} 个基点。下跌日的相对收益不足以抵消其余交易日的相对损失。
 
-将等权组合与货币 ETF 混合并匹配事前风险后，下跌日的日均优势缩小至 \attrMatchedNetDown{} 个基点，全样本日均差额则变为 \attrMatchedNetAll{} 个基点。此时，下跌日的配置效应已转为负值，组内选择和交互效应合计抵消了这一不利影响。可见，比较基准承担多少风险，会改变对相对收益来源的判断。
+将等权组合与货币 ETF 混合并匹配事前风险后，下跌日的日均优势缩小至 \attrMatchedNetDown{} 个基点，全样本日均差额则变为 \attrMatchedNetAll{} 个基点。此时，下跌日的配置效应已转为负值，组内选择和交互效应合计抵消了这一不利影响。
+
+\figmaybe{primary_diagnostic_down_day_allocation.pdf}{沪深 300 ETF 下跌日各资产组相对两种基准的配置效应}{fig:down_day_allocation}
 \FloatBarrier
+图\ref{fig:down_day_allocation}显示，改变基准后，货币基金的配置效应由日均 \attrEqualCashDown{} 个基点转为 \attrMatchedCashDown{} 个基点。风险匹配提高了等权基准中的货币基金权重，主模型相对该基准持有的货币基金较少。国债与信用债的配置效应在两种基准下均为正。图中只列配置效应，不能将各组之和直接视为净收益差。

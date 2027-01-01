@@ -39,6 +39,36 @@ def brinson_fachler(wp, wb, rp, rb):
     return allocation, selection, interaction
 
 
+def plot_down_day_allocation(category):
+    from scripts.render_publication_figures import plt, save, style
+
+    data = category.loc[category["sample"].eq("market_down")]
+    effects = data.pivot(index="group", columns="benchmark", values="allocation_bps")
+    effects = effects.loc[data["group"].unique(), ["equal", "matched_equal"]]
+    if effects.isna().any().any():
+        raise ValueError("Missing down-day allocation for a benchmark or group")
+    style()
+    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "Arial"]
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.55), sharex=True, sharey=True)
+    y = np.arange(len(effects))
+    for ax, key, title, color in zip(axes, effects, ["Equal Weight", "Equal Weight（风险匹配）"],
+                                      ["#194F7D", "#B51F35"]):
+        bars = ax.barh(y, effects[key], height=.54, color=color)
+        ax.bar_label(bars, fmt="%.2f", padding=3, fontsize=10, color=color)
+        ax.set_title(title, pad=9)
+        ax.set_axisbelow(True)
+        ax.grid(axis="x")
+        ax.axvline(0, color="#64748b", lw=.9)
+        ax.margins(x=.19)
+        ax.tick_params(axis="both", length=0, pad=5)
+        ax.spines["left"].set_visible(False)
+    axes[0].set_yticks(y, effects.index, fontsize=11)
+    axes[0].invert_yaxis()
+    fig.supxlabel("相对各基准的日均配置效应（基点）", fontsize=11)
+    fig.tight_layout(pad=.6, w_pad=2)
+    save(fig, "primary_diagnostic_down_day_allocation")
+
+
 def main():
     returns = load_data(source="tushare", force_update=False)
     assets = [item.new_name for item in ETF_UNIVERSE]
@@ -131,6 +161,7 @@ def main():
     summary.to_csv(TABLES / "primary_brinson_summary.csv", index=False)
     category = pd.DataFrame(category_rows)
     category.to_csv(TABLES / "primary_brinson_categories.csv", index=False)
+    plot_down_day_allocation(category)
     row_labels = ["Equal Weight：全样本", "Equal Weight：下跌日",
                   "风险匹配等权：全样本", "风险匹配等权：下跌日"]
     (THESIS / "generated_brinson_summary.tex").write_text(tex_table(

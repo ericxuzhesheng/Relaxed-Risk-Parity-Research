@@ -1,100 +1,16 @@
-\section{实证补充结果与检验方法}
-\label{app:empirical}
-本附录给出补充绩效结果、风险匹配的计算过程及统计检验。数据和交易规则与正文相同，完整逐期持仓可在研究仓库的 CSV 文件中查阅。
-\subsection{换手与成本}
-图\ref{fig:turnover}按同一周度日历比较各组合需要交易多少，Global RRP 月均买卖合计换手为 \globalMonthlyTurnover。每次以目标权重减去交易前的漂移权重计算成交量，因此既包括主动改变目标的交易，也包括价格变动后恢复目标配置所需的交易。
-
-\figmaybe{global_rrp_turnover_comparison.pdf}{五模型月均买卖合计换手}{fig:turnover}
-
-Global RRP 毛年化收益为 \globalGrossReturn，按单边 \txCostBps{} 个基点扣费后，净年化收益为 \globalNetReturn，两者相差 \globalCostDrag。年度筛选会参考候选的换手，账户实际承担的费用仍按每次交易量计算。图\ref{fig:cost_drag}比较各模型毛、净收益分别复利后得到的年化差值。
-
-\figmaybe{global_rrp_transaction_cost_comparison.pdf}{五模型约定交易成本的年化收益拖累}{fig:cost_drag}
-\FloatBarrier
-
-\subsection{尾部损失}
-按日损失的 95\% 历史 CVaR 计，Global RRP 的尾部平均损失为 \globalCVaR（图\ref{fig:cvar}）。这项指标描述损失分布的尾部，最大回撤补充描述损失沿时间累积的过程。CVaR 在回测结束后计算，决策时的风险项使用归一化方差。
-
-\figmaybe{global_rrp_cvar_comparison.pdf}{五模型历史日度尾部损失}{fig:cvar}
-
-\subsection{消融与参数冻结的完整结果}
-\begin{table}[htbp]\centering
-\caption{目标项消融与参数冻结的完整比较}\label{tab:ablation_full}
-\fitthesistable{\input{generated_diagnostic_ablation.tex}}
-\end{table}
-\begin{table}[htbp]\centering
-\caption{资本跟踪与风险贡献偏离}\label{tab:diagnostic_mechanism}
-\fitthesistable{\input{generated_diagnostic_mechanism.tex}}
-\end{table}
-
-复核表\ref{tab:diagnostic_mechanism}时，对每期目标权重先在对应的 Ledoit--Wolf 矩阵下计算各资产风险份额，再取其与等预算的最大绝对差，最后对调仓日求平均。得到的最终组合和参考组合偏离依次为\diagPrimaryRCError{}和\diagReferenceRCError{}个百分点。表中的平均权重距离平方直接由两组资本权重计算。移除方差项时，理论最优权重与参考权重重合。数值解的平均距离平方约为 $3.85\times10^{-10}$，在表中舍入为零。两条路径的风险份额偏差与换手率仍有微小差异，故不将数值近似理解为每项持仓完全相同。
-
-\figmaybe{primary_diagnostic_ablation.pdf}{目标项消融的收益与风险预算偏离}{fig:diagnostic_ablation}
-
-将评价首年的系数用于此后全部年度，净年化收益为 \diagFrozenReturn，夏普为 \diagFrozenSharpe，月均换手为 \diagFrozenTurnover。固定目标函数结构后，该实验只改变更新参数的规则。下文用配对抽样衡量两条绩效路径的差异，另以年度筛选集合的宽度观察候选是否容易区分。
-\FloatBarrier
-
-
-\subsection{事前风险匹配的计算与可行性}
-构造辅助组合时，先保留原基准在当周给出的目标 $u_t$。它分别取自 Equal Weight 或 60/40 Benchmark。记全部持有货币 ETF 的权重为 $e_t^{\rm cash}$，将两组权重作凸组合，得到
+\subsection{事前风险匹配}
+\label{app:matching}
+设 $u_t$ 为 Equal Weight 或 60/40 Benchmark 当周的原始目标权重，$e^{\rm cash}$ 为全部投资于货币基金的权重向量。以调仓日前最多 252 个交易日的共同有效收益估计样本协方差 $\widehat S_t$，经半正定修复后，在以下约束下求最大的 $a$。
 \[
-z_t(a)=a u_t+(1-a)e_t^{\rm cash},\qquad 0\leq a\leq1.
+z_t(a)=a u_t+(1-a)e^{\rm cash},\qquad 0\leq a\leq1,
 \]
-匹配用的 $\widehat S_t$ 由调仓日前最多 252 个交易日的共同完整观察估计，并按估计模块的约定作半正定修复。这一步只改变风险计量，主模型持仓仍取自原 Ledoit--Wolf 输入。将两组权重分别代入同一个 $\widehat S_t$，选择满足下列条件
 \[
-z_t(a)^\mathsf T\widehat S_t z_t(a)
-\leq w_t^\mathsf T\widehat S_t w_t
+z_t(a)^\mathsf T\widehat S_t z_t(a)\leq w_t^\mathsf T\widehat S_t w_t.
 \]
-的最大 $a$。货币工具自身的波动及其与其他资产的协方差都进入左端二次型。原基准已满足上限时无需混入货币。若最低可达方差依然超过上限，保留混合集合内方差最低的持仓，同时将该次匹配记为不可行。
+原基准满足上限时取 $a=1$。若所有混合比例均不可行，则记录最低可达方差及其权重，并标记该次匹配失败。主模型的权重 $w_t$ 始终由收缩协方差求得。两条匹配路径各自按交易前持仓计算费用。以收缩矩阵替换不等式两侧的样本矩阵，可复核原风险尺度下的可行性。
 
-混合权重每周依据调仓前可获得的信息重新求解，满足多头、满仓和无杠杆条件。随后持仓按日漂移，扣费按辅助组合自身的交易量计算。事前控制的是估计方差，故同时报告预测风险误差及持有期实际波动。
-
-在 \primaryRebalances{} 个周度决策日，本文对两个简单基准分别计算混合集合的最低可达方差。改用主模型的 Ledoit--Wolf 矩阵复核时，\diagLWMatchInfeasible{} 个配对决策的最低值仍高于目标。原因见第\ref{sec:lw}节。向共同方差目标收缩抬高了货币 ETF 的估计风险，即使增持该工具，也不足以把组合方差降至目标。
-
-样本协方差是在上述历史可行性检验中确定的比较尺度。按这一尺度匹配后，双方仍可能承担不同的尾部风险和因子风险。
-
-\figmaybe{primary_diagnostic_risk_matched.pdf}{主模型与事前风险匹配辅助配置的净值}{fig:diagnostic_matched}
-\subsection{成本、执行与估计敏感性}
-阅读表\ref{tab:diagnostic_robustness}时，各项检验的固定条件不同。比较费用时固定原目标持仓，改变成交日时从届时持仓计算交易量。均值半衰期检验只变更收益估计对新数据的响应速度，年度系数路径沿用原设定。
-
-\begin{table}[htbp]\centering
-\caption{当前 Global RRP 的实施与估计敏感性}\label{tab:diagnostic_robustness}
-\fitthesistable{\input{generated_diagnostic_robustness.tex}}
-\end{table}
-
-费率提高到单边 20 个基点，对应的净年化收益为 \diagCostTwentyReturn。改为推迟一日执行时，组合的净年化收益为 \diagDelayReturn，夏普为 \diagDelaySharpe，年化波动与最大回撤分别为 \diagDelayVol 和 \diagDelayDD。表中另列 10 日和 40 日半衰期的结果，这两条持仓路径均使用原年度惩罚系数。
-
-较短的半衰期给近期收益更高权重，样本中也产生了更多交易。延长半衰期后，收益估计随新观察调整得更慢。这体现了快速响应与估计噪声、交易费用之间的取舍，与 DeMiguel 等关于估计误差的讨论有关\cite{demiguel2009optimal}。在所检验的半衰期内，净年化收益和风险指标仍处于相近量级。
-
-\subsection{补充分析的口径与统计方法}
-\begin{table}[htbp]\centering
-\caption{三类分析的对象与解释口径}\label{tab:analysis_scope}
-\begin{tabularx}{\textwidth}{@{}l L L@{}}\toprule
-分析 & 数据与统计量 & 回答的问题\\\midrule
-风险贡献 & 决策日前协方差与目标权重；波动贡献及其份额 & 给定风险模型下，各资产分担多少估计风险\\
-风险匹配 & 同一历史样本矩阵衡量双方目标方差；随后比较实现绩效 & 指定事前方差尺度相近时，不同配置如何表现\\
-Brinson归因 & 每日收益记账权重与实现收益；相对基准的日均基点 & 已实现收益差如何分解为配置、选择、交互和费用\\\bottomrule
-\end{tabularx}
-\end{table}
-同一持仓在三类分析中各有用途。风险贡献按主模型的收缩矩阵计算，并与样本矩阵比较。风险匹配对双方统一使用样本矩阵。Brinson 归因直接核算实际收益差。事前方差接近的组合仍可能有不同的尾部和因子敞口，归因项的正负也不提供显著性检验。
-
-\subsubsection{配对区块自助抽样}
-连续抽取收益片段可以保留局部时间依赖\cite{kunsch1989bootstrap}。本文先按日期配对主模型与比较对象的日收益，再对两列使用相同的区块起点，以保留同期相关性。每组重抽样 2000 次，分别取 5、21 和 63 个交易日为区块长度。主表使用 21 日区块，图中同时给出三种长度的结果。
-
-每次抽样均计算主模型减去比较对象的年化夏普差，取其 2.5\% 和 97.5\% 分位点作为 95\% 区间的端点。日收益与主绩效均从相邻净值恢复，首日仅作基期。Ledoit 与 Wolf 讨论了用于夏普差异推断的学生化时间序列自助法\cite{ledoit2008sharpe}。这里采用逐项百分位区间，用于描述固定历史规格下的配对差异，解释时须同时考虑区块长度与规格选择。
-\subsection{配对绩效差异与统计不确定性}
-表\ref{tab:diagnostic_bootstrap}报告样本夏普差及 21 日区块下的 95\% 区间。差值为正表示主模型的样本夏普较高。图\ref{fig:diagnostic_bootstrap}另列 5 日和 63 日区块的结果，以便观察保留不同长度的局部依赖后区间如何变化。
-
-\begin{table}[htbp]\centering
-\caption{配对夏普差异的区块抽样区间}\label{tab:diagnostic_bootstrap}
-\fitthesistable{\input{generated_diagnostic_bootstrap.tex}}
-\end{table}
-
-\figmaybe{primary_diagnostic_bootstrap.pdf}{不同区块长度下的配对夏普差及95\%区间}{fig:diagnostic_bootstrap}
-\FloatBarrier
-
-三种区块长度下，主模型相对参考组合及两条风险匹配路径的夏普差区间均高于零，方向与第二阶段和持仓调整的样本结果一致。对收益短缺置零组合及冻结首年参数组合，区间均覆盖零。因此短缺项的证据主要体现在收益、波动与换手的取舍上，年度更新相对冻结参数的绩效差异也较难识别。
-
-消融与风险匹配从两个角度支持了配置结构的解释。十次年度验证均选中换手率最低的候选，未发生需要按季度表现进一步排序的情形。各区间分别对应一项比较，且以所选资产池和历史实施规则为条件，适合用于探索这些配置之间的差异。
-\FloatBarrier
+\subsection{配对区块抽样}
+\label{app:resampling}
+先按交易日对齐由相邻净值恢复的两列净收益，再从所有可能的连续区块中有放回抽样。两列使用相同的区块起点，按抽取顺序拼接并截至原样本长度，以保留同期相关性和区块内的时间依赖\cite{kunsch1989bootstrap}。区块长度分别取 5、21 和 63 个交易日，每种设定重复 2000 次。每次计算主模型与比较组合的年化夏普比率之差，取其 2.5\% 与 97.5\% 分位数作为区间端点。本文采用逐项百分位区间，未作学生化处理\cite{ledoit2008sharpe}，也未对多重比较作联合校正。
 
 \input{chapters/08_attribution.tex}

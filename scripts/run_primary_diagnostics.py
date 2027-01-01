@@ -461,20 +461,33 @@ def render_artifacts():
     ax.grid(alpha=.4)
     fig.tight_layout()
     save(fig, "primary_diagnostic_risk_matched")
-    fig, ax = plt.subplots(figsize=(10, 4))
-    x = np.arange(len(PAIRS))
-    for block, offset, color in zip([5, 21, 63], [-.2, 0, .2], colors):
+    plot_bootstrap_intervals(bootstrap)
+
+
+def plot_bootstrap_intervals(bootstrap):
+    from scripts.render_publication_figures import plt
+
+    style()
+    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "Arial"]
+    fig, ax = plt.subplots(figsize=(8.6, 3.9))
+    y = np.arange(len(PAIRS))
+    for block, offset, color, marker in [(5, -.2, "#5789B2", "s"), (21, 0, "#B51F35", "o"),
+                                         (63, .2, "#123F70", "^")]:
         rows = bootstrap[bootstrap.block_size == block].set_index("model_b").loc[PAIRS]
-        # Draw interval endpoints directly: percentile intervals need not
-        # contain the original point estimate.
-        ax.vlines(x+offset, rows.ci_low, rows.ci_high, colors=color, linewidth=2)
-        ax.scatter(x+offset, rows.observed_difference, color=color, s=22, label=f"区块长度{block}日")
-    ax.axhline(0, color="#777777", linewidth=.8)
-    ax.set_xticks(x, [LABELS[k] for k in PAIRS], fontsize=9)
-    ax.set_ylabel("主模型减比较对象的夏普差")
-    ax.legend(ncol=3)
-    ax.grid(axis="y", alpha=.4)
-    fig.tight_layout()
+        # Plot the actual percentiles, which need not bracket the sample estimate.
+        ax.hlines(y + offset, rows.ci_low, rows.ci_high, colors=color, linewidth=1.8)
+        ax.scatter(rows.observed_difference, y + offset, color=color, marker=marker,
+                   s=26, label=f"{block} 日区块", zorder=3)
+    ax.axvline(0, color="#414B56", linestyle="--", linewidth=1)
+    ax.set_yticks(y, [LABELS[k] for k in PAIRS], fontsize=11)
+    ax.invert_yaxis()
+    ax.set_xlabel("年化夏普比率之差（Global RRP 减去比较组合）", fontsize=11)
+    ax.legend(ncol=3, loc="lower center", bbox_to_anchor=(.5, 1.01), fontsize=10)
+    ax.grid(axis="x", alpha=.7)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="both", length=0, pad=5)
+    fig.tight_layout(pad=.5)
     save(fig, "primary_diagnostic_bootstrap")
 
 

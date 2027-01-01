@@ -13,7 +13,7 @@ Global RRP 平均将 \primaryCashMean{} 的资金投向货币 ETF。加上两只
 
 因此，判断第一阶段是否实现风险平价，须使用求解参考权重时的收缩矩阵。判断货币和债券持仓实际赚取了多少收益，则要根据持仓记录和基金价格逐日核算。
 
-为衡量第二阶段偏离风险预算的程度，表\ref{tab:diagnostic_mechanism}在每个调仓日选出风险份额与预算相差最大的资产，再对各期最大绝对偏差取平均。按收缩矩阵计算，参考组合的平均最大偏差仅为 \diagReferenceRCError{} 个百分点，最终组合则为 \diagPrimaryRCError{} 个百分点。两者相差数个数量级，最终组合的偏差显然不能仅用求解误差解释。
+为衡量第二阶段偏离风险预算的程度，本文在每个调仓日选出风险份额与预算相差最大的资产，再对各期最大绝对偏差取平均。按收缩矩阵计算，参考组合的平均最大偏差仅为 \diagReferenceRCError{} 个百分点，最终组合则为 \diagPrimaryRCError{} 个百分点。两者相差数个数量级，最终组合的偏差显然不能仅用求解误差解释。
 
 \subsubsection{权重接近时，风险份额仍可能相差很大}
 \label{sec:tracking_risk_empirical}
@@ -30,11 +30,16 @@ Global RRP 平均将 \primaryCashMean{} 的资金投向货币 ETF。加上两只
 如果投资者对单项资产的风险份额设有上限，就需要逐期核对实际偏差。只检查权重距离，可能遗漏上述情形。
 
 \subsubsection{限制事前波动率后的收益比较}
-为判断收益差异在多大程度上与风险水平有关，本文保持主模型持仓不变，分别向等权和固定股债组合中加入货币 ETF，使其估计方差不超过主模型。按调仓前的样本协方差计算，\diagMatchDecisions{} 次匹配均可行。若改用求解主模型的收缩矩阵，则有 \diagLWMatchInfeasible{} 次无法达到上限。第四章所述的收缩效应解释了为何增加货币 ETF 的权重仍可能无法充分降低估计方差。计算细节见附录\ref{app:empirical}。
+为判断收益差异在多大程度上与风险水平有关，本文保持主模型持仓不变，分别向等权和固定股债组合中加入货币 ETF，使其估计方差不超过主模型。按调仓前的样本协方差计算，\diagMatchDecisions{} 次匹配均可行。若改用求解主模型的收缩矩阵，则有 \diagLWMatchInfeasible{} 次无法达到上限。第四章所述的收缩效应解释了为何增加货币 ETF 的权重仍可能无法充分降低估计方差。计算方法见附录第\ref{app:matching}节。
 \begin{table}[htbp]\centering
 \caption{按样本协方差匹配事前风险后的扣费绩效}\label{tab:diagnostic_matched}
 \fitthesistable{\input{generated_diagnostic_matched.tex}}
 \end{table}
 
-表\ref{tab:diagnostic_matched}显示，匹配后的等权组合和固定股债组合分别取得 \diagMatchedEWReturn{} 和 \diagMatchedSBReturn{} 的净年化收益率，均低于 Global RRP 的 \globalNetReturn。两者的夏普比率也较低，但实际波动率更低，最大回撤更浅。可见，即使调仓前用同一协方差矩阵限制方差，投资者在持有期内承担的风险仍有差别。
+\FloatBarrier
+表\ref{tab:diagnostic_matched}显示，匹配后的等权组合和固定股债组合分别取得 \diagMatchedEWReturn{} 和 \diagMatchedSBReturn{} 的净年化收益率，均低于 Global RRP 的 \globalNetReturn。两者的夏普比率也较低，但实际波动率更低，最大回撤更浅。
+
+图\ref{fig:diagnostic_matched}将三条扣费净值路径的起点统一为 1。样本初期，三条路径多次交叉。此后主模型的净值逐渐高于两条匹配路径，期间仍有较大回落。事前方差上限约束的是调仓时的风险估计，无法保证持有期内的损失幅度相同。
+
+\figmaybe{primary_diagnostic_risk_matched.pdf}{按样本协方差匹配事前风险后的累计净值}{fig:diagnostic_matched}
 \FloatBarrier

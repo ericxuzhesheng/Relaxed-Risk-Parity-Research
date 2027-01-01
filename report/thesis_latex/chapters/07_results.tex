@@ -1,5 +1,5 @@
 \section{实证结果与分析}
-与直接持有等风险贡献组合相比，Global RRP 在净年化收益相近的情况下减小了波动，但每月的交易量更大。本章先通过消融实验分析这一结果，再结合五种配置规则的持仓和风险构成解释绩效差异。补充检验和完整收益归因见附录\ref{app:empirical}。
+与直接持有等风险贡献组合相比，Global RRP 在净年化收益相近的情况下减小了波动，但每月的交易量更大。本章先通过消融实验分析这一结果，再结合五种配置规则的持仓和风险构成解释绩效差异。
 
 \input{chapters/07_diagnostics.tex}
 \subsection{五种配置规则的收益与风险}
@@ -13,7 +13,7 @@
 
 两种层次组合将大部分资金配置于货币基金。HRP Benchmark 的货币权重最高，其收益与波动率均为五组中最低。无风险利率取零时，货币基金收益全部计入夏普比率的分子，极低的组合波动率又使分母很小。因此，该组合较高的夏普比率与较低的净年化收益率可以同时出现。
 
-图\ref{fig:nav}将累计净值与回撤按日期对齐，便于辨认净值何时跌离前期高点、何时恢复。Global RRP 的月均双边换手率为 \globalMonthlyTurnover，扣除交易费用后，年化收益率由 \globalGrossReturn{} 降至 \globalNetReturn。后文进一步考察费率上升对收益的影响。
+图\ref{fig:nav}将累计净值与回撤按日期对齐，便于辨认净值何时跌离前期高点、何时恢复。Global RRP 的月均双边换手率为 \globalMonthlyTurnover，扣除交易费用后，年化收益率由 \globalGrossReturn{} 降至 \globalNetReturn。按日损失的 95\% 条件风险价值计算，主模型在损失分布尾部的平均日损失为 \globalCVaR。最大回撤则衡量多日损失累积后净值相对前期高点的最大跌幅。
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.94\textwidth,height=0.28\textheight,keepaspectratio]{global_rrp_nav_comparison.pdf}\par\medskip
 \includegraphics[width=0.94\textwidth,height=0.28\textheight,keepaspectratio]{global_rrp_drawdown_comparison.pdf}
