@@ -17,10 +17,10 @@
 \graphicspath{{../../results/figures/}{assets/logos/}}
 
 % ── 封面信息 ─────────────────────────────────────────────────────────────────
-\title{基于宽松风险平价多目标优化视角下的\\多资产 ETF 配置研究}
-\hypersetup{pdftitle={基于宽松风险平价多目标优化视角下的多资产 ETF 配置研究}}
+\title{基于多目标优化的宽松风险平价\\资产配置研究}
+\hypersetup{pdftitle={基于多目标优化的宽松风险平价资产配置研究}}
 \subtitle{Global RRP}
-\date{本科毕业论文答辩\quad 公开展示版}
+\date{本科毕业论文答辩}
 
 % ── 数值宏。与论文共用同一流水线生成文件 ───────────────────────────────────────
 \input{../thesis_latex/generated_numbers.tex}
@@ -66,7 +66,7 @@ Equal Weight & 在当期合格的基金之间均分资金\\
 \end{frame}
 \begin{frame}{哪些基金可以进入当周的组合？}
 \begin{itemize}
-\item 样本含 \etfCount{} 只境内上市 ETF，覆盖股票、债券、商品和货币市场。
+\item 样本含 \etfCount{} 只境内上市的场内基金（含两只 LOF），覆盖股票、债券、商品和货币市场。
 \item 每只基金至少有 60 个有效日收益率且方差为正，才可入选。
 \item 保留极端收益，基金上市前的价格留空。
 \item 评价期为 \evalStartDate{} 至 \evalEndDate{}，共 \primaryObservations{} 个交易日。
@@ -89,10 +89,10 @@ Equal Weight & 在当期合格的基金之间均分资金\\
 \begin{itemize}
 \item 自有资金总额固定。每增持一元债券，就要减持一元其他资产。
 \item 低波动资产要分担更多风险，通常需要占用较多资金。
-\item 桥水的全天候框架还可以用全球债券、衍生品和融资调节风险敞口。
-\item 本文只在境内上市 ETF 之间调配资金。引入杠杆后还需估算利息、保证金和展期费用。
+\item 机构投资者可以用全球债券、衍生品和融资调节风险敞口。
+\item 本文只在境内上市的场内基金之间调配资金。引入杠杆后还需估算利息、保证金和展期费用。
 \end{itemize}
-\medskip\scriptsize Bridgewater（2012），Frazzini 与 Pedersen（2014），Brunnermeier 与 Pedersen（2009）。
+\medskip\scriptsize Frazzini 与 Pedersen（2014），Brunnermeier 与 Pedersen（2009）。
 \end{frame}
 \begin{frame}{为什么要收缩协方差矩阵？}
 \[
@@ -183,7 +183,7 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \begin{itemize}
 \item 以验证期最高夏普比率为起点，保留落后不超过一个标准误的候选。
 \item 若有多组入选，优先保留在网格中也有相邻点入选的组合。
-\item 当九组全部通过时，最终选择主要取决于换手率和季度表现。
+\item 十次验证均选中换手率唯一最低的候选，季度表现未影响最终选择。
 \item 近似标准误为 $\widehat{\mathrm{se}}(\widehat S)=\sqrt{(252+\widehat S^2/2)/N}$，$N$ 为收益观测数。
 \item 该近似假设收益独立同分布且服从正态分布，不能用来证明各组表现相同。
 \end{itemize}
@@ -194,7 +194,7 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 研究问题 & 对照方法\\\midrule
 为何调整持仓？ & 移除方差项，检查持仓是否回到参考组合\\
 收益目标有何代价？ & 移除短缺项，比较净收益、波动率和换手率\\
-需要逐年调参吗？ & 固定首年系数，另将均值半衰期改为 10 日或 40 日\\
+需要逐年调参吗？ & 固定 2018 年系数，另将均值半衰期改为 10 日或 40 日\\
 收益差还剩多少？ & 向简单组合加入货币 ETF，再比较扣费收益\\\bottomrule
 \end{tabular}
 \par\medskip\scriptsize 相关讨论见 Moreira 与 Muir（2017），DeMiguel 等（2009），Jagannathan 与 Ma（2003）。
@@ -234,7 +234,7 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \begin{frame}{组合波动率介于两类对照之间}
 \resizebox{\textwidth}{!}{\input{../thesis_latex/generated_global_performance.tex}}
 \par\medskip
-\small 两种层次组合的波动率和绝对收益都较低。无风险利率取零时，极小的波动率会放大夏普比率。
+\small 货币权重按日取均值。两种层次组合均重仓货币基金。无风险利率取零时，极小的波动率会放大夏普比率。
 \end{frame}
 \figframe{等权组合的全期收益更高，波动也更大}{global_rrp_nav_comparison.pdf}{0.95}{各条曲线均已扣除交易费用。等权组合在上涨阶段参与更多，下跌阶段也承受更大损失。}
 \figframe{与两种简单组合相比，主模型的回撤更浅}{global_rrp_drawdown_comparison.pdf}{0.95}{Global RRP 的最大回撤为 \globalMaxDD。这是样本内的最大跌幅，未来仍可能出现更大损失。}
@@ -331,7 +331,13 @@ I_g&=(w^P_g-w^B_g)(r^P_g-r^B_g) &&\text{交互}
 \medskip\scriptsize
 共 \attrDays{} 个交易日，其中 \attrDownDays{} 个下跌日。分组在收盘后完成。表中为日均差额，单位为基点。
 \end{frame}
-\begin{frame}{费率提高或成交推迟，收益会降到多少？}
+\begin{frame}{统一延迟一个交易日后，五个组合的收益排序保持不变}
+\centering
+\resizebox{0.96\textwidth}{!}{\input{../thesis_latex/generated_execution_delay.tex}}
+\par\medskip
+\small 原回测按形成信号的收盘价成交。延迟检验保留目标持仓，以后一交易日收盘价成交并重算费用。表中收益和波动率均为年化值。
+\end{frame}
+\begin{frame}{交易成本和均值估计对主模型的影响}
 \centering
 \resizebox{0.88\textwidth}{!}{\input{../thesis_latex/generated_diagnostic_robustness.tex}}
 \par\medskip
@@ -350,7 +356,7 @@ I_g&=(w^P_g-w^B_g)(r^P_g-r^B_g) &&\text{交互}
 \centering
 {\scriptsize\renewcommand{\arraystretch}{0.88}\input{../thesis_latex/generated_primary_annual.tex}}
 \par\medskip
-\small 2020 年的最大回撤为 $-6.80\%$，2022 年净年化收益率为 $-0.45\%$。末年仅统计至 \evalEndDate。
+\small 2020 年的最大回撤为 $-6.80\%$，2022 年累计净收益率为 $-0.29\%$。各年均计入首个交易日收益。
 \end{frame}
 \section{结论}
 \begin{frame}{哪些设定会影响对结果的解释？}
@@ -358,14 +364,14 @@ I_g&=(w^P_g-w^B_g)(r^P_g-r^B_g) &&\text{交互}
 \begin{itemize}
 \item 短缺惩罚越重，模型越不愿为降低方差放弃预测收益。
 \item 协方差收缩提高了货币 ETF 的估计波动率，也改变了风险匹配的可行性。
-\item 多组参数表现接近时，换手率和季度表现会影响最终选择。
+\item 2017 年用于初始化，评价期从 2018 年开始，历次选择均由换手率决定。
 \item 端到端风险预算、厚尾分布与动态相关模型仍需在同一数据上另作比较。
 \end{itemize}
 \medskip\scriptsize Gambeta 与 Kwon（2020），Ledoit 与 Wolf（2004，2022），DeMiguel 等（2009），Uysal 等（2024），Paolella 等（2025）。
 \end{frame}
 \begin{frame}{哪些结论还需要进一步验证？}
 \begin{itemize}
-\item 本文只考察境内上市的 \etfCount{} 只 ETF，未使用融资或衍生品。
+\item 本文只考察境内上市的 \etfCount{} 只场内基金，组合层面不融资、不直接买卖衍生品。
 \item HERC Benchmark 按排序列表递归二分，省略了原方法的选簇步骤。
 \item 固定费率未反映大额交易造成的价格冲击。
 \item 每年九组候选都通过初筛，尚难证明逐年调参能稳定改善收益。

@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+from scripts.run_convex_adaptive_rrp import summarize_result
 from scripts.run_primary_diagnostics import (
     experiment_config, replay_targets, risk_matched_weights,
 )
@@ -19,6 +20,20 @@ def test_risk_matching_uses_cash_covariance_and_detects_infeasibility():
     weights, fraction, feasible = risk_matched_weights(base, cash, sigma, .05)
     assert fraction == 1 and feasible
     np.testing.assert_allclose(weights, base)
+
+
+def test_calendar_summary_includes_opening_loss_without_changing_full_sample():
+    dates = pd.bdate_range("2026-01-05", periods=3)
+    net = np.array([-.10, .02, .03])
+    daily = pd.DataFrame({"date": dates, "net_return": net, "gross_return": net, "turnover": 0.0})
+    args = ("Global RRP", daily, "2026-01-01", {"trading_days_per_year": 252})
+    calendar = summarize_result(*args, include_initial_return=True)
+    full = summarize_result(*args)
+    np.testing.assert_allclose(calendar["total_return"], np.prod(1 + net) - 1)
+    np.testing.assert_allclose(calendar["max_drawdown"], -.1)
+    np.testing.assert_allclose(calendar["annualized_volatility"], net.std(ddof=1) * np.sqrt(252))
+    np.testing.assert_allclose(full["total_return"], np.prod(1 + net[1:]) - 1)
+    assert full["max_drawdown"] == 0
 
 
 def test_delayed_execution_retains_old_holdings_and_charges_actual_trade():

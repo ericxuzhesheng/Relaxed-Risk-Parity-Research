@@ -28,13 +28,19 @@ def calculate_metrics(
     nav_series: pd.Series,
     risk_free_returns: pd.Series | float | int | None = None,
     trading_days: int = 243,
+    *, include_initial_return: bool = False,
 ) -> dict:
     nav_series = pd.Series(nav_series, dtype=float).sort_index()
+    periods = len(nav_series)
+    if include_initial_return:
+        # A calendar year's NAV starts at one before the first trading day.
+        opening = pd.Series([1.0], index=[nav_series.index[0] - pd.Timedelta(days=1)])
+        nav_series = pd.concat([opening, nav_series])
     returns = nav_series.pct_change().dropna()
     rf = _aligned_risk_free_returns(returns, risk_free_returns)
     excess_returns = returns - rf
     total_return = nav_series.iloc[-1] / nav_series.iloc[0] - 1
-    annualized_return = (1 + total_return) ** (trading_days / len(nav_series)) - 1
+    annualized_return = (1 + total_return) ** (trading_days / periods) - 1
     annualized_vol = returns.std() * np.sqrt(trading_days)
     sharpe = excess_returns.mean() / returns.std() * np.sqrt(trading_days) if annualized_vol > 0 else 0.0
     downside = excess_returns.clip(upper=0.0)

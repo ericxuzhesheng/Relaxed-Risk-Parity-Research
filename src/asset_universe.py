@@ -15,6 +15,15 @@ class AssetMapping:
     data_source_field: str = "adj_close"
 
 
+# Preserve column keys in saved price, weight and solver histories.
+PUBLIC_FUND_NAMES = {
+    "白银LOF": "白银期货LOF",
+    "原油ETF": "油气上游股票LOF",
+    "欧洲ETF": "德国DAX ETF",
+    "日利ETF": "货币ETF",
+}
+
+
 ETF_UNIVERSE: tuple[AssetMapping, ...] = (
     # ── 债券类 ────────────────────────────────────────────────────────────────
     AssetMapping("中证转债",      "可转债ETF",   "511380.SH", "convertible bond",
@@ -60,7 +69,7 @@ ETF_UNIVERSE: tuple[AssetMapping, ...] = (
     AssetMapping("恒生ETF",       "恒生ETF",     "159920.SZ", "hong kong equity",
                  "Hang Seng Index ETF providing broad Hong Kong equity exposure."),
     AssetMapping("白银LOF",       "白银LOF",     "161226.SZ", "commodity",
-                 "Silver LOF providing precious-metal inflation hedge with low equity correlation."),
+                 "Silver futures LOF with commodity exposure."),
     # ── 全球股票 ──────────────────────────────────────────────────────────────
     AssetMapping("纳指ETF",       "纳指ETF",     "159941.SZ", "global equity",
                  "Nasdaq-100 ETF providing US growth and technology exposure."),
@@ -69,7 +78,7 @@ ETF_UNIVERSE: tuple[AssetMapping, ...] = (
     AssetMapping("日经225ETF",    "日经225ETF",  "513880.SH", "global equity",
                  "Nikkei 225 ETF providing Japanese equity exposure."),
     AssetMapping("欧洲ETF",       "欧洲ETF",     "513030.SH", "global equity",
-                 "S&P Europe 350 ETF providing developed European market exposure."),
+                 "DAX ETF providing German equity exposure."),
     # ── 大宗商品 ──────────────────────────────────────────────────────────────
     AssetMapping("黄金ETF",       "黄金ETF",     "518880.SH", "commodity",
                  "Gold ETF providing precious-metal inflation hedge and tail-risk diversification."),
@@ -80,9 +89,9 @@ ETF_UNIVERSE: tuple[AssetMapping, ...] = (
     AssetMapping("豆粕连续",      "豆粕ETF",     "159985.SZ", "commodity",
                  "Soybean meal ETF providing agricultural commodity exposure."),
     AssetMapping("煤炭ETF",       "煤炭ETF",     "515220.SH", "commodity",
-                 "Coal ETF capturing traditional energy factor with independent supply dynamics."),
+                 "Coal industry equity ETF grouped with commodity-related assets."),
     AssetMapping("原油ETF",       "原油ETF",     "162411.SZ", "commodity",
-                 "Global oil and gas ETF tracking the S&P energy index for crude oil price exposure."),
+                 "Oil and gas exploration and production equity LOF, grouped with commodity-related assets."),
 )
 
 

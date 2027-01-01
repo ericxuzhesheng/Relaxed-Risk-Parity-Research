@@ -1,6 +1,7 @@
 \section{实证结果与分析}
-与直接持有等风险贡献组合相比，Global RRP 在净年化收益相近的情况下减小了波动，但每月的交易量更大。本章先比较五种配置规则，再通过移除单项惩罚、固定参数和匹配事前风险，分析这一结果的来源。补充检验和完整收益归因见附录\ref{app:empirical}。
+与直接持有等风险贡献组合相比，Global RRP 在净年化收益相近的情况下减小了波动，但每月的交易量更大。本章先通过消融实验分析这一结果，再结合五种配置规则的持仓和风险构成解释绩效差异。补充检验和完整收益归因见附录\ref{app:empirical}。
 
+\input{chapters/07_diagnostics.tex}
 \subsection{五种配置规则的收益与风险}
 从 \evalStartDate{} 至 \evalEndDate{}，Global RRP 的净年化收益率为 \globalNetReturn，年化波动率为 \globalVolatility，最大回撤为 \globalMaxDD。表\ref{tab:main_performance}列出了同期四个对照组合的表现。各组合均按周调仓，买卖各按成交金额的 \txCostBps{} 个基点计费。年化计算采用 \annualizationDays{} 个交易日，无风险利率设为零。
 \begin{table}[htbp]\centering
@@ -8,7 +9,9 @@
 \fitthesistable{\input{generated_global_performance.tex}}
 \end{table}
 
-与 Equal Weight 相比，Global RRP 的波动和回撤较小，净年化收益也较低。与 60/40 Benchmark 相比，Global RRP 在降低波动和回撤的同时取得了略高的收益。两种层次组合的波动率更低，绝对收益也更低。由于无风险利率取零，货币 ETF 的全部正收益都计入夏普比率的分子。当组合大量持有这类基金时，极小的波动率分母会放大夏普比率。
+与 Equal Weight 相比，Global RRP 的波动和回撤较小，净年化收益也较低。与 60/40 Benchmark 相比，Global RRP 在降低波动和回撤的同时取得了略高的收益。表中货币权重为评价期各交易日货币基金持仓权重的算术平均值，包含两次调仓之间的权重漂移。
+
+两种层次组合将大部分资金配置于货币基金。HRP Benchmark 的货币权重最高，其收益与波动率均为五组中最低。无风险利率取零时，货币基金收益全部计入夏普比率的分子，极低的组合波动率又使分母很小。因此，该组合较高的夏普比率与较低的净年化收益率可以同时出现。
 
 图\ref{fig:nav}将累计净值与回撤按日期对齐，便于辨认净值何时跌离前期高点、何时恢复。Global RRP 的月均双边换手率为 \globalMonthlyTurnover，扣除交易费用后，年化收益率由 \globalGrossReturn{} 降至 \globalNetReturn。后文进一步考察费率上升对收益的影响。
 \begin{figure}[htbp]\centering

@@ -159,17 +159,6 @@ def main():
     schedule.to_csv(tables / "primary_constraint_comparison.csv", index=False)
     candidates.to_csv(tables / "primary_calibration_candidates.csv", index=False)
 
-    annual = pd.DataFrame([
-        {
-            "year": int(year),
-            **summarize_result(
-                "Global RRP", frame, str(pd.to_datetime(frame.date).min().date()), cfg
-            ),
-        }
-        for year, frame in primary.groupby(primary.date.dt.year)
-    ])
-    annual.to_csv(tables / "primary_annual_summary.csv", index=False)
-
     audit = {
         "status": "passed",
         "model": "Global RRP",
@@ -235,6 +224,25 @@ def main():
         json.dumps(configuration_record, indent=2), encoding="utf-8"
     )
 
+    publish_thesis_tables(tables, thesis, cfg, daily, summary, schedule, usage, audit)
+    print(json.dumps(audit), flush=True)
+
+
+def publish_thesis_tables(tables, thesis, cfg, daily, summary, schedule, usage, audit):
+    primary = daily["Global RRP"]
+    row = summary.iloc[0]
+    annual = pd.DataFrame([
+        {
+            "year": int(year),
+            **summarize_result(
+                "Global RRP", frame, str(pd.to_datetime(frame.date).min().date()), cfg,
+                include_initial_return=True,
+            ),
+        }
+        for year, frame in primary.groupby(primary.date.dt.year)
+    ])
+    annual.to_csv(tables / "primary_annual_summary.csv", index=False)
+
     cash_mean = float(primary["weight_日利ETF"].mean())
     cash_max = float(primary["weight_日利ETF"].max())
     defensive_names = ["日利ETF", "5年国债ETF", "10年国债ETF", "信用债ETF"]
@@ -292,21 +300,22 @@ def main():
             f"{r.sharpe_ratio:.3f}",
             pct(r.max_drawdown),
             pct(r.avg_monthly_turnover),
+            pct(daily[r.model]["weight_日利ETF"].mean()),
         ]
         for r in summary.itertuples()
     ]
     (thesis / "generated_global_performance.tex").write_text(
         tex_table(
-            ["模型", "净年化收益", "年化波动", "夏普", "最大回撤", "月均换手"],
+            ["模型", "净年化收益", "年化波动", "夏普", "最大回撤", "月均换手", "货币权重"],
             performance_rows,
-            "lrrrrr",
+            "lrrrrrr",
         ),
         encoding="utf-8",
     )
     annual_rows = [
         [
             str(r.year),
-            pct(r.net_annual_return),
+            pct(r.total_return),
             pct(r.annualized_volatility),
             f"{r.sharpe_ratio:.3f}",
             pct(r.max_drawdown),
@@ -315,7 +324,7 @@ def main():
     ]
     (thesis / "generated_primary_annual.tex").write_text(
         tex_table(
-            ["年份", "净年化收益", "年化波动", "夏普", "最大回撤"],
+            ["年份", "累计净收益", "年化波动", "夏普", "最大回撤"],
             annual_rows,
             "lrrrr",
         ),
@@ -341,7 +350,6 @@ def main():
     )
     _etf_pool_table(thesis)
     _asset_stats_table(pd.read_csv(tables / "asset_descriptive_statistics.csv"), thesis)
-    print(json.dumps(audit), flush=True)
 
 
 if __name__ == "__main__":

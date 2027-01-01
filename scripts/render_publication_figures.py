@@ -17,6 +17,7 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.asset_universe import PUBLIC_FUND_NAMES
 from src.public_labels import PUBLICATION_MODELS, validate_publication_models
 
 COLORS = ["#B51F35", "#123F70", "#176DA3", "#7C1735", "#476B94"]
@@ -101,13 +102,13 @@ def weekly_weights():
     a.fill_between(range(len(d)),0,cash,color=COLORS[0],alpha=.10)
     a.set_ylim(0,.30);a.yaxis.set_major_formatter(PercentFormatter(1));a.set_ylabel('Cash weight');a.grid(axis='y')
     a.set_title('(a)  Money-market ETF',loc='left')
-    other=d.drop(columns='日利ETF')
+    other=d.drop(columns='日利ETF').rename(columns=PUBLIC_FUND_NAMES)
     # Explicit, unequal weight bins reveal small positions without row normalization.
     boundaries=[0,.00005,.005,.01,.02,.05,.10,.20,max(.30,float(other.max().max())+.001)]
     palette=ListedColormap(['#F4F4F4','#C3DAEC','#71AED1','#287CB4','#124D80','#F2A29F','#D85462','#9B1630'])
     im=b.imshow(other.to_numpy().T,aspect='auto',interpolation='nearest',cmap=palette,norm=BoundaryNorm(boundaries,palette.N))
     b.set_yticks(range(len(other.columns)),other.columns,fontfamily='Microsoft YaHei',fontsize=8)
-    b.set_title('(b)  Non-cash ETF weights',loc='left',pad=12)
+    b.set_title('(b)  Non-cash fund weights',loc='left',pad=12)
     ticks=[i for i,date in enumerate(d.index) if i==0 or date.year!=d.index[i-1].year]
     b.set_xticks(ticks,[str(d.index[i].year) for i in ticks]);b.set_xlabel('Rebalance date')
     b.tick_params(axis='y',length=0)

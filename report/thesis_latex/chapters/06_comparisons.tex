@@ -21,7 +21,7 @@ Equal Weight 将资金均分给当期合格资产。60/40 Benchmark 将 $60\%$ �
 五个组合的评价日期、调仓日和交易费率相同，均要求至少 60 个有效观测值。主模型最多回看 252 个交易日，四个对照组合沿用 240 个交易日。因此，五组绩效相差多少，既与配置规则有关，也可能与回看期有关。为单独衡量某项惩罚的影响，后文的消融实验统一估计输入。风险匹配实验则保留简单组合原有的目标权重，以同一份 252 日样本协方差计算双方风险。
 
 \subsubsection{HRP Benchmark}
-HRP Benchmark 先用合格资产的样本协方差计算相关系数，再将每对资产的相关系数换算为聚类距离
+层次风险平价（Hierarchical Risk Parity，HRP）的对照实现 HRP Benchmark 先用合格资产的样本协方差计算相关系数，再将每对资产的相关系数换算为聚类距离
 \[
 d_{ij}=\sqrt{\frac{1-\rho_{ij}}2}.
 \]
@@ -39,7 +39,7 @@ HERC Benchmark 沿用上述聚类距离和资产顺序，将分配依据从子�
 \]
 例如，两组方差之比为 $1:4$ 时，按方差分配，左组取得 $4/5$ 的资金。改按波动率分配，左组取得 $2/3$。开平方由此减弱了资金向低波动一侧集中的程度。各层均按此规则递归分配。
 
-Raffinot 提出的 HERC 沿聚类树分配等风险贡献，还讨论了下侧风险度量\cite{raffinot2018hierarchical}。表\ref{tab:herc_scope}列出两种实现的区别。下文报告的 HERC Benchmark 绩效只对应按排序列表递归二分的简化方法。
+Raffinot 提出的层次等风险贡献方法（Hierarchical Equal Risk Contribution，HERC） 沿聚类树分配等风险贡献，还讨论了下侧风险度量\cite{raffinot2018hierarchical}。表\ref{tab:herc_scope}列出两种实现的区别。下文报告的 HERC Benchmark 绩效只对应按排序列表递归二分的简化方法。
 \begin{table}[htbp]\centering
 \caption{原始 HERC 方法与本文简化方法的比较}\label{tab:herc_scope}
 \begin{tabularx}{\textwidth}{@{}p{2.2cm} L L@{}}

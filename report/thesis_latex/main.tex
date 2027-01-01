@@ -12,9 +12,9 @@
 
 \hypersetup{
   hypertexnames=false,
-  pdftitle={基于宽松风险平价多目标优化视角下的多资产 ETF 配置研究},
+  pdftitle={基于多目标优化的宽松风险平价资产配置研究},
   pdfauthor={},
-  pdfkeywords={宽松风险平价, 凸优化, 消融实验, 风险匹配, ETF}
+  pdfkeywords={宽松风险平价, 多目标优化, 凸优化, 场内基金, 交易成本}
 }
 
 \setlength{\emergencystretch}{2em}
@@ -152,58 +152,44 @@
 
 \begin{document}
 % 中文文献先列，英文文献随后按引用顺序排列。
-\nocite{jing2026esg,wang2015tracking,liu2018lossaverse,wang2021reference,liang2014robust,an2014robust,kang2017cvar,liu2016cvar,htsc2024practice,htsc2025lowrate}
+\nocite{jing2026esg,wang2015tracking,liu2018lossaverse,wang2021reference,liang2014robust,an2014robust,kang2017cvar,liu2016cvar}
 \begin{titlepage}
   \centering
   \vspace*{1.2cm}
-  \includegraphics[width=8cm]{swufe/swufe_title.pdf}\par
+  \includegraphics[width=9cm]{swufe/swufe_title.pdf}\par
   \vspace{1cm}
-  \includegraphics[width=2.8cm]{swufe/swufe_logo.pdf}\par
+  {\hwzhongsong\bfseries\zihao{1}本科毕业论文（设计）\par}
+  \vspace{1.3cm}
+  \includegraphics[width=3cm]{swufe/swufe_logo.pdf}\par
   \vfill
-  {\heiti\zihao{3}\color{holdingBlue}本科毕业论文\quad 公开展示版\par}
-  \vspace{0.55cm}
-  {\color{holdingRed}\rule{2cm}{1.5pt}\par}
-  \vspace{0.8cm}
-  {\hwzhongsong\bfseries\zihao{2}基于宽松风险平价多目标优化视角下的\\[0.4em]
-    多资产 ETF 配置研究\par}
+  {\hwzhongsong\bfseries\zihao{2}基于多目标优化的宽松风险平价\\[0.4em]资产配置研究\par}
   \vfill
-  {\large\bfseries\color{holdingBlue}Global RRP\par}
-  \vspace*{1.2cm}
 \end{titlepage}
-\clearpage
-\section*{学术声明}
-\thispagestyle{empty}
-本人郑重声明，所呈交的毕业论文是本人在导师的指导下取得的成果，论文写作严格遵循学术规范。对本论文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明。因本毕业论文引起的法律结果完全由本人承担。
-
-本毕业论文成果归西南财经大学所有。
-
-特此声明。
-
 \clearpage
 \pagenumbering{arabic}
 \begin{abstract}
-在多头、满额投资且无杠杆的条件下，投资者若希望降低等风险贡献组合的波动，需要调整哪些持仓，又会付出多少收益和交易代价？本文以境内上市的交易型开放式指数基金（ETF）为对象，构建两阶段凸优化模型 Global RRP。第一阶段求出风险预算参考组合，并以其预测收益作为当期目标。第二阶段允许资本权重偏离参考，在权重偏离、组合方差和预测收益短缺之间取舍。模型不对最终风险份额偏离设置硬上限，方差与短缺的惩罚系数每年依据此前数据确定。对 \etfCount{} 只 ETF 在 \evalStartDate{} 至 \evalEndDate{} 的周度扣费回测显示，主模型净年化收益为\globalNetReturn，年化波动为\globalVolatility，最大回撤为\globalMaxDD。相对直接持有参考组合，第二阶段在收益相近时降低了波动。移除短缺惩罚后，收益、波动与换手均下降。现金和债券持仓有助于解释样本中的低波动。年度数据对候选系数的区分能力有限，逐年更新相对冻结首年系数的增量也较小。这些结果取决于所选资产池、估计方法和历史实施规则。
+等风险贡献组合能否在维持收益的同时进一步降低波动？本文以境内上市的 \etfCount{} 只场内基金为样本，在多头、满额投资和无杠杆约束下构建两阶段凸优化模型 Global RRP。第一阶段求解等风险贡献参考组合，第二阶段以参考组合的预测收益为目标，权衡资本权重偏离、组合方差和预测收益短缺。模型按周调仓，每年利用此前数据确定惩罚系数。\evalStartDate{} 至 \evalEndDate{} 的回测显示，相较于直接持有参考组合，年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn，月均双边换手率由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。移除短缺惩罚后，净年化收益率降至 \diagNoShortfallReturn，年化波动率降至 \diagNoShortfallVol。权重接近参考组合时，个别基金的风险份额仍可能明显偏离预算。逐年更新与固定评价首年系数的结果接近，年度选参的增量价值尚难确认。
 
-\noindent\textbf{关键词 } 宽松风险平价；资产配置；多目标优化；ETF；交易成本
+\noindent\textbf{关键词}\quad 宽松风险平价；多目标优化；凸优化；场内基金；交易成本
 \end{abstract}
 \clearpage
 \pagenumbering{arabic}
 \renewcommand{\abstractname}{Abstract}
 \renewcommand{\abstractnamefont}{\rmfamily\bfseries\zihao{2}}
 \begin{abstract}
-How does reducing the volatility of an equal-risk-contribution portfolio affect returns and trading? This thesis studies that question for China-listed exchange-traded funds (ETFs). Global RRP first constructs a risk-budget reference portfolio and takes its predicted return as the target. A second convex optimization balances squared deviations from the reference weights, portfolio variance, and squared expected-return shortfall. The weight penalty allows the final risk shares to depart from equal contributions without imposing a fixed bound on those deviations. Each year's variance and shortfall coefficients come from calibration and validation windows that end before the coefficients take effect.
+Can an equal-risk-contribution portfolio reduce volatility while retaining its return, and how much additional trading would this require? This thesis studies \etfCount{} exchange-listed funds in China, including exchange-traded funds and listed open-ended funds. The portfolios are long-only, fully invested and unlevered. The proposed model, Global RRP, solves two convex optimization problems. The first constructs a reference portfolio in which each eligible fund contributes equally to estimated risk. The second uses the predicted return of that portfolio as its target. A weighted sum balances deviations from the reference capital weights, portfolio variance and squared shortfall of predicted return relative to the target. Penalty coefficients are selected annually using only earlier observations.
 
-From \evalStartDate{} to \evalEndDate{}, the weekly backtest drew on \etfCount{} ETFs as they became eligible. All portfolios were long-only, fully invested and unlevered. The backtest charged \txCostBps{} basis points on each purchase and sale and used \annualizationDays{} trading days per year. Global RRP earned \globalNetReturn{} net per year, with annualized volatility of \globalVolatility{} and a maximum drawdown of \globalMaxDD. We compare these outcomes with hierarchical portfolios, an equal-weight portfolio and a fixed equity-bond allocation. Moving away from the risk-budget reference lowered realized volatility with little change in return. Without the shortfall penalty, the portfolio traded less and earned a lower return at lower volatility. Its allocation to cash and bonds helps explain the relatively low volatility observed over the period.
+The weekly backtest runs from \evalStartDate{} to \evalEndDate{} and charges \txCostBps{} basis points on each purchase and sale. Moving from the reference portfolio to Global RRP reduced annualized volatility from \diagReferenceVol{} to \globalVolatility. The annualized net return changed from \diagReferenceReturn{} to \globalNetReturn, while average monthly two-way turnover rose from \diagReferenceTurnover{} to \globalMonthlyTurnover. Removing the shortfall penalty reduced both annualized net return and volatility, to \diagNoShortfallReturn{} and \diagNoShortfallVol{}, respectively.
 
-Annual validation did little to distinguish the candidate penalty coefficients. Updating them each year produced results close to those obtained by keeping the initial coefficients throughout. The evidence for the allocation mechanism is therefore clearer than the evidence for annual updating. These findings depend on the ETF universe, the estimates used at each decision, and the historical specification. Testing that specification on newly observed data remains an open question.
+Individual risk shares sometimes deviated substantially from their budgets even when capital weights remained close to the reference weights. The annual validation results also showed little separation among the candidate coefficients. Updating the coefficients each year produced results close to those obtained by keeping the coefficients selected for the first evaluation year. Under the historical trading assumptions, the evidence for lower volatility at the cost of higher turnover is stronger than the evidence for an incremental benefit from annual recalibration.
 
-\noindent\textbf{Keywords } Relaxed risk parity; Asset allocation; Multi-objective optimization; ETF; Transaction costs
+\noindent\textbf{Keywords}\quad Relaxed risk parity; Multi-objective optimization; Convex optimization; Exchange-listed funds; Transaction costs
 \end{abstract}
 \clearpage
 \pagenumbering{Roman}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{3}
 \begingroup
-\linespread{1.35}\selectfont
+\linespread{1.22}\selectfont
 \tableofcontents
 \endgroup
 \clearpage
@@ -217,7 +203,6 @@ Annual validation did little to distinguish the candidate penalty coefficients. 
 \input{chapters/06_comparisons.tex}
 \input{chapters/04_experiment_design.tex}
 \input{chapters/07_results.tex}
-\input{chapters/07_diagnostics.tex}
 \input{chapters/08_holdings.tex}
 \input{chapters/08_positions.tex}
 \input{chapters/07_robustness.tex}
@@ -227,14 +212,18 @@ Annual validation did little to distinguish the candidate penalty coefficients. 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{参考文献}
+\begingroup
+\linespread{1.45}\selectfont
 \bibliographystyle{gbt7714-numeric}
 \bibliography{references}
+\endgroup
 
 \clearpage
 \appendix
 \input{chapters/appendix_empirical.tex}
 \input{chapters/appendix_methods.tex}
-\section{ETF 资产池}
+\section{场内基金样本}
+基金简称反映主要投资对象，交易代码用于识别产品。白银期货与油气上游股票两只基金为 LOF，其余为 ETF。行业股票基金的收益还受企业盈利和权益估值影响。
 \input{generated_etf_pool_table.tex}
 \section{符号与指标口径}
 \begin{longtable}{p{2.4cm}p{9.2cm}}
@@ -264,6 +253,9 @@ $RC_i$ & 相对于估计协方差的资产波动风险贡献\\
 \section*{致谢}
 \addcontentsline{toc}{section}{致谢}
 
-衷心感谢指导教师在选题、研究方法及论文写作方面的悉心指导，感谢各位任课教师的教诲、同学们在学术讨论中给予的帮助以及家人长期以来的理解与支持。
+感谢指导教师在选题、模型设计和实证分析过程中给予的指导。从讨论如何衡量风险分担，到逐项核对回测结果，老师的建议帮助我厘清了组合风险、投资收益与交易成本之间的关系。
 
+感谢各位任课教师在数学、金融学和程序设计课程中的教导，感谢同学们在讨论研究方法时提出的意见。感谢家人在求学与论文写作期间给予我的理解和支持。
+
+\includepdf[pages=1]{swufe/封底.pdf}
 \end{document}

@@ -26,7 +26,7 @@ Global RRP 毛年化收益为 \globalGrossReturn，按单边 \txCostBps{} 个基
 \fitthesistable{\input{generated_diagnostic_mechanism.tex}}
 \end{table}
 
-复核表\ref{tab:diagnostic_mechanism}时，对每期目标权重先在对应的 Ledoit--Wolf 矩阵下计算各资产风险份额，再取其与等预算的最大绝对差，最后对调仓日求平均。得到的最终组合和参考组合偏离依次为\diagPrimaryRCError{}和\diagReferenceRCError{}个百分点。表中的另一列直接从两组资本权重计算距离，不涉及协方差矩阵。
+复核表\ref{tab:diagnostic_mechanism}时，对每期目标权重先在对应的 Ledoit--Wolf 矩阵下计算各资产风险份额，再取其与等预算的最大绝对差，最后对调仓日求平均。得到的最终组合和参考组合偏离依次为\diagPrimaryRCError{}和\diagReferenceRCError{}个百分点。表中的平均权重距离平方直接由两组资本权重计算。移除方差项时，理论最优权重与参考权重重合。数值解的平均距离平方约为 $3.85\times10^{-10}$，在表中舍入为零。两条路径的风险份额偏差与换手率仍有微小差异，故不将数值近似理解为每项持仓完全相同。
 
 \figmaybe{primary_diagnostic_ablation.pdf}{目标项消融的收益与风险预算偏离}{fig:diagnostic_ablation}
 
@@ -94,7 +94,7 @@ Brinson归因 & 每日收益记账权重与实现收益；相对基准的日均�
 
 三种区块长度下，主模型相对参考组合及两条风险匹配路径的夏普差区间均高于零，方向与第二阶段和持仓调整的样本结果一致。对收益短缺置零组合及冻结首年参数组合，区间均覆盖零。因此短缺项的证据主要体现在收益、波动与换手的取舍上，年度更新相对冻结参数的绩效差异也较难识别。
 
-消融与风险匹配从两个角度支持了配置结构的解释。年度系数则反映一倍标准误集合内对换手和季度表现的排序。各区间分别对应一项比较，且以所选资产池和历史实施规则为条件，适合用于探索这些配置之间的差异。
+消融与风险匹配从两个角度支持了配置结构的解释。十次年度验证均选中换手率最低的候选，未发生需要按季度表现进一步排序的情形。各区间分别对应一项比较，且以所选资产池和历史实施规则为条件，适合用于探索这些配置之间的差异。
 \FloatBarrier
 
 \input{chapters/08_attribution.tex}

@@ -1,6 +1,6 @@
 \section{文献综述}
 \subsection{风险预算与方差控制}
-在 Markowitz 的均值与方差框架下，投资者依据组合的预期收益与方差选择持仓\cite{markowitz1959portfolio}。若进一步追问组合的波动主要来自哪些资产，就需要把总风险分解到各项持仓。Qian、Maillard 等以及 Roncalli 从边际风险和风险贡献出发，讨论了如何按照预先给定的风险预算配置资金\cite{qian2005risk,maillard2010properties,roncalli2013introduction}。Spinu 将风险预算写成包含负对数项的凸优化问题\cite{spinu2013algorithm}，本文据此求取第一阶段的参考权重。
+在 Markowitz 的均值与方差框架下，投资者依据组合的预期收益与方差选择持仓\cite{markowitz1952selection}。若进一步追问组合的波动主要来自哪些资产，就需要把总风险分解到各项持仓。Maillard 等 从边际风险和风险贡献出发，讨论了如何按照预先给定的风险预算配置资金\cite{maillard2010properties}。Spinu 将风险预算写成包含负对数项的凸优化问题\cite{spinu2013algorithm}，本文据此求取第一阶段的参考权重。
 
 风险预算规定了各资产分担风险的比例，却没有规定投资者愿意承担的风险总量。Feng 与 Palomar 的 SCRIP 框架同时考虑风险集中程度和投资者的均值与方差偏好，使组合总方差直接影响权重选择\cite{feng2015scrip}。Ardia 等从投资绩效出发分析不同风险配置方法的取舍\cite{ardia2018beyond}。Gambeta 与 Kwon 则通过二阶锥规划把收益要求引入风险平价模型\cite{gambeta2020risk}。
 
@@ -11,7 +11,7 @@
 \subsection{参考权重与收益目标}
 跟踪基准可以有两种含义。王志强、赵庆研究目标收益、风险和成本如何共同影响基金配置，以组合收益与基准收益之差衡量跟踪误差\cite{wang2015tracking}。Bourgeron 等采用 Tikhonov 正则化，限制持仓权重偏离参考权重的幅度\cite{bourgeron2018robust}。本文采用后一种度量 $\|w-q_t\|_2^2$，其中 $q_t$ 随调仓日的风险估计更新。
 
-收益目标的高低决定了组合偏离参考权重的动机。Gambeta 与 Kwon 以风险平价组合的预期收益为基数，按一定倍数设定目标，通过提高收益要求推动权重调整\cite{gambeta2020risk}。本文把这一倍数固定为 1。直接持有参考组合就能达到目标，因而投资者无须为满足更高的收益要求而主动增加风险。
+收益目标的高低决定了组合偏离参考权重的动机。Gambeta 与 Kwon 以风险平价组合的预期收益为基数，按一定倍数设定目标，通过提高收益要求推动权重调整\cite{gambeta2020risk}。本文直接采用当期参考组合的预测收益作为目标。直接持有参考组合就能达到目标，因而投资者无须为满足更高的收益要求而主动增加风险。
 
 在这一设定下，调整持仓的直接动因是降低方差。只要调整后的预测收益仍达到目标，短缺项就为零。预测收益一旦低于目标，模型便要比较进一步降险的好处与放弃预测收益的代价。
 
@@ -30,7 +30,7 @@
 
 \subsection{组合绩效的比较方法}
 \label{sec:literature_empirical}
-凸优化的最优性条件可以检验给定估计值下的求解结果\cite{boyd2004convex}。至于调整持仓能否改善投资表现，还需要选取合适的对照。境内市场的风险平价实践和低利率环境下的资产配置研究尤其关注这一问题\cite{htsc2024practice,htsc2025lowrate}。
+凸优化的最优性条件可以检验给定估计值下的求解结果\cite{boyd2004convex}。至于调整持仓能否改善投资表现，还需要选取合适的对照。国内研究从跟踪误差和动态参照点出发，考察偏离基准的代价及投资者对损失的反应\cite{wang2015tracking,wang2021reference}。风险预算研究则侧重考察各资产承担的风险及其对总风险的影响\cite{maillard2010properties,costa2020generalized}。两类研究的比较对象不同。本文用同一参考组合同时度量资本偏离和预测收益短缺，再单独检验风险份额是否接近预算。
 
 本文选择两类对照。第一类借鉴 HRP 和 HERC 的层次配置方法，考察按相关性分组后分配风险的结果\cite{lopezdeprado2016building,raffinot2018hierarchical}。第二类采用等权和固定股债比例，衡量使用额外估计信息是否能改善简单规则的表现\cite{demiguel2009optimal}。考虑到非负约束本身可能缓和估计误差的影响\cite{jagannathan2003risk}，各组合均限定为多头持仓。
 
@@ -47,7 +47,7 @@ Asness 等从投资者厌恶杠杆的角度解释风险平价配置\cite{asness2
 表\ref{tab:nearest_literature}从两个角度比较相关模型。一是组合偏离风险平价时，模型约束的是风险份额还是资金权重。二是预测收益低于目标时，模型是否仍允许投资者持有该组合。
 \begin{table}[htbp]\centering
 \caption{不同模型对风险分散与收益目标的处理}\label{tab:nearest_literature}
-\begin{tabularx}{\textwidth}{@{}p{2.7cm} L L@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} L L@{}}
 \toprule 研究 & 主要方法 & 与本文设定的关系\\\midrule
 Feng 与 Palomar\cite{feng2015scrip} & 以逐次凸优化兼顾风险分散和均值与方差偏好 & 本文度量权重偏离，第二阶段可写成二次规划\\
 Gambeta 与 Kwon\cite{gambeta2020risk} & 以参考收益的倍数设定二阶锥规划的收益目标 & 本文以参考收益为目标，允许预测收益低于目标\\
@@ -60,7 +60,7 @@ Bourgeron 等\cite{bourgeron2018robust} & 对偏离参考组合的权重施加 T
 
 这些差异决定了实证比较的对象。第五章在同一调仓日对照权重和风险份额，随后分别移除短缺惩罚、固定首年系数，考察配置结果如何变化。上述比较衡量各项设定在本文模型中的作用，尚不能据此给表中各模型的绩效排序。
 
-以 Gambeta 与 Kwon 的研究为例，该文选取 50 只美国股票，以周收益评价绩效，用换手率间接反映交易成本\cite{gambeta2020risk}。本文对境内上市 ETF 按周调仓，按日计算净值，买入和卖出均按成交金额的 \txCostBps{} 个基点计费。即使两项研究采用相同的绩效指标，市场、样本期和计费方法的差异也会影响比较。
+以 Gambeta 与 Kwon 的研究为例，该文选取 50 只美国股票，以周收益评价绩效，用换手率间接反映交易成本\cite{gambeta2020risk}。本文对境内上市的场内基金 按周调仓，按日计算净值，买入和卖出均按成交金额的 \txCostBps{} 个基点计费。即使两项研究采用相同的绩效指标，市场、样本期和计费方法的差异也会影响比较。
 
 \Needspace{14\baselineskip}
 \subsection{模型设定的依据}

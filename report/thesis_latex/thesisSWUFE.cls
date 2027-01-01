@@ -26,7 +26,7 @@
 \hypersetup{
     hidelinks,
     pdftitle={西南财经大学本科毕业论文模板},
-    pdfauthor={小嗷犬},
+    pdfauthor={},
     % pdfsubject={主题},
     % pdfkeywords={关键词}
 }
@@ -117,7 +117,12 @@
 
 % 页码 居中、小五号阿拉伯数字
 \RequirePackage{fancyhdr}
-\fancyfoot[C]{\zihao{-5}\thepage}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\zihao{-5}\thepage}
+}
+\pagestyle{plain}
 
 % 图表
 \RequirePackage{graphicx}  % 图片支持

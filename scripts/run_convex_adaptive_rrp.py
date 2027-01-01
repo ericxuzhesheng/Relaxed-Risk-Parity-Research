@@ -98,7 +98,8 @@ def cvar(returns: pd.Series, beta: float = 0.95) -> float:
     return float(tail.mean()) if not tail.empty else float(var)
 
 
-def summarize_result(name: str, result: pd.DataFrame, eval_start_date: str, config: dict) -> dict:
+def summarize_result(name: str, result: pd.DataFrame, eval_start_date: str, config: dict,
+                     *, include_initial_return: bool = False) -> dict:
     if "gross_return" not in result and "turnover" in result:
         result = result.copy()
         result["gross_return"] = result["portfolio_return"] + (config.get("transaction_cost_bps", 0.0) / 10000.0) * result["turnover"].fillna(0.0)
@@ -108,8 +109,10 @@ def summarize_result(name: str, result: pd.DataFrame, eval_start_date: str, conf
     eval_result = result[pd.to_datetime(result["date"]) >= pd.Timestamp(eval_start_date)].copy()
     gross_nav = nav_from_return(result, "gross_return", eval_start_date)
     net_nav = nav_from_return(result, "net_return", eval_start_date)
-    gross_metrics = calculate_metrics(gross_nav, config.get("risk_free_rate", 0.0), config["trading_days_per_year"])
-    net_metrics = calculate_metrics(net_nav, config.get("risk_free_rate", 0.0), config["trading_days_per_year"])
+    gross_metrics = calculate_metrics(gross_nav, config.get("risk_free_rate", 0.0), config["trading_days_per_year"],
+                                      include_initial_return=include_initial_return)
+    net_metrics = calculate_metrics(net_nav, config.get("risk_free_rate", 0.0), config["trading_days_per_year"],
+                                    include_initial_return=include_initial_return)
     dates = pd.to_datetime(eval_result["date"])
     years = max((dates.max() - dates.min()).days / 365.25, 1.0 / 12.0)
     annualized_turnover = float(eval_result["turnover"].fillna(0.0).sum() / years)

@@ -70,7 +70,7 @@ def main():
 
 ### 项目概述
 
-在多头、满仓和无杠杆的条件下，风险预算组合能否兼顾收益与风险分散？本项目使用中国市场上市、覆盖境内外资产的 **30只ETF**，研究如何在风险预算参考组合附近调整权重，并用统一的周度回测比较收益、回撤与交易成本。
+在多头、满仓和无杠杆的条件下，风险预算组合能否兼顾收益与风险分散？本项目使用中国市场上市、覆盖境内外资产的 **30只场内基金（28只ETF和2只LOF）**，研究如何在风险预算参考组合附近调整权重，并用统一的周度回测比较收益、回撤与交易成本。
 
 **Global RRP** 是当前主模型。它先求解凸风险预算参考，再通过方差与预测收益短缺惩罚调整配置。研究同时保留四个对照，检验这种调整带来的收益是否伴随更高波动、换手或尾部损失。
 
@@ -117,7 +117,7 @@ $$
 | 调仓与参数更新 | 五个模型均按周调仓，主模型惩罚系数按年更新 |
 | 收益与成本 | 保留极端收益观察，rf=0，252日年化，单边3 bps约定成本 |
 
-**年度校准只使用生效日前的信息。** 较早的252日区间确定候选尺度，随后的252日区间检验九组参数的扣费表现。选择规则考虑一倍夏普标准误集合、相邻候选、换手与季度稳定性，所选参数在下一年保持固定。
+**年度校准只使用生效日前的信息。** 较早的252日区间确定候选尺度，随后的252日区间检验九组参数的扣费表现。选择规则考虑一倍夏普标准误集合、相邻候选、换手与季度稳定性，所选参数在下一年保持固定。十次验证均选中换手率唯一最低的候选，季度指标未影响选择。
 
 筛选宽度采用独立同分布正态近似下的夏普标准误，未校正序列相关，不是候选差异的联合置信集合。候选分位点、网格邻接与换手排序是本文实施约定；全部候选入围不等于统计等价。公式与来源见论文第三章（Hastie等，2009；Lo，2002）。
 
@@ -129,7 +129,7 @@ $$
 
 Global RRP 的收益高于两个层次配置对照，波动和回撤也更高。Equal Weight 与 60/40 Benchmark 的波动和回撤幅度均高于 Global RRP，收益水平见上表。主模型身份表示当前研究设定，历史结果没有显示它在各项指标上全面占优。
 
-日利ETF的平均权重为 **{cash_mean:.2%}**，最高权重为 **{cash_max:.2%}**。它与5年国债ETF、10年国债ETF、信用债ETF的平均合计权重为 **{defensive:.2%}**。这一持仓结构与目标项消融、风险匹配实验共同解释组合的风险收益权衡。HRP Benchmark 的高夏普也应结合极低波动和零无风险利率口径阅读。
+日利ETF的平均权重为 **{cash_mean:.2%}**，最高权重为 **{cash_max:.2%}**。它与5年国债ETF、10年国债ETF、信用债ETF的平均合计权重为 **{defensive:.2%}**。这一持仓结构与目标项消融、风险匹配实验共同解释组合的风险收益权衡。HRP Benchmark 的高夏普应结合货币基金持仓、极低波动和零无风险利率口径解读。
 
 年度校准中，每年的九组候选均进入一倍标准误集合，有区分力的年度为 **{audit['parameter_selection_informative_years']}/{audit['parameter_selection_years']}**。因此，当前样本不足以识别唯一惩罚系数，最终选择更多依赖换手和稳定性规则。
 
@@ -141,7 +141,7 @@ Global RRP 的收益高于两个层次配置对照，波动和回撤也更高。
 |---|---:|---:|---:|
 {zh_diagnostics}
 
-同一主模型持仓路径在单边20 bps费用下的净年化收益为 **{robust.loc['cost_20', 'net_annual_return']:.2%}**；延后一交易日执行的净年化收益为 **{diagnostics.loc['delay_1', 'net_annual_return']:.2%}**。均值半衰期、固定子区间和5/21/63日区块长度共同刻画结果敏感性。配对抽样区间反映固定历史规格下的统计不确定性。
+同一主模型持仓路径在单边20 bps费用下的净年化收益为 **{robust.loc['cost_20', 'net_annual_return']:.2%}**；延后一交易日执行的净年化收益为 **{diagnostics.loc['delay_1', 'net_annual_return']:.2%}**。[五组延迟成交检验](results/tables/primary_execution_delay.csv)采用同一交易日历。[分年度结果](results/tables/primary_annual_summary.csv)计入各年首个交易日收益。均值半衰期、固定子区间和5/21/63日区块长度共同刻画结果敏感性。配对抽样区间反映固定历史规格下的统计不确定性。
 
 [消融与辅助比较](results/tables/primary_diagnostic_summary.csv) · [稳健性检验](results/tables/primary_robustness.csv) · [配对抽样](results/tables/primary_paired_bootstrap.csv) · [实验协议](results/primary_diagnostics/protocol.json) · [核验记录](results/tables/primary_diagnostics_audit.json)
 
@@ -174,17 +174,17 @@ Global RRP 的收益高于两个层次配置对照，波动和回撤也更高。
 
 ![Global RRP 持仓结构](results/figures/primary_weights.png)
 
-全部30只ETF均曾在合格期间获得实质配置，单个日期仍可为零权重。[周度持仓](results/tables/primary_weekly_holdings.csv)保留每次决策的全部资产及样本边界标记，[权重宽表](results/tables/primary_weekly_weights.csv)与[周度汇总](results/tables/primary_weekly_summary.csv)便于继续分析。完整持仓保存在CSV中，论文和答辩展示结构图。
+全部30只场内基金均曾在合格期间获得实质配置，单个日期仍可为零权重。[周度持仓](results/tables/primary_weekly_holdings.csv)保留每次决策的全部资产及样本边界标记，[权重宽表](results/tables/primary_weekly_weights.csv)与[周度汇总](results/tables/primary_weekly_summary.csv)便于继续分析。完整持仓保存在CSV中，论文和答辩展示结构图。
 
 </details>
 
 图表采用红蓝配色，同时提供同名矢量PDF和300 dpi PNG。
 
-[最新目标持仓](results/tables/latest_holdings.csv)使用最新收盘信息求解，保留全部30只ETF及零权重。该结果为下一次周度调仓的预估配置，正式决策仍须纳入届时新增行情；信息截止日、年度参数与求解核验见[持仓审计](results/tables/latest_holdings_audit.json)。
+[最新目标持仓](results/tables/latest_holdings.csv)使用最新收盘信息求解，保留全部30只场内基金及零权重。该结果为下一次周度调仓的预估配置，正式决策仍须纳入届时新增行情；信息截止日、年度参数与求解核验见[持仓审计](results/tables/latest_holdings_audit.json)。
 
 ### 无杠杆设定的经济含义
 
-本研究完成的是境内ETF持有组合的资本配置。相对桥水全球机构框架，当前30只工具覆盖的独立利率、通胀与货币对冲风险来源较少；多头单位预算使风险规模与资本占用直接相连。论文据[桥水官方说明](https://www.bridgewater.com/research-and-insights/the-all-weather-story)区分两者工具范围，并以[Frazzini与Pedersen（2014，JFE）](https://doi.org/10.1016/j.jfineco.2013.10.005)和[Brunnermeier与Pedersen（2009，RFS）](https://doi.org/10.1093/rfs/hhn098)解释杠杆约束、融资与流动性风险。无杠杆约束使配置绩效与当前可核算的ETF持仓和费用相对应。
+境内场内基金提供的利率、通胀与货币对冲工具有限。论文依据[Frazzini与Pedersen（2014，JFE）](https://doi.org/10.1016/j.jfineco.2013.10.005)和[Brunnermeier与Pedersen（2009，RFS）](https://doi.org/10.1093/rfs/hhn098)解释杠杆约束、融资与流动性风险。无杠杆约束使配置绩效与当前可核算的ETF持仓和费用相对应。
 
 ### 风险估计与解释口径
 
@@ -194,13 +194,13 @@ Ledoit–Wolf将经验协方差与等方差对角目标加权组合，强度由�
 
 ### 仓位管理与收益归因
 
-货币和债券配置使满额投资组合仍能调节风险承担。论文借助海龟交易法的波动持仓单位解释风险数量管理，并用[调仓前市场状态与持仓](results/tables/primary_position_summary.csv)核查这种关系。
+货币和债券配置使满额投资组合仍能调节风险承担。论文用[调仓前市场状态与持仓](results/tables/primary_position_summary.csv)核查这种关系。
 
-[Brinson–Fachler归因](results/tables/primary_brinson_summary.csv)以原始等权及风险匹配等权为基准，将日收益差拆为配置、组内ETF选择、交互和费用差。[各资产组贡献](results/tables/primary_brinson_categories.csv)单列现金、国债和信用债；下跌日按沪深300ETF当日负收益事后划分。数值为平均单日基点，基准选择决定贡献含义。方法依据[Brinson与Fachler（1985）](https://doi.org/10.3905/jpm.1985.409005)和[CFA Institute归因综述](https://rpc.cfainstitute.org/research/foundation/2019/performance-attribution)。
+[Brinson–Fachler归因](results/tables/primary_brinson_summary.csv)以原始等权及风险匹配等权为基准，将日收益差拆为配置、组内基金选择、交互和费用差。[各资产组贡献](results/tables/primary_brinson_categories.csv)单列现金、国债和信用债；下跌日按沪深300ETF当日负收益事后划分。数值为平均单日基点，基准选择决定贡献含义。方法依据[Brinson与Fachler（1985）](https://doi.org/10.3905/jpm.1985.409005)和[CFA Institute归因综述](https://rpc.cfainstitute.org/research/foundation/2019/performance-attribution)。
 
 ### 数据与复现
 
-资产池涵盖30只ETF和8类资产，通过境内上市产品获得债券、货币市场、境内外权益及商品相关敞口。数据覆盖 **2007-01-18 至 2026-12-31**，各资产可用起点不同，上市前价格不回填。完整名单以[资产定义](src/asset_universe.py)为准，可用日期与缺失情况见[资产统计](results/tables/asset_descriptive_statistics.csv)。另有6只候选ETF等待下一次资产池评审，不参与当前回测。
+资产池涵盖28只ETF与2只LOF，通过境内上市产品获得债券、货币市场、境内外权益及商品相关敞口。数据覆盖 **2007-01-18 至 2026-12-31**，各资产可用起点不同，上市前价格不回填。完整名单以[资产定义](src/asset_universe.py)为准，可用日期与缺失情况见[资产统计](results/tables/asset_descriptive_statistics.csv)。另有6只候选ETF等待下一次资产池评审，不参与当前回测。
 
 完整复现需要 Python 环境、[项目依赖](requirements.txt)、可用的 `TUSHARE_TOKEN`，以及加入 PATH 的 XeLaTeX、BibTeX 和 Poppler `pdfinfo`。LaTeX 环境需要中文字体与相关宏包。
 
@@ -248,7 +248,7 @@ python scripts/run_primary_publication_pipeline.py --force-recalibrate --force-b
 
 ### Overview
 
-Can a risk-budget portfolio balance return and diversification while remaining long-only, fully invested and unlevered? This project studies **30 China-listed ETFs** with domestic and international exposures. It adjusts weights around a risk-budget reference and compares returns, drawdowns and trading costs under a common weekly backtest.
+Can a risk-budget portfolio balance return and diversification while remaining long-only, fully invested and unlevered? This project studies **30 China-listed funds (28 ETFs and two LOFs)** with domestic and international exposures. It adjusts weights around a risk-budget reference and compares returns, drawdowns and trading costs under a common weekly backtest.
 
 **Global RRP** is the designated primary model. It first solves a convex risk-budget problem, then adjusts the allocation using variance and expected-return shortfall penalties. Four comparisons test the resulting trade-offs. The current sample records **{primary.net_annual_return:.2%}** net annual return, **{primary.annualized_volatility:.2%}** annual volatility and **{primary.max_drawdown:.2%}** maximum drawdown. Money-market and bond exposure, together with weak parameter identification, are central to interpreting these results.
 
@@ -287,7 +287,7 @@ There is no fixed target multiplier. The portfolio remains long-only, fully inve
 
 Inputs use up to 252 trading days, Ledoit-Wolf covariance shrinkage and EWMA means with a 20-day half-life. An asset needs at least 60 prior valid observations and positive variance. All five models rebalance weekly.
 
-Penalty calibration uses two strictly earlier 252-day blocks. The first supplies candidate scales; the second evaluates nine combinations after costs. Selection considers the one-standard-error Sharpe set, neighboring candidates, turnover and quarterly stability. Selected coefficients remain fixed for the following year.
+Penalty calibration uses two strictly earlier 252-day blocks. The first supplies candidate scales; the second evaluates nine combinations after costs. Selection considers the one-standard-error Sharpe set, neighboring candidates, turnover and quarterly stability. The selected coefficients remain fixed for the following year. In all ten validations the selected candidate had the unique lowest turnover.
 
 The screening width uses an IID-normal approximation to the Sharpe standard error without serial-correlation adjustment. It is not a joint confidence set for candidate differences. Quantile grids, adjacency and turnover ordering are implementation choices; admission of every candidate does not establish statistical equivalence. Chapter 3 gives the formula and sources (Hastie et al., 2009; Lo, 2002).
 
@@ -326,13 +326,13 @@ The shared [figure section](#图表与持仓解释) presents four complementary 
 | [Monthly turnover](results/figures/global_rrp_turnover_comparison.png) | Absolute buy and sell weight changes aggregated by calendar month; low volatility does not imply low trading needs |
 | [95% daily CVaR](results/figures/global_rrp_cvar_comparison.png) | Realized tail-loss description; CVaR is not an active optimization constraint |
 
-All 30 ETFs receive material allocations during eligible periods. The [holdings chart](results/figures/primary_weights.png) shows the structure, while [weekly holdings](results/tables/primary_weekly_holdings.csv), [weights](results/tables/primary_weekly_weights.csv) and [weekly summaries](results/tables/primary_weekly_summary.csv) retain the detailed record. Every decision includes all 30 assets and sample-boundary flags. Figures use a red-blue palette with matching vector PDF and 300-dpi PNG files.
+All 30 exchange-listed funds receive material allocations during eligible periods. The [holdings chart](results/figures/primary_weights.png) shows the structure, while [weekly holdings](results/tables/primary_weekly_holdings.csv), [weights](results/tables/primary_weekly_weights.csv) and [weekly summaries](results/tables/primary_weekly_summary.csv) retain the detailed record. Every decision includes all 30 assets and sample-boundary flags. Figures use a red-blue palette with matching vector PDF and 300-dpi PNG files.
 
-The [latest target allocation](results/tables/latest_holdings.csv) uses the latest observed close and includes all 30 ETFs, including zero weights. It is a forecast for the next weekly decision, which must incorporate newly available data before execution. The [holdings audit](results/tables/latest_holdings_audit.json) records the information cutoff, annual penalties and solver checks.
+The [latest target allocation](results/tables/latest_holdings.csv) uses the latest observed close and includes all 30 exchange-listed funds, including zero weights. It is a forecast for the next weekly decision, which must incorporate newly available data before execution. The [holdings audit](results/tables/latest_holdings_audit.json) records the information cutoff, annual penalties and solver checks.
 
 ### Why the model is unlevered
 
-The chosen China-listed ETF universe offers narrower independent rate, inflation and currency-hedging exposures than a global institutional instrument set. A long-only unit budget connects risk allocation directly to capital use. The thesis distinguishes this setting from [Bridgewater's All Weather framework](https://www.bridgewater.com/research-and-insights/the-all-weather-story), and uses research on [leverage constraints](https://doi.org/10.1016/j.jfineco.2013.10.005) and [funding liquidity](https://doi.org/10.1093/rfs/hhn098) to explain the financing and margin considerations behind the unlevered specification.
+The chosen universe of China-listed funds offers narrower independent rate, inflation and currency-hedging exposures than a global institutional instrument set. A long-only unit budget connects risk allocation directly to capital use. The thesis uses research on [leverage constraints](https://doi.org/10.1016/j.jfineco.2013.10.005) and [funding liquidity](https://doi.org/10.1093/rfs/hhn098) to explain the financing and margin considerations behind the unlevered specification.
 
 ### Risk estimation and interpretation
 
@@ -342,13 +342,15 @@ The primary lookback is up to 252 days; the four published benchmarks retain 240
 
 ### Position management and return attribution
 
-Cash and bond allocations adjust risk within a fully invested portfolio. The thesis relates this principle to volatility-based Turtle position units and reports [holdings by prior market state](results/tables/primary_position_summary.csv).
+Cash and bond allocations adjust risk within a fully invested portfolio. The thesis reports [holdings by prior market state](results/tables/primary_position_summary.csv).
 
-[Brinson–Fachler attribution](results/tables/primary_brinson_summary.csv) reconciles daily active returns into allocation, within-group ETF selection, interaction and cost differences against both original and risk-matched Equal Weight. [Category results](results/tables/primary_brinson_categories.csv) distinguish money-market, government-bond and credit-bond contributions. Down days are identified ex post by negative CSI 300 ETF returns. Effects are arithmetic mean daily basis points and depend on the chosen benchmark. References include [Brinson and Fachler (1985)](https://doi.org/10.3905/jpm.1985.409005) and the [CFA Institute attribution review](https://rpc.cfainstitute.org/research/foundation/2019/performance-attribution).
+[Brinson–Fachler attribution](results/tables/primary_brinson_summary.csv) reconciles daily active returns into allocation, within-group fund selection, interaction and cost differences against both original and risk-matched Equal Weight. [Category results](results/tables/primary_brinson_categories.csv) distinguish money-market, government-bond and credit-bond contributions. Down days are identified ex post by negative CSI 300 ETF returns. Effects are arithmetic mean daily basis points and depend on the chosen benchmark. References include [Brinson and Fachler (1985)](https://doi.org/10.3905/jpm.1985.409005) and the [CFA Institute attribution review](https://rpc.cfainstitute.org/research/foundation/2019/performance-attribution).
 
 ### Data and reproduction
 
-The universe covers 30 ETFs across eight categories, with six candidates excluded until the next universe review. The price data span **2007-01-18 to 2026-12-31**; individual assets have different availability dates, and pre-listing prices are not backfilled. See the [asset definitions](src/asset_universe.py) and [descriptive statistics](results/tables/asset_descriptive_statistics.csv).
+The [execution test](results/tables/primary_execution_delay.csv) delays all five portfolios by one trading day. [Calendar-year results](results/tables/primary_annual_summary.csv) include the first trading day of each year.
+
+The universe covers 28 ETFs and two LOFs, with six candidates excluded until the next universe review. The price data span **2007-01-18 to 2026-12-31**; individual assets have different availability dates, and pre-listing prices are not backfilled. See the [asset definitions](src/asset_universe.py) and [descriptive statistics](results/tables/asset_descriptive_statistics.csv).
 
 Full reproduction requires Python, the pinned [dependencies](requirements.txt), a valid `TUSHARE_TOKEN`, and XeLaTeX, BibTeX and Poppler `pdfinfo` on PATH. The LaTeX installation also needs Chinese fonts and packages. Install dependencies, set the token in the local environment, and run from the repository root.
 

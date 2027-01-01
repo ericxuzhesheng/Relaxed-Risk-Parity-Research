@@ -152,6 +152,40 @@ def validate_path(result, config):
     return public
 
 
+def execution_comparison(returns, config):
+    """Replay the five archived weekly paths, including the pre-sample position."""
+    from src.incremental_backtest import _restore_frame
+
+    summary = pd.read_csv(TABLES / "model_performance_summary.csv").set_index("model")
+    rows = []
+    columns = [f"weight_{c}" for c in returns.columns]
+    start = config["evaluation_start_date"]
+    for name, key in [("Global RRP", "global_rrp"), ("HRP Benchmark", "hrp"),
+                      ("HERC Benchmark", "herc"), ("Equal Weight", "equal_weight"),
+                      ("60/40 Benchmark", "60_40")]:
+        cache = ROOT / f"results/backtest_checkpoints/{key}.json"
+        saved = _restore_frame(json.loads(cache.read_text("utf-8"))["result"]).set_index("date")
+        targets = saved.loc[saved.is_rebalance_day & (saved.index >= returns.index[252]), columns]
+        targets.columns = returns.columns
+        slug = name.lower().replace("/", "_").replace(" ", "_")
+        published = pd.read_csv(TABLES / f"comparison_{slug}_returns.csv", parse_dates=["date"])
+        for lag in (0, 1):
+            replay = replay_targets(returns, targets, delay=lag, cost_bps=config["transaction_cost_bps"])
+            path = validate_path(replay, config)
+            pd.testing.assert_series_equal(path.date, published.date)
+            if lag == 0:
+                np.testing.assert_allclose(path.net_return, published.net_return, atol=1e-14, rtol=0)
+        row = summarize_result(name, path, start, config)
+        rows.append({**row, "base_return": summary.loc[name, "net_annual_return"]})
+    result = pd.DataFrame(rows)
+    result.to_csv(TABLES / "primary_execution_delay.csv", index=False)
+    cells = [[r.model, pct(r.base_return), pct(r.net_annual_return),
+              pct(r.annualized_volatility), pct(r.max_drawdown)] for r in result.itertuples()]
+    (THESIS / "generated_execution_delay.tex").write_text(tex_table(
+        ["模型", "原净年化收益", "延迟后收益", "延迟后波动", "延迟后最大回撤"],
+        cells, "lrrrr"), "utf-8")
+
+
 def run_experiments(*, reuse_solver_paths=False):
     logging.getLogger().setLevel(logging.ERROR)
     config = json.loads((TABLES / "primary_model_configuration.json").read_text("utf-8"))["configuration"]
@@ -300,6 +334,7 @@ def run_experiments(*, reuse_solver_paths=False):
         robustness.append({"experiment": key, "group": "implementation",
                            **summarize_result("Global RRP", paths[key], config["evaluation_start_date"], config)})
     pd.DataFrame(robustness).to_csv(TABLES / "primary_robustness.csv", index=False)
+    execution_comparison(returns, config)
     subperiods = []
     for label, start_date, end_date in PERIODS:
         for key in MATCHED:
