@@ -62,7 +62,8 @@ Equal Weight & 在当期合格的基金之间均分资金\\
 60/40 Benchmark & 权益占六成，债券占四成，组内等权\\\bottomrule
 \end{tabular}
 \par\medskip
-\small 五个组合都按周调仓，使用相同的评价日期和交易费率。
+\small 五个组合均按周调仓，评价期和费率相同。\\
+60/40 Benchmark 的债券组包括国债、信用债与可转债，不含货币基金。
 \end{frame}
 \begin{frame}{哪些基金可以进入当周的组合？}
 \begin{itemize}
@@ -236,7 +237,7 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \small 货币权重按日取均值。两种层次组合均重仓货币基金。无风险利率取零时，极小的波动率会放大夏普比率。
 \end{frame}
 \figframe{等权组合的全期收益更高，波动也更大}{global_rrp_nav_comparison.pdf}{0.95}{各条曲线均已扣除交易费用。等权组合在上涨阶段参与更多，下跌阶段也承受更大损失。}
-\figframe{与两种简单组合相比，主模型的回撤更浅}{global_rrp_drawdown_comparison.pdf}{0.95}{Global RRP 的最大回撤为 \globalMaxDD。这是样本内的最大跌幅，未来仍可能出现更大损失。}
+\figframe{与两种简单组合相比，主模型的回撤更浅}{global_rrp_drawdown_comparison.pdf}{0.95}{Global RRP 在 2020 年最大回撤为 $-6.80\%$，全年净收益为 $7.52\%$。\\2022 年最大回撤仅为 $-2.83\%$，全年净收益却为 $-0.29\%$。年内回撤与全年盈亏衡量不同的风险。}
 \figframe{调仓频率相同，交易量仍有差别}{global_rrp_turnover_comparison.pdf}{0.95}{以交易前的实际持仓为起点，买入和卖出金额都计入换手。Global RRP 的月均换手率为 \globalMonthlyTurnover。}
 \section{持仓与风险}
 \begin{frame}{持仓不变，货币 ETF 的估计风险份额也会改变}
@@ -253,8 +254,8 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \par\medskip
 \small
 \begin{itemize}
-\item 保持 Global RRP 的持仓不变，分别在等权组合与固定股债组合中加入货币 ETF。
-\item 用同一份样本协方差估计三个组合的方差，使两种对照组合的方差均不超过主模型。
+\item 保持 Global RRP 持仓不变，将原基准 $b_t^{\rm base}$ 与货币 ETF 组合为 $z_t=a b_t^{\rm base}+(1-a)e^{\rm cash}$。
+\item 按同一样本协方差估计风险，在方差不超过主模型时取最大的 $a\in[0,1]$。
 \item 两种对照组合的实际波动率均低于主模型。事前方差上限无法保证持有期损失相同。
 \end{itemize}
 \medskip\scriptsize
@@ -325,13 +326,7 @@ I_g&=(w^P_g-w^B_g)(r^P_g-r^B_g) &&\text{交互}
 \item 将均值半衰期改为 10 日或 40 日，净年化收益率变化较小，半衰期越短，换手率越高。
 \end{itemize}
 \end{frame}
-\begin{frame}{低波动组合也会出现年度亏损}
-\centering
-{\scriptsize\renewcommand{\arraystretch}{0.88}\input{../thesis_latex/generated_primary_annual.tex}}
-\par\medskip
-\small 2020 年的最大回撤为 $-6.80\%$，2022 年累计净收益率为 $-0.29\%$。各年均计入首个交易日收益。
-\end{frame}
-\figframe{逐年更新系数能否提高夏普比率？}{primary_diagnostic_bootstrap.pdf}{0.98}{每种区块长度配对抽样 2,000 次。相对参考组合和两种风险匹配组合，逐项 95\% 区间均在零右侧。\\相对固定首年系数或移除短缺惩罚的组合，区间均跨过零，尚难确认夏普比率有所提高。}
+\figframe{逐年更新系数能否提高夏普比率？}{primary_diagnostic_bootstrap.pdf}{0.98}{两组收益按相同日期区块有放回抽样，每种长度重复 2,000 次。横线为夏普比率差的逐项 95\% 区间。\\相对参考组合及两种匹配组合，区间均在零右侧。相对固定首年系数或移除短缺惩罚的组合，区间均跨零。}
 \section{结论}
 \begin{frame}{研究局限与后续检验}
 \begin{itemize}

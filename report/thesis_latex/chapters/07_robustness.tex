@@ -11,20 +11,10 @@
 单独考察费率时，成交时点和目标权重均保持不变。单边费率由 \txCostBps{} 个基点提高至 20 个基点后，主模型的净年化收益率降至 \diagCostTwentyReturn。固定年度惩罚系数路径，将收益估计半衰期由 20 日分别改为 10 日与 40 日，较短的半衰期对应较高的月均换手率，两种设定下的净年化收益率均与主模型接近。
 \FloatBarrier
 
-\subsubsection{各年度的波动与回撤}
-全期指标会掩盖不同年份之间的差异。表\ref{tab:annual}按自然年列示绩效，以区分年内从高点回落的幅度与全年持有的盈亏。
-
-\begin{table}[htbp]\centering
-\caption{Global RRP 分年度扣费绩效}\label{tab:annual}
-\input{generated_primary_annual.tex}
-\end{table}
-
-\FloatBarrier
-表中累计净收益包含各年首个交易日的收益。2020 年最大回撤达 $-6.80\%$，全年仍有正收益。2022 年回撤较浅，累计净收益却为 $-0.29\%$。这说明年内从高点回落的最大幅度与年末盈亏反映了不同的持有风险。
-
 \subsubsection{分阶段比较收益与回撤}
-表\ref{tab:diagnostic_subperiods}对照 Global RRP 与两种匹配事前风险后的组合。每段收益均从该段首日净值起算，计算回撤时只追踪本段内出现的净值高点。最后一段截至 \evalEndDate{}。
+年内回撤与全年盈亏反映不同的风险。2020 年 Global RRP 最大回撤为 $-6.80\%$，全年累计净收益仍为 $7.52\%$。2022 年最大回撤仅为 $-2.83\%$，全年累计净收益却为 $-0.29\%$。上述年度收益均计入当年首个交易日。
 
+表\ref{tab:diagnostic_subperiods}比较三个时期的扣费绩效。各期均以首日净值为基期，回撤只追踪期内高点。最后一段截至 \evalEndDate{}。
 \begin{table}[htbp]\centering
 \caption{三个时期内主模型与风险匹配组合的表现}\label{tab:diagnostic_subperiods}
 \fitthesistable{\input{generated_diagnostic_subperiods.tex}}
@@ -34,14 +24,18 @@
 \FloatBarrier
 
 
+\Needspace{16\baselineskip}
 \subsubsection{夏普比率差异的统计不确定性}
-图\ref{fig:diagnostic_bootstrap}中的点表示 Global RRP 的年化夏普比率减去比较组合的年化夏普比率，横线表示配对区块抽样的逐项 95\% 区间。每组抽样中，两条收益序列使用相同的交易日区块，计算方法见附录第\ref{app:resampling}节。
+将主模型与比较组合的日净收益按交易日对齐，从相同起点有放回地抽取连续区块，拼接后截至原样本长度，以保留同期相关性和区块内的时间依赖\cite{kunsch1989bootstrap}。区块长度分别取 5、21 和 63 个交易日，每种设定重复 2000 次。
+
+图\ref{fig:diagnostic_bootstrap}中的点表示主模型减去比较组合的年化夏普比率差。横线两端为抽样差值的第 2.5 和 97.5 百分位数。各项区间均未作学生化处理或多重比较校正\cite{ledoit2008sharpe}。
 
 \figmaybe{primary_diagnostic_bootstrap.pdf}{不同区块长度下的年化夏普比率差及其 95\% 区间}{fig:diagnostic_bootstrap}
 
 三种区块长度下，主模型相对参考组合和两条风险匹配路径的区间均位于零的右侧。与移除短缺惩罚或固定首年系数的组合相比，区间均覆盖零。因而，在既定基金池和交易规则下，调整参考持仓对单位风险收益的影响较为明确，短缺惩罚及年度选参能否稳定提高夏普比率仍难判断。
 \FloatBarrier
 
+\Needspace{15\baselineskip}
 \subsection{与既有研究的对照}
 Gambeta 与 Kwon 将收益目标引入风险平价模型\cite{gambeta2020risk}。本文进一步比较了保留和移除收益短缺惩罚两种情形。在本文的场内基金样本中，保留这一目标伴随着更高的收益、更大的波动和更多交易。由于两项研究的优化形式、资产范围和计费方式不同，这一结果只能说明本文收益目标的作用。
 

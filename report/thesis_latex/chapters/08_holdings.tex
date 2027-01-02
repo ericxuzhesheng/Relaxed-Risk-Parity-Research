@@ -30,7 +30,12 @@ Global RRP 平均将 \primaryCashMean{} 的资金投向货币 ETF。加上两只
 如果投资者对单项资产的风险份额设有上限，就需要逐期核对实际偏差。只检查权重距离，可能遗漏上述情形。
 
 \subsubsection{限制事前波动率后的收益比较}
-为判断收益差异在多大程度上与风险水平有关，本文保持主模型持仓不变，分别向等权和固定股债组合中加入货币 ETF，使其估计方差不超过主模型。按调仓前的样本协方差计算，\diagMatchDecisions{} 次匹配均可行。若改用求解主模型的收缩矩阵，则有 \diagLWMatchInfeasible{} 次无法达到上限。第四章所述的收缩效应解释了为何增加货币 ETF 的权重仍可能无法充分降低估计方差。计算方法见附录第\ref{app:matching}节。
+保持主模型权重 $w_t$ 不变，分别向等权和固定股债组合加入货币 ETF。设 $b_t^{\rm base}$ 为原基准权重，$e^{\rm cash}$ 为全部持有货币 ETF 的组合。用调仓前最多 252 个交易日的共同有效收益估计样本协方差 $\widehat S_t$，经半正定修复后，选取满足下式的最大 $a$，尽量保留原基准配置。
+\[
+z_t=a b_t^{\rm base}+(1-a)e^{\rm cash},\quad 0\leq a\leq1,\quad
+z_t^\mathsf T\widehat S_t z_t\leq w_t^\mathsf T\widehat S_t w_t .
+\]
+主模型仍用收缩矩阵求解，各组合按各自的交易量计费。按样本协方差计算，\diagMatchDecisions{} 次匹配均可行。改用收缩矩阵衡量双方风险后，因货币 ETF 的估计方差上升，\diagLWMatchInfeasible{} 次均无法满足上限。
 \begin{table}[htbp]\centering
 \caption{按样本协方差匹配事前风险后的扣费绩效}\label{tab:diagnostic_matched}
 \fitthesistable{\input{generated_diagnostic_matched.tex}}
