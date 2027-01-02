@@ -4,7 +4,7 @@
 \subsection{主要结论}
 第一，资本权重接近参考组合时，风险份额仍可能偏离预算。理论上，权重距离对风险偏差的约束能力取决于协方差矩阵和组合方差。在权重距离最小的四分之一调仓日内，单项风险份额相对预算的最大绝对偏差仍达 \trackingExampleError{} 个百分点。若投资者对风险集中度有严格要求，须另行核查各项风险份额。
 
-第二，调整持仓降低了样本波动率，同时增加了交易量。相对直接持有参考组合，Global RRP 的年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn，月均双边换手率由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。移除收益短缺惩罚后，净年化收益率和年化波动率分别降至 \diagNoShortfallReturn{} 与 \diagNoShortfallVol。短缺惩罚有助于维持样本收益，其对夏普比率的改善尚缺乏稳定证据。
+第二，方差惩罚推动持仓偏离参考组合。移除该项后，最优权重回到参考权重。相对直接持有参考组合，Global RRP 的年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn，月均双边换手率由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。比较是否保留收益短缺惩罚的两组结果，加入该项后，净年化收益率由 \diagNoShortfallReturn{} 提高至 \globalNetReturn，年化波动率和换手率也随之上升。配对区块抽样结果尚不足以证明该项能稳定提高夏普比率。
 
 货币基金、两只国债基金与信用债基金平均占用 \primaryDefensiveMean{} 的资金。按样本协方差匹配事前风险后，主模型的实际收益和波动率均高于两种简单组合，最大回撤更深。若沿用求解时的收缩协方差，仅增持货币基金无法完成匹配。对持仓效果的判断因而受风险估计方法影响。
 

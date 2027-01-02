@@ -1,14 +1,14 @@
 \subsection{降低波动的收益与交易代价}
 \label{sec:ablation_results}
-表\ref{tab:diagnostic_ablation}在相同的基金入选条件和计费规则下，分别检验调整参考持仓、移除单项惩罚与固定首年系数的效果。
+表\ref{tab:diagnostic_ablation}采用相同的基金入选条件和计费规则。平均货币权重为评价期内货币基金每日持仓权重的算术平均值。
 \begin{table}[htbp]\centering
-\caption{调整参考持仓与年度选参的扣费绩效比较}\label{tab:diagnostic_ablation}
+\caption{不同惩罚设定下的扣费绩效与货币基金权重}\label{tab:diagnostic_ablation}
 \fitthesistable{\input{generated_diagnostic_ablation.tex}}
 \end{table}
 
-相较于参考组合，Global RRP 的年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，最大回撤由 \diagReferenceDD{} 收窄至 \globalMaxDD。净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn，月均双边换手率则由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。移除方差项后，理论最优权重等于参考权重。两组收益与波动率在表中精度下相同，换手率仍有微小的数值差异。
+相较于参考组合，Global RRP 的年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，最大回撤由 \diagReferenceDD{} 收窄至 \globalMaxDD。净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn，月均双边换手率则由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。移除方差惩罚后，理论最优权重回到参考权重，货币基金的平均权重由 \primaryCashMean{} 降至 \diagNoVarianceCash，与参考组合一致。两者换手率的微小差异来自数值求解。
 
-仅移除短缺惩罚后，年化波动率进一步降至 \diagNoShortfallVol，月均换手率降至 \diagNoShortfallTurnover，净年化收益率也降至 \diagNoShortfallReturn。尽管波动率下降，最大回撤却扩大至 \diagNoShortfallDD。第三章推导的单调性只适用于同一调仓日的估计目标，不能据此推断随后净值从高点回落的幅度。
+仅移除收益短缺惩罚后，货币基金的平均权重升至 \diagNoShortfallCash，年化波动率降至 \diagNoShortfallVol，月均换手率降至 \diagNoShortfallTurnover，净年化收益率也降至 \diagNoShortfallReturn。尽管波动率下降，最大回撤却扩大至 \diagNoShortfallDD。第三章的单调性结论只适用于调仓时的估计目标。
 
 固定 2018 年系数时，净年化收益率为 \diagFrozenReturn，夏普比率为 \diagFrozenSharpe。逐年更新后，两项指标分别为 \globalNetReturn{} 和 \globalSharpe。两种设定下的绩效差异较小，年度更新的增量价值仍需结合配对检验判断。
 \FloatBarrier

@@ -392,9 +392,13 @@ def render_artifacts():
                  f'{summary.loc[key, "sharpe_ratio"]:.3f}',
                  pct(summary.loc[key, "max_drawdown"]),
                  pct(summary.loc[key, "avg_monthly_turnover"])] for key in keys]
+        headers = ["实验设定", "净年化收益", "年化波动", "夏普", "最大回撤", "月均换手"]
+        if name == "ablation":
+            headers.append("平均货币权重")
+            for row, key in zip(rows, keys):
+                row.append(pct(summary.loc[key, "mean_cash_weight"]))
         (THESIS / f"generated_diagnostic_{name}.tex").write_text(tex_table(
-            ["实验设定", "净年化收益", "年化波动", "夏普", "最大回撤", "月均换手"],
-            rows, "lrrrrr"), "utf-8")
+            headers, rows, "l" + "r" * (len(headers) - 1)), "utf-8")
     rows = [[LABELS[key], f'{summary.loc[key, "mean_tracking_squared"]:.5f}',
              f'{summary.loc[key, "mean_max_risk_budget_error"]*100:.4f}',
              pct(summary.loc[key, "mean_cash_weight"])] for key in ABLATIONS]
@@ -425,6 +429,8 @@ def render_artifacts():
                               ("DD", "max_drawdown"), ("Turnover", "avg_monthly_turnover")]:
             macros[prefix+suffix] = pct(summary.loc[key, field])
         macros[prefix+"Sharpe"] = f'{summary.loc[key, "sharpe_ratio"]:.3f}'
+    macros["diagNoVarianceCash"] = pct(summary.loc["no_variance", "mean_cash_weight"])
+    macros["diagNoShortfallCash"] = pct(summary.loc["no_shortfall", "mean_cash_weight"])
     macros["diagCostTwentyReturn"] = pct(robust.set_index("experiment").loc["cost_20", "net_annual_return"])
     macros["diagMatchDecisions"] = str(len(match))
     macros["diagMatchFeasible"] = str(int(match.ceiling_feasible.sum()))

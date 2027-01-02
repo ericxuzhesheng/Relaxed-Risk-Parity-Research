@@ -132,21 +132,20 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \item 这一步确定各基金如何分担风险，组合总波动率仍可随市场变化。
 \end{itemize}
 \end{frame}
-\begin{frame}{第二步，降低方差，同时控制收益损失}
-\small 在只做多、满额投资的条件下，Global RRP 同时考虑三项代价。
+\begin{frame}{第二步，降低方差需要怎样的取舍？}
+\small
+参考组合的权重偏离和预测收益短缺均为零，但方差未必最小。
 \[
-\min_w\;\|w-q_t\|_2^2+\lambda_{v,t}\frac{w^\mathsf{T}\Sigma_t w}{v_t}
-+\lambda_{r,t}\left[\max\left(0,\frac{R_t-\mu_t^\mathsf{T}w}{s_t}\right)\right]^2
-\]
-\[
-\mathbf1^\mathsf{T}w=1,\quad w\geq0,\quad v_t=e_t^\mathsf{T}\Sigma_t e_t.
+\min_{w\geq0,\ \mathbf1^\mathsf Tw=1}\;\|w-q_t\|_2^2+\lambda_{v,t}\frac{w^\mathsf T\Sigma_t w}{v_t}
++\lambda_{r,t}\left[\max\left(0,\frac{R_t-\mu_t^\mathsf Tw}{s_t}\right)\right]^2
 \]
 \begin{itemize}
-\item 第一项衡量资金权重离参考组合 $q_t$ 有多远。
-\item 第二项用当期等权组合 $e_t$ 的方差作为尺度，衡量总风险。
-\item 第三项只惩罚预测收益低于 $R_t=\mu_t^\mathsf{T}q_t$ 的部分。
-\item 两个系数 $\lambda_{v,t}$ 与 $\lambda_{r,t}$ 每年选一次，年内保持不变。
+\item \textbf{权重偏离。} 为降低方差而调整持仓时，偏离参考权重 $q_t$ 越远，代价越大。
+\item \textbf{组合方差。} 以当期等权组合的方差 $v_t$ 为尺度，衡量组合总风险。
+\item \textbf{预测收益短缺。} 若调仓使预测收益低于 $R_t=\mu_t^\mathsf Tq_t$，则惩罚缺口。达到目标后该项为零。
 \end{itemize}
+\medskip
+\footnotesize 收益尺度 $s_t=\max(|R_t|,\max_i|\mu_{i,t}|,\varepsilon_m)$，其中 $\varepsilon_m$ 为防止分母为零的下限。
 \end{frame}
 \begin{frame}{每周怎样从历史数据得到目标持仓？}
 \begin{tabular}{ll}\toprule
@@ -167,23 +166,23 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \begin{column}{0.47\textwidth}
 \textcolor{holdingBlue}{\textbf{前 252 个交易日}}
 \par\medskip
-比较三项代价的大小，为方差和短缺系数各选三个候选值，组成九组参数。
+\small 暂将两个惩罚系数设为 1。用权重偏离项分别除以方差项和短缺项，各取有效比值的第 25、50 和 75 百分位数，交叉组合成九组候选系数。
 \end{column}
 \begin{column}{0.47\textwidth}
 \textcolor{holdingRed}{\textbf{后 252 个交易日}}
 \par\medskip
-比较扣费后的夏普比率。表现接近时，优先考虑相邻参数的表现、换手率和季度稳定性。
+\small 按扣费后的夏普比率初筛，优先保留有相邻候选同时入选的组合，再比较换手率和季度表现。选定系数在下一年保持不变。
 \end{column}
 \end{columns}
 \par\medskip
-\small \primaryParameterYears{} 次年度验证中，每次都有九组参数落在一个标准误以内。仅凭验证期夏普比率，很难判断哪组参数更好。
+\small 三个系数同时乘以同一正数，最优持仓不变。因此，权重偏离项的系数固定为 1，只校准方差和收益短缺两项的系数。
 \end{frame}
 \begin{frame}{参数都通过初筛，能说表现相同吗？}
 \small
 \begin{itemize}
 \item 以验证期最高夏普比率为起点，保留落后不超过一个标准误的候选。
 \item 若有多组入选，优先保留在网格中也有相邻点入选的组合。
-\item 十次验证均选中换手率唯一最低的候选，季度表现未影响最终选择。
+\item \primaryParameterYears{} 次验证中，九组候选每次都通过初筛，最终均选中换手率最低的一组。
 \item 近似标准误为 $\widehat{\mathrm{se}}(\widehat S)=\sqrt{(252+\widehat S^2/2)/N}$，$N$ 为收益观测数。
 \item 该近似假设收益独立同分布且服从正态分布，不能用来证明各组表现相同。
 \end{itemize}
@@ -204,8 +203,8 @@ w^\mathsf T\widetilde\Sigma w=(1-\delta)w^\mathsf T S^{\rm ML}w+\delta\tau\|w\|_
 \par\medskip
 \small
 \begin{itemize}
-\item 移除方差惩罚后，最优权重回到参考组合。表中换手率的微小差异来自数值求解。
-\item 移除收益短缺惩罚后，收益、波动和换手均下降，最大回撤却更深。
+\item 移除方差惩罚后，持仓回到参考组合，货币基金平均权重由 \primaryCashMean{} 降至 \diagNoVarianceCash。
+\item 移除收益短缺惩罚后，货币基金平均权重升至 \diagNoShortfallCash，收益、波动和换手均下降。
 \item 固定首年系数与逐年更新的净年化收益率分别为 \diagFrozenReturn{} 和 \globalNetReturn。
 \end{itemize}
 \end{frame}
@@ -347,9 +346,9 @@ I_g&=(w^P_g-w^B_g)(r^P_g-r^B_g) &&\text{交互}
 \begin{frame}{降低波动的主要代价是更多交易}
 \begin{itemize}
 \item \textbf{风险分担。} 权重接近参考组合时，单只基金的风险份额仍可能明显偏离预算。
-\item \textbf{风险与收益。} 从参考组合转向 Global RRP，年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn。
+\item \textbf{方差惩罚。} 该项推动持仓偏离参考组合，样本年化波动率由 \diagReferenceVol{} 降至 \globalVolatility，净年化收益率由 \diagReferenceReturn{} 变为 \globalNetReturn。
 \item \textbf{交易代价。} 月均双边换手率由 \diagReferenceTurnover{} 升至 \globalMonthlyTurnover。
-\item \textbf{参数选择。} 收益短缺惩罚有助于维持样本收益。现有证据尚不足以确认短缺惩罚或逐年调参能稳定提高夏普比率。
+\item \textbf{收益短缺惩罚。} 与移除该项相比，保留该项时样本收益、波动率和换手率均较高。短缺惩罚和逐年调参能否稳定提高夏普比率，仍缺乏充分证据。
 \end{itemize}
 \end{frame}
 \begin{frame}[plain]\centering\Huge 谢谢各位老师！\end{frame}
